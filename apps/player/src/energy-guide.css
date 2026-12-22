@@ -1,0 +1,47 @@
+/* 首次电量说明（A6）：非模态气泡，锚定右上角能源 HUD 下方。
+   四主题统一走 --ui-* token；关闭键命中区 ≥44×44px；320px 竖屏不横向溢出。 */
+.energy-guide {
+    position: fixed;
+    z-index: 110; /* 高于故事 chrome，低于设置抽屉（120） */
+    box-sizing: border-box;
+    width: min(300px, calc(100vw - 24px));
+    padding: 14px 16px 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: 16px;
+    background: var(--ui-panel-strong);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    font-family: var(--font-shell);
+    animation: energy-guide-in .24s ease-out;
+}
+/* 浮层占屏时连同关闭键一起隐藏；保留尺寸，便于旋转/resize 时继续定位。
+   readingDelay 同时暂停可见时间，浮层关闭后恢复剩余展示时间。 */
+body.reader-held .energy-guide { visibility: hidden; }
+.energy-guide-text {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.energy-guide-dismiss {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--ui-line);
+    border-radius: 12px;
+    background: var(--ui-panel);
+    color: var(--ui-text);
+    font: 600 15px/1.4 var(--font-shell);
+    cursor: pointer;
+}
+.energy-guide-dismiss:focus-visible {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 2px;
+}
+@keyframes energy-guide-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .energy-guide { animation: none; }
+}

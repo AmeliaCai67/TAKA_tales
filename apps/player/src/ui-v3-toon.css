@@ -1,0 +1,746 @@
+/* ================================================================
+   《塔卡故事》3.0 Step 1：全画幅无边界舞台 + 三渲二实时 3D 角色层 + 手绘纸感控件
+   命名空间：body.ui-v3-toon（URL ?taka_ui_v3_toon=0 可随时零污染回退 2.0）
+   ================================================================ */
+
+:root[data-ui-v3-toon="1"] {
+    --v3-paper-bg: var(--surface-glass);
+    --v3-paper-bg-hover: var(--option-bg);
+    --v3-paper-ink: var(--text-primary);
+    --v3-charcoal: rgba(40, 51, 64, .85);
+    --v3-charcoal-soft: rgba(40, 51, 64, .28);
+    --v3-paper-inner-ring: rgba(138, 126, 106, .18);
+    --v3-paper-shadow: 0 8px 26px rgba(40, 51, 64, .14), 2px 3px 0 rgba(40, 51, 64, .16), inset 0 0 0 3px rgba(255, 253, 246, .78), inset 0 0 0 4.5px var(--v3-paper-inner-ring);
+    --v3-paper-shadow-sm: 0 4px 14px rgba(40, 51, 64, .14), 2px 2.5px 0 rgba(40, 51, 64, .18), inset 0 0 0 2px rgba(255, 253, 246, .75);
+    /* 横屏右下角堆叠的唯一尺寸源：对白框 → 话筒组 → 家长帮写 → 输入条全部由它推导，不再各写各的魔法数。
+       --v3-caption-h    对白框最大高度
+       --v3-caption-bottom 对白框离底边
+       --v3-mic-lift     对白框顶边 → 话筒组底边 的余量
+       --v3-mic-wrap-h   话筒组总高（4 padding + 72 话筒 + 6 gap + 约 30 提示胶囊）
+       --v3-input-lift   话筒组顶边 → 输入条底边 的余量
+       --v3-parent-write-lift 家长帮写相对话筒组底边再上移量（与 72px 话筒垂直居中对齐） */
+    --v3-caption-h: min(36dvh, 250px);
+    --v3-caption-bottom: 22px;
+    --v3-mic-lift: 20px;
+    --v3-mic-wrap-h: 112px;
+    --v3-input-lift: 14px;
+    --v3-parent-write-lift: 10px;
+}
+
+:root[data-ui-v3-toon="1"][data-theme="eyecare"] {
+    --v3-charcoal: rgba(36, 51, 44, .85);
+    --v3-charcoal-soft: rgba(36, 51, 44, .28);
+    --v3-paper-inner-ring: rgba(81, 99, 90, .18);
+    --v3-paper-shadow: 0 8px 26px rgba(36, 51, 44, .14), 2px 3px 0 rgba(36, 51, 44, .16), inset 0 0 0 3px rgba(244, 250, 242, .78), inset 0 0 0 4.5px var(--v3-paper-inner-ring);
+    --v3-paper-shadow-sm: 0 4px 14px rgba(36, 51, 44, .14), 2px 2.5px 0 rgba(36, 51, 44, .18), inset 0 0 0 2px rgba(244, 250, 242, .75);
+}
+
+/* ================================================================
+   1. 三渲二实时 3D 透明叠加层（叠在 2D 手绘背景之上、控件之下）
+   ================================================================ */
+body.ui-v3-toon .ui-v3-toon-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 12;
+    pointer-events: none;
+    display: none;
+}
+
+/* WebGL 正常激活且处于阅读器、非全屏 CG、非互动玩法时，隐藏全五章已建 3D 模型的全部角色 SVG：
+   塔卡 / 老机器 / 海鸥 / 抹香鲸 / 小钉(含贴照片) / 757 / 小海獭(含仰泳) / 猫 / 蜜蜂蝴蝶 / 龙虾 */
+body.ui-v3-toon.ui-v3-toon-webgl.ui-v2-reader:not(.on-gate):not(.on-shelf):not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(.pre-sequence-dark):not(.pre-sequence-cg):not(:has(#game-shell)):not(:has(.taka-customization)):not(:has(.prelude-cg:not([hidden]))):not(:has(#boot-splash:not(.bs-out))) #taka-figure > svg,
+body.ui-v3-toon.ui-v3-toon-webgl.ui-v2-reader:not(.on-gate):not(.on-shelf):not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(.pre-sequence-dark):not(.pre-sequence-cg):not(:has(#game-shell)):not(:has(.taka-customization)):not(:has(.prelude-cg:not([hidden]))):not(:has(#boot-splash:not(.bs-out))) :is(.scene-actor, .portrait-actor):is([data-actor^="rivet"], [data-actor^="oldmachine"], [data-actor^="seagull"], [data-actor^="whale"], [data-actor^="r757"], [data-actor^="otter"], [data-actor^="cat"], [data-actor^="bee"], [data-actor^="lobster"]) > svg {
+    opacity: 0 !important;
+}
+
+/* 3.0 下的 2D 幽灵错位阴影：上面已把角色 SVG 压成 opacity:0（由 3D 模型顶替），但 ui-v2 的
+   ::after 接触阴影（ui-v2.css:713）与 #taka-figure 脚下的 .taka-contact-shadow 仍按 2D 盒绘制，
+   于是阴影留在原地、与 3D 角色错位。这里只藏阴影本身：
+   绝不把 .scene-actor / #taka-figure 设成 display:none 或 visibility:hidden——place* 每帧要读它们的
+   getBoundingClientRect()。作用域与上面一致，只覆盖已建 3D 模型的 actor，未建模型的 2D 回退 NPC 保留阴影。 */
+body.ui-v3-toon.ui-v3-toon-webgl.ui-v2-reader:not(.on-gate):not(.on-shelf):not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(.pre-sequence-dark):not(.pre-sequence-cg):not(:has(#game-shell)):not(:has(.taka-customization)):not(:has(.prelude-cg:not([hidden]))):not(:has(#boot-splash:not(.bs-out))) :is(.scene-actor, .portrait-actor):is([data-actor^="rivet"], [data-actor^="oldmachine"], [data-actor^="seagull"], [data-actor^="whale"], [data-actor^="r757"], [data-actor^="otter"], [data-actor^="cat"], [data-actor^="bee"], [data-actor^="lobster"])::after,
+body.ui-v3-toon.ui-v3-toon-webgl.ui-v2-reader:not(.on-gate):not(.on-shelf):not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(.pre-sequence-dark):not(.pre-sequence-cg):not(:has(#game-shell)):not(:has(.taka-customization)):not(:has(.prelude-cg:not([hidden]))):not(:has(#boot-splash:not(.bs-out))) #taka-figure .taka-contact-shadow {
+    content: none !important;
+    display: none !important;
+}
+
+/* 悬停命中 3D 可点击道具/思考泡泡时切换手指光标 */
+body.ui-v3-toon.ui-v3-toon-hovering {
+    cursor: pointer !important;
+}
+
+/* ================================================================
+   2. 打破分屏边界：横屏 & 竖屏 100vw × 100dvh 全画幅无边界舞台
+      + 暂时隐藏悬浮半空的“白色药丸”热点按钮
+   ================================================================ */
+body.ui-v3-toon.book-mode .spread.book-radio .page-scene .hotspot,
+body.ui-v3-toon.portrait-reader .portrait-choice-hotspots,
+body.ui-v3-toon.portrait-reader .portrait-choice-hotspots .hotspot {
+    display: none !important;
+}
+
+/* 横屏全画幅：消灭书本居中窄框、左右分栏边框与背景遮罩。
+   层叠关键：#book-stage 与 .spread.book-radio 都不能形成层叠上下文（position:fixed、z-index≠auto、
+   isolation:isolate 都会），否则它们内部的对白框(z=40)与行动区(z=39)会整体被 #stage 直属的
+   3D canvas(z=12) 压住。这里改成 absolute + 左锚视口（left: calc(50% - 50vw)，#stage 居中，故 50% 即视口中心），
+   书页内容按自身 z-index 直接参与 #stage 的层叠：背景 .stage-bg / .page-scene(z=1) 仍低于 canvas，
+   .radio-panel(z=38)/.book-action-panel(z=39)/.book-radio-caption(z=40) 高于 canvas。 */
+body.ui-v3-toon.book-mode #book-stage {
+    position: absolute !important;
+    top: 0 !important;
+    left: calc(50% - 50vw) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.ui-v3-toon.book-mode #book-stage .spread.book-radio {
+    position: absolute !important;
+    inset: 0 !important;
+    isolation: auto !important; /* 摘掉 book.css 的 isolate：书页不能把内部浮层困在自己这一层里 */
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: hidden !important;
+}
+
+body.ui-v3-toon.book-mode #book-stage .spread.book-radio::before,
+body.ui-v3-toon.book-mode #book-stage .spread.book-radio::after {
+    display: none !important;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .page-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .page-scene .stage-bg {
+    background-size: cover !important;
+    background-position: center center !important;
+    filter: none !important;
+}
+
+/* 清理 1.x/2.0 遗留穿帮图层：
+   1) 移除横/竖屏叠在背景上的高斯模糊 2D 珊瑚装饰剪影（.environment-coral）
+   2) 移除横屏拦腰横贯屏幕的水平半透明白色波纹光带（.decor-waves）及发白水层/滤镜遮罩 */
+body.ui-v3-toon .stage-foreground .environment-coral,
+body.ui-v3-toon .portrait-foreground .environment-coral,
+body.ui-v3-toon .decor-waves,
+body.ui-v3-toon .stage-surface-glow,
+body.ui-v3-toon .stage-caustics {
+    display: none !important;
+}
+
+body.ui-v3-toon .stage-foreground,
+body.ui-v3-toon .portrait-foreground {
+    filter: none !important;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .page-scene.crayon::after {
+    display: none !important;
+}
+
+/* 横屏右侧栏退化为透明全屏浮层容器（仅内部控件响应点击） */
+body.ui-v3-toon.book-mode .spread.book-radio .radio-panel {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    flex: none !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+    z-index: 38;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .radio-panel::before,
+body.ui-v3-toon.book-mode .spread.book-radio .radio-panel::after {
+    display: none !important;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-header {
+    display: none !important;
+}
+
+/* 竖屏全画幅：手绘背景 100vw × 100dvh 铺满，取消底部渐变压暗壳 */
+body.ui-v3-toon.portrait-reader:not(.book-mode) .portrait-art {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+}
+
+body.ui-v3-toon.portrait-reader:not(.book-mode) .portrait-art::after {
+    display: none !important;
+}
+
+body.ui-v3-toon.portrait-reader:not(.book-mode) .portrait-bg {
+    background-size: cover !important;
+    background-position: center center !important;
+}
+
+/* ================================================================
+   3. 顶栏手绘水彩纸圆钮（左上返回 + 右上 2s 长按家长锁）
+      严格作用域：仅在阅读器内展示，唤醒页/书架页/涂色页绝对隐藏
+   ================================================================ */
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(:has(.taka-customization)):not(:has(#boot-splash:not(.bs-out))):not(#_) #exit-to-shelf,
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(:has(.taka-customization)):not(:has(#boot-splash:not(.bs-out))):not(#_) #stage #settings-btn {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    border-radius: 53% 47% 52% 48% / 48% 53% 47% 52% !important;
+    border: 2px solid var(--v3-charcoal) !important;
+    background: var(--surface-glass) !important;
+    color: var(--icon-color) !important;
+    box-shadow: var(--v3-paper-shadow-sm) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #exit-to-shelf svg,
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #stage #settings-btn .parent-lock-ico {
+    color: var(--icon-color) !important;
+    stroke: var(--icon-color) !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #stage #settings-btn .parent-lock-ring circle {
+    stroke: var(--accent-color) !important;
+}
+
+/* 横屏全画幅下，顶栏左右钮锚定视口左右上角，不再受旧居中书页宽度约束 */
+body.ui-v3-toon.ui-v2-reader.book-mode:not(.on-gate):not(.on-shelf):not(:has(.taka-customization)):not(:has(#boot-splash:not(.bs-out))):not(#_) #exit-to-shelf {
+    top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+    left: calc(18px + env(safe-area-inset-left, 0px)) !important;
+    right: auto !important;
+}
+
+body.ui-v3-toon.ui-v2-reader.book-mode:not(.on-gate):not(.on-shelf):not(:has(.taka-customization)):not(:has(#boot-splash:not(.bs-out))):not(#_) #stage > .hud,
+body.ui-v3-toon.ui-v2-reader.book-mode:not(.on-gate):not(.on-shelf):not(:has(.taka-customization)):not(:has(#boot-splash:not(.bs-out))):not(#_) #stage #settings-btn {
+    top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+    right: calc(18px + env(safe-area-inset-right, 0px)) !important;
+    left: auto !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #exit-to-shelf:hover,
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #stage #settings-btn:hover {
+    background: var(--v3-paper-bg-hover) !important;
+    transform: translateY(-1px) rotate(-2deg);
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf):not(#_) #exit-to-shelf:active {
+    transform: translateY(1px) scale(.93);
+    box-shadow: 1px 1px 0 rgba(59, 51, 44, .22) !important;
+}
+
+/* ================================================================
+   4. 手绘水彩毛边纸框（柔和低幅度手绘圆润描边，告别尖锐锯齿）
+      竖屏底部悬浮 + 横屏右下角全屏自由拖动
+   ================================================================ */
+body.ui-v3-toon.portrait-reader:not(.book-mode) #story-text,
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption {
+    background: var(--v3-paper-bg) !important;
+    color: var(--v3-paper-ink) !important;
+    border: 2px solid var(--v3-charcoal) !important;
+    border-radius: 22px 26px 24px 20px / 20px 24px 22px 26px !important;
+    box-shadow: var(--v3-paper-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden !important;
+}
+
+/* 移除旧锯齿伪元素，保持干净柔和的手绘炭笔轮廓 */
+body.ui-v3-toon.portrait-reader:not(.book-mode) #story-text::before,
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* 竖屏悬浮对白框：高对比粗圆体，点击重听；底部留出舒适安全边距 */
+body.ui-v3-toon.portrait-reader:not(.book-mode):not(.game-active) #reader-sheet:not(.collect-mode):not(.journey-mode):not(.otter-mode):not(.wipe-mode) {
+    z-index: 35 !important;
+    width: calc(100% - 28px);
+    max-width: 520px;
+    margin: 0 auto calc(22px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+}
+
+body.ui-v3-toon.portrait-reader:not(.book-mode) #story-text,
+body.ui-v3-toon.portrait-reader.vertical-pages:not(.book-mode) #story-text.stream-viewport {
+    font-weight: 700 !important;
+    font-size: clamp(20px, 5.4vw, 24px) !important;
+    padding: 16px 20px 15px !important;
+    margin-top: 8px;
+}
+
+/* 横屏对白框：默认位于右下角，全屏范围可自由拖动 */
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption {
+    position: fixed !important;
+    right: calc(24px + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--v3-caption-bottom) + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    top: auto;
+    width: min(440px, 42vw) !important;
+    height: auto !important;
+    min-height: 96px;
+    max-height: var(--v3-caption-h) !important;
+    padding: 24px 24px 20px !important;
+    pointer-events: auto !important;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 40;
+    transition: box-shadow .16s ease, transform .16s ease;
+}
+
+/* 横屏可拖动小抓手炭笔短线 */
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--v3-charcoal-soft);
+    pointer-events: none;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption.is-dragging {
+    cursor: grabbing;
+    transform: rotate(-0.6deg) scale(1.015);
+    box-shadow: 6px 10px 0 rgba(59, 51, 44, .24), 0 18px 34px rgba(18, 28, 38, .22) !important;
+    z-index: 46;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption > .book-radio-lyrics {
+    max-height: calc(var(--v3-caption-h) - 48px);
+    overflow-y: auto;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption .book-radio-lyric.is-current {
+    font-size: clamp(19px, 1.85vw, 24px) !important;
+    font-weight: 700 !important;
+    line-height: 1.72 !important;
+}
+
+/* ================================================================
+   5. 手绘风大号发光麦克风（竖屏底部居中 / 横屏右下角偏上方拇指热区）
+      + 轻量手绘选项小纸条（消除厚重底部大卡片容器）
+   ================================================================ */
+body.ui-v3-toon .voice-toy-mic {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    border-radius: 52% 48% 51% 49% / 49% 52% 48% 51% !important;
+    border: 2.5px solid var(--v3-charcoal) !important;
+    border-bottom-width: 4.5px !important;
+    background: radial-gradient(circle at 32% 28%, #fffdf2 0%, #ffe285 56%, #f0b93c 100%) !important;
+    color: #283340 !important;
+    box-shadow:
+        2px 4px 0 rgba(40, 51, 64, .22),
+        0 0 22px rgba(255, 210, 88, .58),
+        inset 0 2px 3px rgba(255, 253, 246, .92) !important;
+}
+
+body.ui-v3-toon .voice-toy-mic-wrap {
+    gap: 6px;
+    padding: 4px 0 0;
+}
+
+body.ui-v3-toon .voice-toy-mic-shell {
+    width: 72px;
+    height: 72px;
+}
+
+body.ui-v3-toon .voice-toy-ripple {
+    inset: -5px;
+    border: 2px dashed rgba(242, 190, 66, .85) !important;
+    animation: uiV3MicRipple 2.4s ease-out infinite !important;
+}
+
+body.ui-v3-toon .voice-toy-ripple.delay {
+    animation-delay: -1.2s !important;
+}
+
+body.ui-v3-toon .voice-toy-mic-wrap:is([data-state="starting"], [data-state="recording"]) .voice-toy-ripple {
+    border-color: rgba(119, 217, 255, .82) !important;
+    animation-duration: 1.4s !important;
+}
+
+body.ui-v3-toon .voice-toy-mic-wrap:is([data-state="starting"], [data-state="recording"]) .voice-toy-ripple.delay {
+    animation-delay: -.7s !important;
+}
+
+@keyframes uiV3MicRipple {
+    0% { transform: scale(.94); opacity: .78; }
+    100% { transform: scale(1.22); opacity: 0; }
+}
+
+body.ui-v3-toon .voice-toy-mic-wrap:is([data-state="starting"], [data-state="recording"]) .voice-toy-mic {
+    border-color: rgba(40, 51, 64, .85) !important;
+    background: radial-gradient(circle at 32% 28%, #b8ebff 0%, #4db8f2 58%, #2678c4 100%) !important;
+    color: #ffffff !important;
+    box-shadow:
+        2px 4px 0 rgba(40, 51, 64, .30),
+        0 0 24px rgba(77, 184, 242, .68) !important;
+}
+
+body.ui-v3-toon .voice-toy-pill {
+    background: var(--v3-paper-bg) !important;
+    color: var(--v3-paper-ink) !important;
+    border: 1.5px solid var(--v3-charcoal) !important;
+    border-radius: 16px 18px 15px 19px / 14px 16px 18px 15px !important;
+    box-shadow: 2px 2px 0 rgba(59, 51, 44, .18) !important;
+    font-weight: 700 !important;
+}
+
+body.ui-v3-toon .voice-toy-cancel {
+    border: 2px solid var(--v3-charcoal) !important;
+    box-shadow: 2px 2px 0 rgba(59, 51, 44, .20) !important;
+}
+
+/* 横屏行动区：透明全屏铺开，仅麦克风与选项纸条响应指针 */
+body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel {
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    display: block !important;
+    z-index: 39;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel .book-choices {
+    position: fixed;
+    left: calc(24px + env(safe-area-inset-left, 0px));
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    max-width: min(46vw, 480px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 41;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel .book-choices > * {
+    pointer-events: auto;
+}
+
+/* 横屏麦克风固定在右下角偏上方（契合儿童右手拇指热区）：底边 = 对白框顶边 + 余量 */
+body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel .voice-control-host {
+    position: fixed !important;
+    right: calc(30px + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--v3-caption-h) + var(--v3-caption-bottom) + var(--v3-mic-lift) + env(safe-area-inset-bottom, 0px));
+    left: auto !important;
+    width: auto !important;
+    pointer-events: auto !important;
+    z-index: 43;
+}
+
+body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel .voice-toy-mic-wrap {
+    width: auto;
+    align-items: flex-end;
+}
+
+/* 彻底隐藏 1.x 残留的「风声进度条与状态文字」（横屏顶部棕色细线 + 竖屏底部进度条与灰字） */
+body.ui-v3-toon #listen-bar {
+    display: none !important;
+}
+
+/* 3.0 轻量化听风呼吸反馈：手绘文字框微光呼吸 + 温柔波纹提示 */
+body.ui-v3-toon #story-text.ui-v3-listening,
+body.ui-v3-toon .book-radio-caption.ui-v3-listening {
+    animation: uiV3WindBreathe 2.8s ease-in-out infinite;
+}
+
+@keyframes uiV3WindBreathe {
+    0%, 100% {
+        box-shadow: var(--v3-paper-shadow);
+    }
+    50% {
+        box-shadow:
+            0 8px 28px rgba(40, 51, 64, .16),
+            0 0 0 5px rgba(242, 190, 66, .28),
+            2px 3px 0 rgba(40, 51, 64, .14),
+            inset 0 0 0 3px rgba(255, 253, 246, .84);
+    }
+}
+
+/* 3.0 Step 2：彻底清空传统分支选项方块按钮，全量交由 3D 场景道具与思考泡泡物化；
+   明确放行结局导航、休息提醒与玩法降级按钮，避免误杀系统出口 */
+body.ui-v3-3d-choices.portrait-reader:not(.book-mode):not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(:has(#game-shell)) #choices .choice-btn:not(.reader-previous):not(.reader-pause):not(.reader-next):not(.next-chapter):not(.ending-shelf-btn):not(.rest-continue):not(.rest-tomorrow):not(.mechanic-fallback):not(.ui-v2-sr-only),
+body.ui-v3-3d-choices.book-mode:not(.game-active):not(.collect-active):not(.journey-active):not(.otter-active):not(:has(#game-shell)) .spread.book-radio .book-action-panel .book-choices > .choice-btn:not(.next-chapter):not(.ending-shelf-btn):not(.rest-continue):not(.rest-tomorrow):not(.mechanic-fallback):not(.ui-v2-sr-only) {
+    display: none !important;
+}
+
+/* 结局专属导航按钮（下一章 / 回到书架）保留柔和手绘水彩纸胶囊样式 */
+body.ui-v3-toon .choice-btn.next-chapter,
+body.ui-v3-toon .choice-btn.ending-shelf-btn {
+    min-height: 54px !important;
+    flex-direction: row !important;
+    padding: 10px 18px !important;
+    gap: 10px !important;
+    border: 2px solid var(--v3-charcoal) !important;
+    border-bottom-width: 4px !important;
+    border-radius: 20px 24px 22px 18px / 18px 22px 20px 24px !important;
+    background: var(--v3-paper-bg) !important;
+    color: var(--v3-paper-ink) !important;
+    box-shadow: var(--v3-paper-shadow-sm) !important;
+    font-weight: 700 !important;
+}
+
+/* ================================================================
+   6. 3.0 舞台直达【家长帮写】次级小圆图标钮 + 展开输入条（演示/无麦兜底直达）
+      竖屏：3 列网格（1fr auto 1fr）与居中大麦克风水平并排、垂直居中对齐
+      横屏：贴近右下大麦克风左侧
+   ================================================================ */
+body.ui-v3-toon.portrait-reader:not(.book-mode):not(.game-active) #choices .input-mode-switch:has(.voice-control-host) {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    column-gap: 20px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body.ui-v3-toon.portrait-reader:not(.book-mode):not(.game-active) #choices .input-mode-switch:has(.voice-control-host) > .voice-control-host {
+    grid-column: 2;
+    flex: none;
+    width: auto;
+}
+
+body.ui-v3-toon.portrait-reader:not(.book-mode):not(.game-active) #choices .input-mode-switch:has(.voice-control-host) > .parent-write-row {
+    grid-column: 3;
+    justify-self: start;
+    align-self: start;
+    /* 72px 话筒垂直中心在 4 + 36 = 40px；42px 小圆钮中心对齐到 40px → padding-top: 19px */
+    padding-top: 19px;
+    margin: 0;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    pointer-events: auto !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry {
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--v3-paper-ink) !important;
+    cursor: pointer;
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry .pwe-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
+    border: 1.8px solid var(--v3-charcoal);
+    border-bottom-width: 3px;
+    background: var(--v3-paper-bg);
+    color: var(--v3-paper-ink);
+    box-shadow: var(--v3-paper-shadow-sm);
+    display: grid;
+    place-items: center;
+    transition: transform .15s cubic-bezier(.34, 1.56, .64, 1), background .15s ease;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry .pwe-label {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.2px solid var(--v3-charcoal);
+    background: var(--v3-paper-bg);
+    color: var(--v3-paper-ink);
+    font: 700 11px/1.25 var(--font-story) !important;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(40, 51, 64, .18);
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry:hover .pwe-circle {
+    background: var(--v3-paper-bg-hover);
+    transform: translateY(-1px);
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry:active .pwe-circle {
+    transform: translateY(1px) scale(.94);
+    border-bottom-width: 1.8px;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .parent-write-entry svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    opacity: .92;
+}
+
+/* 横屏：固定在右下角话筒左侧，演示时右手一键切换打字，不遮挡塔卡与对白框 */
+body.ui-v3-toon.book-mode.ui-v2-reader:not(.on-gate):not(.on-shelf) .spread.book-radio .book-action-panel .parent-write-row {
+    position: fixed !important;
+    right: calc(118px + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--v3-caption-h) + var(--v3-caption-bottom) + var(--v3-mic-lift) + var(--v3-parent-write-lift) + env(safe-area-inset-bottom, 0px));
+    left: auto !important;
+    margin: 0 !important;
+    z-index: 44;
+}
+
+/* 展开的家长打字输入条（严格遵守 [hidden] { display: none !important }） */
+body.ui-v3-toon .choice-input[hidden] {
+    display: none !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .choice-input:not([hidden]) {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 2px solid var(--v3-charcoal) !important;
+    border-radius: 18px 20px 19px 17px / 17px 19px 18px 20px !important;
+    background: var(--v3-paper-bg) !important;
+    box-shadow: var(--v3-paper-shadow) !important;
+    pointer-events: auto !important;
+    z-index: 48;
+}
+
+body.ui-v3-toon.book-mode.ui-v2-reader:not(.on-gate):not(.on-shelf) .spread.book-radio .book-action-panel .choice-input:not([hidden]) {
+    position: fixed !important;
+    right: calc(24px + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--v3-caption-h) + var(--v3-caption-bottom) + var(--v3-mic-lift) + var(--v3-mic-wrap-h) + var(--v3-input-lift) + env(safe-area-inset-bottom, 0px));
+    width: min(380px, 44vw);
+    max-width: calc(100vw - 48px);
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .choice-input:not([hidden]) input {
+    flex: 1 1 160px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    background: var(--option-bg) !important;
+    color: var(--text-primary) !important;
+    font: 600 15px/1.4 var(--font-story) !important;
+    outline: none;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .choice-input:not([hidden]) input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .choice-input:not([hidden]) input:focus {
+    border-color: var(--v3-charcoal) !important;
+}
+
+body.ui-v3-toon.ui-v2-reader:not(.on-gate):not(.on-shelf) .choice-input:not([hidden]) > button {
+    flex: none;
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 2px solid var(--v3-charcoal) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, #ffe285 0%, #f0b93c 100%) !important;
+    color: #283340 !important;
+    font: 800 16px/1 var(--font-story) !important;
+    cursor: pointer;
+}
+
+/* 矮横屏（如手机横屏 844×390、窄横屏 640×420）：只收紧尺寸变量与左右边距；
+   话筒/家长帮写/输入条仍按同一套变量叠在对白框之上，不再各写各的魔法数 */
+@media (max-height: 480px) {
+    :root[data-ui-v3-toon="1"] {
+        --v3-caption-h: min(32dvh, 148px);
+        --v3-caption-bottom: 14px;
+        --v3-mic-lift: 8px;
+        --v3-input-lift: 6px;
+    }
+
+    body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption {
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        width: min(380px, 46vw) !important;
+        min-height: 76px;
+        padding: 18px 18px 14px !important;
+    }
+
+    body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption > .book-radio-lyrics {
+        max-height: calc(var(--v3-caption-h) - 34px);
+    }
+
+    body.ui-v3-toon.book-mode .spread.book-radio .book-radio-caption .book-radio-lyric.is-current {
+        font-size: clamp(16px, 2.2vw, 20px) !important;
+        line-height: 1.55 !important;
+    }
+
+    body.ui-v3-toon.book-mode .spread.book-radio .book-action-panel .voice-control-host {
+        right: calc(18px + env(safe-area-inset-right, 0px));
+    }
+
+    body.ui-v3-toon.book-mode.ui-v2-reader:not(.on-gate):not(.on-shelf) .spread.book-radio .book-action-panel .parent-write-row {
+        right: calc(102px + env(safe-area-inset-right, 0px));
+    }
+
+    body.ui-v3-toon.book-mode.ui-v2-reader:not(.on-gate):not(.on-shelf) .spread.book-radio .book-action-panel .choice-input:not([hidden]) {
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        width: min(360px, 48vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.ui-v3-toon .voice-toy-ripple,
+    body.ui-v3-toon .book-radio-caption {
+        animation: none !important;
+        transition: none !important;
+    }
+}

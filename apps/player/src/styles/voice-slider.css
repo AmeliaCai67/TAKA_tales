@@ -1,0 +1,398 @@
+/* 语音双向滑条与边缘录音状态（P0 Task 2）
+   所有规则限定在 .voice-control / .voice-slider / .voice-slider-thumb /
+   .voice-edge / .voice-edge-cancel / .voice-edge-status 作用域内；
+   不修改 input.css / portrait-reader.css / book.css 的既有规则。 */
+
+/* 蓝色边缘层是 body 的直接子节点，与 .voice-control 分离；变量必须定义在两者共同可读的作用域。
+   #438dff / #77d9ff 只表示「正在听」（波形、边缘、状态点），普通按钮用棕金色阶。 */
+.voice-control,
+.voice-edge {
+    --voice-blue: #438dff;
+    --voice-cyan: #77d9ff;
+    --voice-edge-ink: #eaf6ff;
+    --voice-edge-bg: rgba(14, 58, 111, .9);
+}
+
+.voice-control {
+    width: 100%;
+}
+
+.voice-control-host {
+    width: 100%;
+}
+
+.voice-control[hidden],
+.voice-control [hidden] {
+    display: none !important;
+}
+
+/* 取消按钮自带 display:inline-flex，会盖掉 hidden 语义（AGENTS §六.1）；
+   收尾态保持可见，idle 复位时必须真正隐藏 */
+.voice-edge[hidden],
+.voice-edge [hidden] {
+    display: none !important;
+}
+
+/* ===== 滑条轨道 ===== */
+.voice-slider {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    border: 1px solid var(--radio-window-line);
+    border-radius: 13px;
+    color: var(--radio-ink);
+    background: var(--radio-window);
+    box-shadow: var(--radio-window-shadow);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.voice-slider-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.voice-slider-progress {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    background: linear-gradient(90deg,
+            color-mix(in srgb, var(--radio-accent) 12%, transparent),
+            color-mix(in srgb, var(--radio-accent) 28%, transparent));
+    pointer-events: none;
+}
+
+.voice-slider-hint {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-53%);
+    color: var(--radio-accent);
+    font: 25px/1 system-ui, -apple-system, sans-serif;
+    opacity: .55;
+    pointer-events: none;
+}
+
+.voice-slider-hint.left { left: 14px; }
+.voice-slider-hint.right { right: 14px; }
+
+.voice-slider-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--radio-muted);
+    font: 13px/1 var(--font-story, serif);
+    letter-spacing: .08em;
+    pointer-events: none;
+    transition: opacity .15s ease;
+}
+
+.voice-slider-label.left { left: 20%; }
+.voice-slider-label.right { right: 20%; }
+
+/* ===== 46px 正圆话筒球 =====
+   拖动位置通过独立 translate 属性设置，与 keyframe 动画互不覆盖；
+   dragging 时动画停止，reduced-motion 时全部动画停止。 */
+.voice-slider-thumb {
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    left: 50%;
+    width: 46px;
+    height: 46px;
+    margin-left: -23px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--radio-key-line);
+    border-radius: 50%;
+    color: var(--radio-accent);
+    background: var(--radio-key);
+    box-shadow: var(--radio-key-shadow);
+    cursor: grab;
+    touch-action: none;
+    will-change: translate;
+    translate: 0 0;
+    animation: thumb-invite 2.8s ease-in-out infinite;
+}
+
+.voice-slider-thumb svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.voice-slider-thumb:active {
+    cursor: grabbing;
+}
+
+.voice-slider-thumb:focus-visible {
+    outline: 2px solid var(--radio-focus);
+    outline-offset: 3px;
+}
+
+/* ===== 拖动/回中状态 ===== */
+.voice-slider.dragging .voice-slider-thumb,
+.voice-slider.dragging .voice-slider-progress {
+    animation: none;
+    transition: none;
+}
+
+.voice-slider.returning .voice-slider-thumb {
+    transition: translate .22s ease;
+}
+
+.voice-slider.returning .voice-slider-progress {
+    transition: width .22s ease, left .22s ease;
+}
+
+.voice-slider.nudge {
+    animation: soft-shake .3s ease;
+}
+
+/* ===== 录音中：滑条位置显示声波/转写 ===== */
+.voice-slider.listening .voice-slider-track {
+    display: none;
+}
+
+.voice-listening {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 14px;
+    color: var(--radio-ink);
+}
+
+.voice-wave {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--voice-blue);
+    flex: none;
+}
+
+.voice-wave i {
+    display: block;
+    width: 3px;
+    height: 6px;
+    border-radius: 4px;
+    background: currentColor;
+    animation: wave 1s ease-in-out infinite;
+}
+
+.voice-wave i:nth-child(2n) { animation-delay: -.25s; }
+.voice-wave i:nth-child(3n) { animation-delay: -.5s; }
+
+.voice-transcript {
+    overflow: hidden;
+    font: 15px/1 var(--font-story, serif);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== 蓝色非全屏边缘层 ===== */
+.voice-edge {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    pointer-events: none;
+}
+
+.voice-edge::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 3px solid var(--voice-blue);
+    border-radius: 25px;
+    box-shadow:
+        inset 0 0 22px rgba(67, 141, 255, .55),
+        inset 0 0 55px rgba(119, 217, 255, .2),
+        0 0 16px rgba(67, 141, 255, .65);
+    animation: edge-breathe 2.2s ease-in-out infinite;
+}
+
+.voice-edge::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(119, 217, 255, .8);
+    border-radius: 22px;
+    box-shadow: inset 0 0 12px rgba(119, 217, 255, .2);
+}
+
+.voice-edge[data-state="finalizing"]::before {
+    animation: none;
+    opacity: .65;
+}
+
+/* 准备态（麦克风尚未真正启动）：只有安静的白色边缘，不借用录音蓝色与呼吸动画 */
+.voice-edge[data-state="starting"]::before {
+    border-color: rgba(234, 246, 255, .45);
+    box-shadow: none;
+    animation: none;
+}
+
+.voice-edge[data-state="starting"]::after {
+    border-color: rgba(234, 246, 255, .35);
+    box-shadow: none;
+}
+
+.voice-edge-status {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    color: var(--voice-edge-ink);
+    text-shadow: 0 1px 8px rgba(5, 30, 55, .45);
+    font: 13px/1 var(--font-ui, sans-serif);
+    letter-spacing: .04em;
+    pointer-events: none;
+}
+
+.voice-edge-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--voice-cyan);
+    box-shadow: 0 0 10px var(--voice-cyan);
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+.voice-edge[data-state="finalizing"] .voice-edge-status::before {
+    animation: none;
+    opacity: .65;
+}
+
+.voice-edge[data-state="starting"] .voice-edge-status::before {
+    background: var(--voice-edge-ink);
+    box-shadow: none;
+    animation: none;
+    opacity: .7;
+}
+
+.voice-edge-cancel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 104px;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 18px;
+    border: 1px solid rgba(220, 163, 154, .68);
+    border-radius: 999px;
+    color: #9c4a41;
+    background: rgba(253, 235, 232, .58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(91, 45, 40, .1);
+    font: 15px/1 var(--font-ui, sans-serif);
+    font-weight: 600;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.voice-edge-cancel svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.voice-edge-cancel:focus-visible {
+    outline: 2px solid #c98379;
+    outline-offset: 3px;
+}
+
+.voice-edge-hint {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 90px);
+    transform: translateX(-50%);
+    min-width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 9px 15px;
+    border: 1px solid rgba(119, 217, 255, .6);
+    border-radius: 999px;
+    color: var(--voice-edge-ink);
+    background: var(--voice-edge-bg);
+    box-shadow: 0 4px 18px rgba(22, 83, 160, .2);
+    font: 13px/1 var(--font-ui, sans-serif);
+    letter-spacing: .04em;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* ===== 动画关键帧 ===== */
+@keyframes thumb-invite {
+    0%, 64%, 100% { translate: 0 0; }
+    72% { translate: -4px 0; }
+    80% { translate: 4px 0; }
+    88% { translate: -2px 0; }
+}
+
+@keyframes soft-shake {
+    25% { translate: 3px 0; }
+    75% { translate: -3px 0; }
+}
+
+@keyframes wave {
+    0%, 100% { height: 5px; }
+    50% { height: 22px; }
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
+}
+
+@keyframes edge-breathe {
+    0%, 100% { opacity: .65; }
+    50% { opacity: 1; }
+}
+
+/* ===== 减少动效 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .voice-slider-thumb,
+    .voice-wave i,
+    .voice-edge::before,
+    .voice-edge-status::before {
+        animation: none !important;
+    }
+
+    .voice-slider.returning .voice-slider-thumb,
+    .voice-slider.returning .voice-slider-progress,
+    .voice-slider-label {
+        transition: none !important;
+    }
+
+    .voice-slider.nudge {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .voice-slider-label {
+        font-size: 12px;
+    }
+
+    .voice-edge-cancel {
+        min-width: 80px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+}

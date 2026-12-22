@@ -46,7 +46,7 @@ body:is(.book-mode,.collect-active) .spread {
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
-    background: #0e1e30;
+    background: var(--book-radio-paper, #0e1e30);
     display: flex;
     transform-origin: left center;
     transition: transform 1s cubic-bezier(.6, .05, .25, 1), opacity .8s;
@@ -63,6 +63,8 @@ body.book-mode .page-scene {
     background-size: cover;
     background-position: center;
 }
+body.book-mode .page-scene .book-camera { inset: -3%; }
+body.book-mode .page-scene .stage-actors { overflow: hidden; }
 /* 蜡笔噪点纹理（与手绘背景同源的颗粒感） */
 body.book-mode .crayon::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .5;
@@ -99,12 +101,17 @@ body.book-mode .decor-bubbles i {
 /* 塔卡：立绘 % 定位（坐标由 book.taka 内联）；大小按左页宽 */
 body.book-mode #taka-figure {
     position: absolute;
-    width: 34%;
+    width: 46%;
     left: 14%;
     top: 34%;
     z-index: 2;
+    transition: left .32s ease, top .32s ease, width .32s ease, filter 320ms ease, opacity 320ms ease, transform 320ms ease, translate 320ms ease, scale 320ms ease;
 }
-body.book-mode #taka-figure svg { width: 100%; height: auto; }
+body.book-mode #taka-figure svg { width: 100%; height: auto; transition: transform .32s ease; }
+body.book-mode .page-scene.underwater #taka-figure { animation-duration: 4.2s; animation-delay: -.6s; }
+body.book-mode .page-scene.underwater .scene-actor[data-actor="whale"] { animation-duration: 4.5s; animation-delay: -1.8s; }
+body.book-mode .page-scene.underwater .scene-actor[data-actor="seagull"] { animation-duration: 3.8s; animation-delay: -2.4s; }
+body.book-mode .page-scene .scene-actor { transition: left .6s ease, top .6s ease, transform .6s ease, filter 320ms ease, opacity 320ms ease, translate 320ms ease, scale 320ms ease; }
 
 /* ---------- 绘本交互：B 版图文合一手绘纸签 ---------- */
 body.book-mode .hotspot {
@@ -214,8 +221,8 @@ body.book-mode .bubble.in { opacity: 1; transform: none; }
 body.book-mode .bubble.taka-b .who { color: #735b32; }
 body.book-mode .bubble.taka-b .who::before { background: #ead5ae; }
 body.book-mode .bubble.narr { color: #3d312a; font-style: normal; }
-/* 记忆库关键词在纸面上的高亮（米白纸底，虚线改深金） */
-body.book-mode .codex-link { color: var(--gold-deep); border-bottom-color: rgba(176, 120, 0, .6); }
+/* 记忆库关键词在纸面上的按钮（米白纸底使用深金） */
+body.book-mode .codex-link { color: var(--gold-deep); border-color: rgba(176, 120, 0, .6); background: rgba(176, 120, 0, .09); }
 body.book-mode .pagenum {
     position: absolute; top: 3.5%; left: 6%;   /* 2026-09-01：从右下角挪到左上——离话筒太近，小孩老误长按 */
     font-size: clamp(11px, 1vw, 13px); color: var(--paper-muted); font-style: normal; letter-spacing: 2px;
@@ -253,6 +260,661 @@ body.book-mode .choice-btn:focus-visible { outline: 3px solid #b39a63; outline-o
 /* 聆听条在绘本右页底部 */
 body.book-mode .listen-bar { margin-top: .4em; }
 
+/* ================================================================
+   横屏收音机（2026-11-06 立版，2026-11-07 起四主题通用）：新版「轻读」阅读器
+   仅 .spread.book-radio 生效；基块定义暖纸 token，其余三主题由下方
+   [data-theme] 块整组覆盖（数值与竖屏皮肤同源）。无 stream 数据的旧绘本
+   （.spread 无该类）保持上面的纸页样式不变。DOM 契约：
+   .page-text.radio-panel
+     ├ .book-radio-header（.book-radio-title + .book-radio-fonts > button[data-book-font]）
+     ├ .book-radio-caption > .book-radio-lyrics > .book-radio-lyric
+     ├ .book-radio-transport（.reader-previous / .reader-pause / .reader-next，均带 .transport-button）
+   └ .book-action-panel（#listen-bar + .book-choices；自由输入 .choice-input 与首次语音引导
+     .mic-guide-bubble.guide-inline 都追加在 .book-choices 内）
+   ================================================================ */
+/* 玩法共料（2026-11-07）：--book-radio-* token 定义在共享书页层——收音机、journey、
+   collect 的横屏书页吃同一套主题材质，进玩法场景不再回退旧 --ui 平涂。
+   竖屏 VN 场景挂的 journey（body.journey-surface-book 无 book-mode）也在列。 */
+body:is(.book-mode,.collect-active) .spread,
+body.game-active #game-shell,
+body.journey-surface-book .spread {
+    --book-radio-paper: #f0eee9;
+    --book-radio-ink: #2c2523;
+    --book-radio-muted: #7a6650;
+    --book-radio-accent: var(--gold-800);
+    --book-radio-focus: var(--gold-800);
+    --book-radio-rim: rgba(255, 252, 245, .68);
+    --book-radio-window: linear-gradient(180deg, #f6efdf 0%, #fffaef 52%, #f7f0e2 100%);
+    --book-radio-window-line: #c9bba6;
+    --book-radio-window-shadow: inset 0 2px 4px #5c564e24, inset 0 -1px 0 #ffffffd9, 0 1px 0 #ffffff8c;
+    --book-radio-key: linear-gradient(168deg, #fffdf6 0%, #f4ecdb 52%, #e1d5c0 100%);
+    --book-radio-key-line: #8a7a63;
+    --book-radio-key-shadow: inset 0 1px 1px #ffffff, inset 0 -2px 3px #5c564e29, 0 2px 0 #78685629, 0 3px 6px #061a2a2e;
+    --book-radio-key-ink: #4a3f33;
+    --book-radio-key-main: linear-gradient(168deg, #fffdf5 0%, #f6eddb 48%, #e5d7bf 100%);
+    --book-radio-key-main-line: var(--gold-800);
+    --book-radio-key-main-shadow: inset 0 1px 1px #ffffff, inset 0 -3px 4px #5c564e2e, 0 2px 0 #6d5d4933, 0 4px 9px #061a2a47, 0 0 0 3px rgba(255, 206, 132, .16), 0 0 14px rgba(255, 190, 96, .22);
+    /* --book-radio-sheen：玻璃/凹面的高光基色。暖纸是实色暖白（沿用定稿 52%/42% 两档
+       color-mix）；深色主题压低透明度（alpha 烤进基色，color-mix 与 transparent 相乘），
+       免得暗玻璃上出现刺眼亮带。 */
+    --book-radio-sheen: rgb(255 252 245);
+    /* 界面底色不透明度：设置滑杆（--portrait-ui-opacity，0.4–1）直接缩放右栏 40% 乳白
+       与底部动作面板轻玻璃的强度。滑杆 = 1 时 alpha = 1，仍是定稿的 40%；
+       拉到最低 0.4 时约 16%——这里必须与竖屏 tokens 的压缩映射（.72 + .28 × 滑杆）
+       区别开：右栏基底只有 40%，压缩映射全行程只从 40% 变到 33%，肉眼不可辨（2026-11-07 实测），
+       所以本模式改用直乘。只影响底色，文字/凹面选项不变。 */
+    --book-radio-ui-alpha: var(--portrait-ui-opacity, 1);
+}
+
+/* 收音机自己的布局与盒模型（token 见上面的共享层）。 */
+body.book-mode .spread.book-radio {
+    /* 双缓冲书页必须叠放：relative 会让转场中的两页参与 flex 排版，各缩成半宽。 */
+    position: absolute;
+    isolation: isolate;
+    border-radius: 20px 17px 21px 18px;
+    /* 机身保持透明：场景画由逻辑内联铺到 .spread.book-radio 上，右栏 40% 乳白与左页
+       因此透出同一张图、同一处裁切。background: transparent 是简写，会把
+       size/position/repeat 重置回初始值，所以下面三条必须写在它之后。
+       实际值由逻辑的内联声明优先（同样 cover/center/no-repeat），这里只做兜底。 */
+    background: transparent;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 2px var(--book-radio-rim), 0 16px 42px rgba(0, 10, 20, .18);
+}
+body.book-mode .spread.book-radio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--book-radio-art, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+body.book-mode .spread.book-radio[data-environment="underwater"]::before { filter: brightness(.84) saturate(1.02); }
+body.book-mode .spread.book-radio > .page-scene,
+body.book-mode .spread.book-radio > .radio-panel { z-index: 1; }
+
+/* 双亮色主题（warm / eyecare）：横屏收音机/玩法统一通过 CSS 变量换肤 */
+body:is(.book-mode,.collect-active) .spread,
+body.game-active #game-shell,
+body.journey-surface-book .spread {
+    --book-radio-paper: var(--surface-bg);
+    --book-radio-ink: var(--text-primary);
+    --book-radio-muted: var(--text-muted);
+    --book-radio-accent: var(--accent-color);
+    --book-radio-focus: var(--accent-color);
+    --book-radio-window-line: var(--border-color);
+    --book-radio-key-line: var(--border-color);
+    --book-radio-key-ink: var(--text-primary);
+    --book-radio-key-main-line: var(--accent-color);
+}
+
+/* 旧绘本把舞台背景压暗到 52% 保证纸页对比；新版右栏是半透明的，需要原图亮度才透得出来。
+   只在该模式恢复场景亮度，顶部仍留一层渐隐压暗给返回/设置工具行。 */
+body.book-mode:has(.spread.book-radio):not(.on-shelf):not(.on-gate) .bg-layer {
+    filter: brightness(.9) saturate(.95);
+}
+body.book-mode:has(.spread.book-radio):not(.on-shelf):not(.on-gate) .bg-layer.show { opacity: .92; }
+body.book-mode:has(.spread.book-radio):not(.on-shelf):not(.on-gate) .bg-shade {
+    background: linear-gradient(180deg,
+        rgba(2, 9, 16, .55) 0%,
+        rgba(2, 9, 16, .14) 18%,
+        rgba(2, 9, 16, .05) 40%,
+        rgba(2, 9, 16, .12) 100%);
+}
+
+/* ---------- 左页：画面 66% ---------- */
+body.book-mode .spread.book-radio .page-scene { width: 66%; }
+/* 逻辑已把同一张画铺在 spread 全幅上。左页若还用 .page-scene 自己的内联图按 66% 宽
+   重新 cover，裁切比例与右栏透出的全幅图不同，接缝处会错位；所以 spread 有铺底时
+   让左页画面让位，直接露出底下那幅连续的图。（内联样式优先级更高，必须 !important） */
+body.book-mode .spread.book-radio[style*="background-image"] .page-scene {
+    background-image: none !important;
+}
+
+/* ---------- 右栏：34% 宽，40% 乳白透明（随界面底色不透明度滑杆缩放） ---------- */
+body.book-mode .spread.book-radio .radio-panel {
+    width: 34%;
+    flex: 0 0 34%;
+    height: 100%;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 28px 24px;
+    background: color-mix(in srgb, var(--book-radio-paper) calc(40% * var(--book-radio-ui-alpha)), transparent);
+    background-image: none;
+    color: var(--book-radio-ink);
+    box-shadow: none;
+    backdrop-filter: blur(18px) saturate(.92);
+    -webkit-backdrop-filter: blur(18px) saturate(.92);
+    cursor: default;
+}
+body.book-mode .spread.book-radio .radio-panel::before { display: none; }
+
+/* 右栏网格：各行照旧——歌词弹性、播放行、动作面板自下而上锚定。
+   （快捷倍速排已于 2026-11-07 移除：横屏阅读器长按播放区即临时 2×，见 landscape-reader.ts。） */
+body.book-mode .spread.book-radio .radio-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        "header"
+        "caption"
+        "transport"
+        "action";
+    align-content: stretch;
+}
+body.book-mode .spread.book-radio .radio-panel > :is(.book-radio-header, .reader-page-header) { grid-area: header; }
+body.book-mode .spread.book-radio .radio-panel > .book-radio-caption { grid-area: caption; min-height: 0; }
+body.book-mode .spread.book-radio .radio-panel > .book-radio-transport { grid-area: transport; }
+body.book-mode .spread.book-radio .radio-panel > .book-action-panel { grid-area: action; }
+
+/* 顶行：故事名 + 三档字号（字号键平时收起，见 .book-radio-fonts 显隐规则）。 */
+body.book-mode .spread.book-radio :is(.book-radio-header, .reader-page-header) {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: 0 0 14px;
+    margin: 0;
+    border-bottom: 0;
+}
+body.book-mode .spread.book-radio :is(.book-radio-header, .reader-page-header) > :is(.book-radio-title, .pagenum, span, h2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--book-radio-muted);
+    font: 11px var(--font-shell);
+    letter-spacing: .1em;
+    text-shadow: 0 1px 6px color-mix(in srgb, var(--book-radio-paper) 55%, transparent);
+}
+body.book-mode .spread.book-radio :is(.book-radio-header, .reader-page-header) > :is(.book-radio-title, .pagenum, span, h2):not(:first-child) { flex: none; }
+body.book-mode .spread.book-radio .book-radio-fonts {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    /* 平时收起，只留标题（与旧版一致）；悬浮标题行/键盘聚焦/触屏点按标题行才展开。
+       用 opacity 而非 visibility：键盘 Tab 进按钮时 ：focus-within 才能先把它显出来。 */
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+body.book-mode .spread.book-radio .book-radio-header:hover .book-radio-fonts,
+body.book-mode .spread.book-radio .book-radio-header:focus-within .book-radio-fonts,
+body.book-mode .spread.book-radio .book-radio-header.fonts-revealed .book-radio-fonts {
+    opacity: 1;
+}
+body.book-mode .spread.book-radio [data-book-font] {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--book-radio-muted);
+    font: 14px var(--font-story);
+    cursor: pointer;
+    animation: none;
+    transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+body.book-mode .spread.book-radio [data-book-font]:hover {
+    color: var(--book-radio-ink);
+    background: color-mix(in srgb, var(--book-radio-paper) 55%, transparent);
+}
+body.book-mode .spread.book-radio [data-book-font][aria-pressed="true"] {
+    color: var(--book-radio-ink);
+    background: var(--book-radio-window);
+    box-shadow: inset 0 0 0 1px var(--book-radio-window-line);
+}
+body.book-mode .spread.book-radio [data-book-font]:focus-visible {
+    outline: 2px solid var(--book-radio-focus);
+    outline-offset: 2px;
+}
+
+/* ---------- 歌词：无框；当前句柔和渐隐亮底、放大；其余句缩小 ---------- */
+body.book-mode .spread.book-radio .book-radio-caption {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: hidden;
+}
+.book-radio-caption > .book-radio-lyrics {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-content: safe center; /* 歌词超出时从顶部开始，不被居中裁掉 */
+    gap: 4px;
+    padding: 8px 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--book-radio-window-line) transparent;
+}
+.book-radio-caption .book-radio-lyric {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    color: var(--book-radio-muted);
+    font-family: var(--font-reader);
+    font-size: calc(var(--book-reader-font-size, 26px) * .66);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: .02em;
+    text-align: center;
+    opacity: .58;
+    overflow-wrap: break-word; /* UX-05：英文整词换行（anywhere 逐字母断行）；极长 token 由 .stream-word 钳制 */
+    text-shadow: 0 1px 7px color-mix(in srgb, var(--book-radio-paper) 55%, transparent);
+    transition: color .2s ease, opacity .2s ease, font-size .2s ease, background .2s ease;
+}
+/* 动态未来行在 prepare 前 hidden；class 无 display 但仍遵守仓库 [hidden] 规则 */
+.book-radio-caption .book-radio-lyric[hidden] { display: none; }
+.book-radio-caption .book-radio-lyric.is-past { opacity: .76; }
+.book-radio-caption .book-radio-lyric.is-next { opacity: .72; }
+.book-radio-caption .book-radio-lyric.is-current {
+    margin: 5px 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    color: var(--book-radio-ink);
+    background: linear-gradient(100deg,
+        transparent,
+        color-mix(in srgb, var(--book-radio-sheen) 52%, transparent) 18%,
+        color-mix(in srgb, var(--book-radio-sheen) 52%, transparent) 82%,
+        transparent);
+    font-size: var(--book-reader-font-size, 26px);
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: .025em;
+    opacity: 1;
+    scroll-margin-block: 12px;
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--book-radio-paper) 70%, transparent);
+}
+/* 单字与注音共同换行；词条的呼吸动画也作用于完整排版盒，
+   避免内联 ruby 的注音在滚动/字号重排后落到独立的绘制层。 */
+.book-radio-caption .stream-char { display: inline-block; }
+.book-radio-caption .codex-link { display: inline-block; }
+/* UX-05（P2-4）：英文整词盒——inline-block+nowrap 让普通词整体换行；
+   max-width 钳制极长 token 不把整栏撑破（不加 hyphens:auto）。 */
+.book-radio-caption .stream-word { display: inline-block; white-space: nowrap; max-width: 100%; }
+/* 水平空白（Zs）占位：inline-block 包裹后空白在 collapsing 下会失去宽度，按字保留。 */
+.book-radio-caption .stream-char.stream-space { white-space: pre; }
+.book-radio-caption ruby { ruby-position: over; ruby-align: center; }
+.book-radio-caption rt {
+    color: var(--book-radio-muted);
+    font-family: var(--font-shell);
+    font-size: max(11px, .46em);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+.book-radio-caption :is(.stream-read, .spoken) { color: var(--book-radio-accent); }
+
+/* 特殊聆听场景（isSpecialListen）沿用引擎的聆听条：放进动作面板里，不另起一条。
+   普通场景里引擎不显示它，display 由行内样式控制。 */
+body.book-mode .spread.book-radio .book-action-panel > .listen-bar {
+    margin: 0;
+    padding: 2px 4px 4px;
+    gap: var(--space-8);
+}
+body.book-mode .spread.book-radio .book-action-panel > .listen-bar span {
+    color: var(--book-radio-muted);
+    font: 11px/1.8 var(--font-reader);
+    letter-spacing: .08em;
+}
+body.book-mode .spread.book-radio .book-action-panel > .listen-bar .progress-track {
+    background: color-mix(in srgb, var(--book-radio-window-line) 55%, transparent);
+}
+body.book-mode .spread.book-radio .book-action-panel > .listen-bar .progress-fill {
+    background: var(--book-radio-accent);
+}
+
+/* ---------- 固定播放行：统一 48px 高的小圆角方形实体键 ---------- */
+body.book-mode .spread.book-radio .book-radio-transport {
+    flex: none;
+    display: grid;
+    grid-template-columns: 52px 56px 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    margin: 20px 0 18px;
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn) {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    min-width: 52px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    border: 1px solid var(--book-radio-key-line);
+    border-radius: 10px;
+    background: var(--book-radio-key);
+    box-shadow: var(--book-radio-key-shadow);
+    color: var(--book-radio-key-ink);
+    font-size: 0;
+    animation: none;
+    filter: none;
+    transform: none;
+    transition: filter .12s ease, translate .12s ease, box-shadow .12s ease;
+}
+body.book-mode .spread.book-radio .book-radio-transport .reader-pause {
+    width: 56px;
+    min-width: 56px;
+    border-color: var(--book-radio-key-main-line);
+    background: var(--book-radio-key-main);
+    box-shadow: var(--book-radio-key-main-shadow);
+    color: var(--book-radio-ink);
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn):hover {
+    filter: brightness(1.06);
+    transform: none;
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn):active:not(:disabled) {
+    translate: 0 1px;
+    box-shadow: inset 0 2px 4px color-mix(in srgb, var(--book-radio-ink) 24%, transparent);
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn):disabled {
+    opacity: .38;
+    filter: saturate(.45);
+    cursor: default;
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn):focus-visible {
+    outline: 2px solid var(--book-radio-focus);
+    outline-offset: 3px;
+}
+body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn) svg { width: 21px; height: 21px; }
+body.book-mode .spread.book-radio .book-radio-transport .reader-pause svg { width: 23px; height: 23px; }
+
+/* ---------- 底部动作面板：选项与自由输入合并进同一块轻玻璃 ---------- */
+body.book-mode .spread.book-radio .book-action-panel {
+    flex: none;
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    /* 填充层跟界面底色不透明度滑杆联动；描边高光保持不变，滑到最低时仍有轮廓。 */
+    background:
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--book-radio-paper) calc(40% * var(--book-radio-ui-alpha)), transparent),
+            color-mix(in srgb, var(--book-radio-paper) calc(28% * var(--book-radio-ui-alpha)), transparent)) padding-box,
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--book-radio-sheen) 42%, transparent),
+            color-mix(in srgb, var(--book-radio-window-line) 18%, transparent)) border-box;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+body.book-mode .spread.book-radio .book-action-panel[hidden] { display: none; }
+/* 台词还在走、选项尚未呈现时不留一条空玻璃条；特殊聆听条（行内 display:flex）仍照常显示。 */
+body.book-mode .spread.book-radio .book-action-panel:not(:has(> .book-choices > *)):not(:has(> .listen-bar[style*="flex"])) {
+    padding: 0;
+    border-width: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+body.book-mode .spread.book-radio .book-action-panel:focus-within {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--book-radio-focus) 18%, transparent);
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices {
+    display: flex;
+    flex-direction: row; /* 旧绘本的 .book-choices 是纵向列，这里必须显式改回行向 */
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+/* 两个故事选项并排；自由输入、语音 chip、输入方式切换行、引导气泡、下一章主按钮独占整行。
+   （不能用 auto-fit 网格：动作区同时挂着这些异构子节点，minmax(0,1fr) 会被切成 1px 窄列。） */
+body.book-mode .spread.book-radio .book-action-panel .book-choices > .choice-btn {
+    flex: 1 1 calc(50% - 3px);
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices > :is(.choice-input, .mic-guide-bubble, .next-chapter) {
+    flex: 1 1 100%;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices > .parent-write-row { flex: 1 1 100%; }
+/* 首次语音引导：新版右栏没有左页 hotspot，气泡已由 voice-discovery 挂进 .book-choices，
+   但基础样式仍是「贴着话筒的 fixed 浮层」——在收音机面板里会压住歌词。
+   这里把它收成面板内的一条安静提示行（不拦截指针；8s 后照常自隐）。 */
+body.book-mode .spread.book-radio .book-action-panel .book-choices > .mic-guide-bubble.guide-inline {
+    position: static;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    top: auto;
+    z-index: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--book-radio-window-line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--book-radio-paper) 58%, transparent);
+    color: color-mix(in srgb, var(--book-radio-ink) 82%, var(--book-radio-muted));
+    font: 12.5px/1.65 var(--font-reader);
+    letter-spacing: .02em;
+    text-align: center;
+    box-shadow: none;
+    pointer-events: none;
+    animation: none;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices > .mic-guide-bubble.guide-inline .mgb-sub {
+    margin-top: 2px;
+    color: color-mix(in srgb, var(--book-radio-ink) 30%, var(--book-radio-muted));
+    font-size: 11px;
+    opacity: 1;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices > .mic-guide-bubble.guide-inline::after {
+    display: none;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 8px;
+    border: 1px solid var(--book-radio-window-line);
+    border-radius: 12px;
+    background: var(--book-radio-window);
+    box-shadow: var(--book-radio-window-shadow);
+    color: var(--book-radio-ink);
+    font: 600 15px/1.5 var(--font-reader);
+    text-align: center;
+    text-shadow: none;
+    animation: none;
+    filter: none;
+    transform: none;
+    transition: color .12s ease, border-color .12s ease, translate .12s ease;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn:hover {
+    border-color: color-mix(in srgb, var(--book-radio-accent) 45%, var(--book-radio-window-line));
+    background: var(--book-radio-window);
+    color: var(--book-radio-accent);
+    filter: none;
+    transform: none;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn:active:not(:disabled) {
+    translate: 0 1px;
+    box-shadow: inset 0 2px 4px color-mix(in srgb, var(--book-radio-ink) 24%, transparent);
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn:focus-visible {
+    outline: 2px solid var(--book-radio-focus);
+    outline-offset: 2px;
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn svg { width: 18px; height: 18px; flex: none; }
+
+/* 家长帮写：选项下方的低权重文字入口。 */
+body.book-mode .spread.book-radio .book-action-panel .book-choices .parent-write-entry {
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--book-radio-muted);
+    font: 13px/1.5 var(--font-reader);
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .parent-write-entry:hover {
+    color: var(--book-radio-ink);
+    background: var(--book-radio-window);
+}
+body.book-mode .spread.book-radio .book-action-panel .book-choices .parent-write-entry svg { width: 16px; height: 16px; opacity: .8; }
+
+/* 自由输入：面板本身是输入窗，打字行不再画第二层框。它是 .book-choices 里追加的
+   整行子节点（engine.mountFreeInput），必须独占一行，不能和两个选项挤在一起。 */
+body.book-mode .spread.book-radio .book-action-panel .choice-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    filter: none;
+    animation: none;
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input:focus-within {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--book-radio-focus) 40%, transparent);
+}
+/* 收起态必须真的收起：上面的 display:flex 会盖掉 hidden 语义（先写在这，防同一个坑）。 */
+body.book-mode .spread.book-radio .book-action-panel .choice-input[hidden] {
+    display: none;
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    height: 44px;
+    padding: 0 6px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--book-radio-ink);
+    font: 16px var(--font-reader);
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input input::placeholder {
+    color: var(--book-radio-muted);
+    opacity: 1;
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input button {
+    width: 42px;
+    min-width: 42px;
+    height: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--book-radio-key-line);
+    border-radius: 10px;
+    background: var(--book-radio-key);
+    box-shadow: var(--book-radio-key-shadow);
+    color: var(--book-radio-key-ink);
+    cursor: pointer;
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input button:hover {
+    border-color: var(--book-radio-accent);
+    color: var(--book-radio-accent);
+    background: var(--book-radio-key);
+}
+body.book-mode .spread.book-radio .book-action-panel .choice-input button:focus-visible {
+    outline: 2px solid var(--book-radio-focus);
+    outline-offset: 2px;
+}
+
+/* 窄屏时旧绘本页码让位（收音机字号键平时已收起，故事名放得下，不再隐藏标题）。
+   3.0 全画幅舞台由 ui-v3-toon.css 独立管理浮层几何，避免被旧分栏断点改写。 */
+@media (max-width: 1120px) {
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .radio-panel > .reader-page-header > .pagenum { display: none; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .radio-panel > .reader-page-header { justify-content: flex-end; }
+}
+
+/* 小尺寸横屏：收紧内距与缝宽，播放行仍保持 48px。 */
+@media (max-width: 900px), (max-height: 560px) {
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .radio-panel { padding: 18px 16px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio :is(.book-radio-header, .reader-page-header) { padding-bottom: 10px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio [data-book-font] { min-width: 34px; min-height: 34px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-caption { padding: 6px 2px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-transport { margin: 12px 0 12px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel { padding: 6px; gap: 5px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices { gap: 5px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices .choice-btn { padding: 6px 8px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .choice-input { min-height: 46px; }
+}
+@media (max-width: 899px) {
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices .choice-btn {
+        gap: 0;
+        padding: 6px 4px;
+        font-size: 13px;
+    }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices .choice-btn svg {
+        display: none;
+    }
+}
+@media (max-height: 460px) {
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .radio-panel { padding: 8px 10px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio :is(.book-radio-header, .reader-page-header) { padding-bottom: 0; justify-content: flex-end; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio :is(.book-radio-header, .reader-page-header) > :is(.book-radio-title, .pagenum, span, h2) { display: none; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio [data-book-font] { min-width: 30px; min-height: 30px; padding: 0 2px; }
+    /* 极矮窗口把纵向空间尽量让给当前句：内距、外边距一起收紧。 */
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-caption { padding: 2px 0; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-caption > .book-radio-lyrics { padding: 2px 0; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-caption .book-radio-lyric.is-current { margin: 2px 0; padding: 8px 10px; line-height: 1.5; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices > .mic-guide-bubble.guide-inline { padding: 6px 8px; font-size: 12px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices > .mic-guide-bubble.guide-inline .mgb-sub { display: none; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-radio-transport { margin: 4px 0; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel { padding: 4px; gap: 4px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .book-choices { gap: 4px; }
+    body.book-mode:not(.ui-v3-toon) .spread.book-radio .book-action-panel .choice-input { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.book-mode .spread.book-radio .book-radio-lyric,
+    body.book-mode .spread.book-radio .book-radio-transport :is(.transport-button, .choice-btn),
+    body.book-mode .spread.book-radio .book-action-panel .choice-btn,
+    body.book-mode .spread.book-radio .book-radio-fonts,
+    body.book-mode .spread.book-radio [data-book-font] {
+        transition: none;
+        animation: none;
+    }
+    body.book-mode .decor-sun::before,
+    body.book-mode .decor-waves i,
+    body.book-mode .decor-bubbles i {
+        animation: none;
+    }
+    body.book-mode .decor-bubbles { display: none; }
+}
+
 /* ---------- 窄屏旋转提示弹窗 ---------- */
 .rotate-hint {
     position: fixed; inset: 0; z-index: 95;
@@ -286,3 +948,12 @@ body.book-mode .listen-bar { margin-top: .4em; }
 }
 .rh-ok:hover { filter: brightness(1.05); }
 .rh-never { color: #8a97a5; font-size: 12px; display: flex; align-items: center; gap: var(--space-6); cursor: pointer; }
+
+/* 选项朗读联动高亮：绘本按钮与仍物化的 hotspot 同一套语义。 */
+body.book-mode .book-choices .choice-btn.is-spoken,
+body.book-mode .spread.book-radio .book-action-panel .book-choices .choice-btn.is-spoken {
+    border-color: color-mix(in srgb, var(--book-radio-accent, var(--gold, var(--gold-500))) 78%, var(--paper-line, #b6a88f));
+}
+body.book-mode .hotspot.is-spoken {
+    border-color: color-mix(in srgb, var(--book-radio-accent, var(--gold, var(--gold-500))) 78%, #645844);
+}

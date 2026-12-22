@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="且听风吟徽章">
+  <defs>
+    <radialGradient id="listenWindBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#F0FBF3"/>
+      <stop offset="50%" stop-color="#A6DCC8"/>
+      <stop offset="100%" stop-color="#549E98"/>
+    </radialGradient>
+    <linearGradient id="listenWindGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="listenWindShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#283340" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#listenWindShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#listenWindBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#E4FAF2" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#listenWindGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 74 C56 61 76 58 92 66 C100 70 109 70 114 63 C116 58 112 54 108 56 C105 58 106 62 109 63" stroke="#283340" stroke-width="8"/>
+      <path d="M44 74 C56 61 76 58 92 66 C100 70 109 70 114 63 C116 58 112 54 108 56 C105 58 106 62 109 63" stroke="#CFF2E6" stroke-width="4.2"/>
+
+      <path d="M48 115 C64 123 84 121 100 111" stroke="#283340" stroke-width="8"/>
+      <path d="M48 115 C64 123 84 121 100 111" stroke="#FFF9E9" stroke-width="4.2"/>
+
+      <path d="M38 102 C52 84 74 86 86 96 C94 103 106 102 112 94 C116 88 112 81 105 82 C100 83 98 88 101 92" stroke="#283340" stroke-width="8"/>
+      <path d="M38 102 C52 84 74 86 86 96 C94 103 106 102 112 94 C116 88 112 81 105 82 C100 83 98 88 101 92" stroke="#FFF9E9" stroke-width="4.2"/>
+    </g>
+
+    <path d="M103 76 C107 68 115 66 121 70 C117 78 109 81 103 76 Z" fill="#F08A5D" stroke="#283340" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M106 75 C110 72 114 70 118 70" fill="none" stroke="#283340" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+
+    <g fill="ivory">
+      <circle cx="118" cy="104" r="3.4"/>
+      <circle cx="38" cy="66" r="2.8"/>
+      <circle cx="122" cy="48" r="2.2"/>
+    </g>
+    <path d="M47 42 L49.2 47.8 L55 50 L49.2 52.2 L47 58 L44.8 52.2 L39 50 L44.8 47.8 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

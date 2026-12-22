@@ -13,7 +13,7 @@ export function splashProgress(pct: number): void {
     el?.setAttribute('aria-valuenow', String(progress));
     el?.setAttribute('aria-label', t('boot.loading'));
     if (!splashStatusOverride) {
-        const key = progress < 30 ? 'boot.charging' : progress < 85 ? 'boot.bubbles' : 'boot.surface';
+        const key = 'boot.bubbles';
         const status = document.getElementById('bs-status');
         if (status) { status.textContent = t(key); status.dataset.i18n = key; }
     }
@@ -32,4 +32,9 @@ export function splashShow(statusText: string): void {
 export function splashHide(): void {
     stopLoadingSound?.(); stopLoadingSound = null;
     document.getElementById("boot-splash")?.classList.add("bs-out");
+    // UX-08：收屏即复位——状态行重新挂回有效 data-i18n key（后续语言切换可再翻译、
+    // 下一次加载的进度更新直接接管），override 清零避免残留到下一轮加载。
+    splashStatusOverride = false;
+    const st = document.getElementById("bs-status");
+    if (st) st.dataset.i18n = "boot.bubbles";
 }

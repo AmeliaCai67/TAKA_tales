@@ -1,0 +1,425 @@
+/* Age-specific choice rendering (Task 5)
+   Layout and visual styling only: no artwork tinting, no script execution. */
+
+.choice-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.age-choice-picture,
+.age-choice-hybrid {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.age-choice-picture {
+  min-height: 96px;
+  min-width: 96px;
+  font-size: 1.25rem;
+  flex: 1 1 40%;
+}
+
+.age-choice-hybrid {
+  min-height: 64px;
+  font-size: 1rem;
+  flex: 1 1 45%;
+}
+
+.age-choice-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.age-choice-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.age-choice-label {
+  display: block;
+  line-height: 1.25;
+}
+
+/* 传输键（上一句/暂停/下一句）独占一行：选项永远落在它下面，不共享同一行。 */
+body:not(.book-mode) #choices > .reader-transport {
+  flex: 1 1 100%;
+}
+/* Tint only the icon stroke so the two cards in a pair are distinguishable,
+   without painting the original illustration behind them. */
+.choice-btn[data-choice-index="0"] .age-choice-icon {
+  color: #2a9d8f;
+}
+
+.choice-btn[data-choice-index="1"] .age-choice-icon {
+  color: #e76f51;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .age-choice-icon,
+  .age-choice-picture,
+  .age-choice-hybrid {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 游客首次选龄浮层（Task 14）：家长向，覆盖在启动门/书架之上。 */
+.age-band-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 13, 20, 0.78);
+  backdrop-filter: blur(4px);
+}
+.age-band-overlay[hidden] {
+  display: none;
+}
+.age-band-modal {
+  width: min(560px, 100%);
+  max-height: calc(100svh - 48px);
+  overflow: auto;
+  padding: 28px 24px 24px;
+}
+.ab-note {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.ab-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.ab-band {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  border: 2px solid color-mix(in srgb, var(--paper-line) 45%, transparent);
+  border-radius: 16px;
+  /* 弹窗是主题纸面（--paper/--paper-ink）；选项只做同色系深浅差，
+     不要再写死深色底，否则暖纸主题下会变成深底深字。 */
+  background: color-mix(in srgb, var(--paper-ink) 6%, var(--paper));
+  color: var(--paper-ink);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+.ab-band:hover,
+.ab-band:focus-visible {
+  border-color: var(--gold, var(--gold-300));
+  background: color-mix(in srgb, var(--paper-ink) 12%, var(--paper));
+  outline: none;
+}
+.ab-band:active {
+  transform: scale(0.98);
+}
+.ab-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--gold, var(--gold-300));
+}
+.ab-label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.ab-desc {
+  font-size: 12px;
+  opacity: 0.85;
+  text-align: center;
+  line-height: 1.4;
+}
+.ab-skip {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(179, 195, 187, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+.ab-skip:hover,
+.ab-skip:focus-visible {
+  border-color: rgba(179, 195, 187, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+@media (max-width: 420px) {
+  .age-band-modal {
+    padding: 22px 18px 18px;
+  }
+  .ab-band {
+    flex: 1 1 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+  .ab-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .ab-desc {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-band,
+  .ab-skip {
+    transition: none;
+  }
+}
+
+/* 年龄引导：装饰层不接点击。3-4 首次成功操作前有手势点，呼吸光保留；4-5 只有呼吸；5-6 不主动提示。 */
+@keyframes age-guide-breath {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--gold, var(--gold-300)) 45%, transparent); }
+}
+body[data-age-guide="gesture"] .choice-btn.age-choice-picture,
+body[data-age-guide="breathing"] .choice-btn.age-choice-hybrid,
+body[data-age-guide="gesture"] .hotspot,
+body[data-age-guide="breathing"] .hotspot,
+body[data-age-guide="gesture"] .scene-touch,
+body[data-age-guide="breathing"] .scene-touch {
+  animation: age-guide-breath 2.8s ease-in-out infinite;
+}
+body[data-age-guide="gesture"] .choice-btn.age-choice-picture { position: relative; }
+body[data-age-guide="gesture"]:not(.age-guide-dismissed) .choice-btn.age-choice-picture::after,
+body[data-age-guide="gesture"]:not(.age-guide-dismissed) .hotspot::after,
+body[data-age-guide="gesture"]:not(.age-guide-dismissed) .scene-touch::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 50%;
+  background: var(--gold, var(--gold-300));
+  pointer-events: none;
+}
+/* 3-4 仍隐藏记忆库入口（codexStyle: none）。
+   成就入口（设置抽屉「成就」行、书架 [data-act="ach"]）自 2026-12-22 起全年龄段可见，不再按龄隐藏。 */
+body[data-age-band="3-4"] #rd-codex,
+body[data-age-band="3-4"] [data-act="codex"] {
+  display: none !important;
+}
+.codex-card.age-codex-lite .age-codex-more { margin-top: 8px; }
+.codex-card.age-codex-lite .age-codex-more summary { cursor: pointer; }
+
+/* 低龄自然停点（Task 15）：只是提议，不锁内容、不显示倒计时。 */
+.rest-point-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 9, 16, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.rest-point-overlay[hidden] {
+  display: none;
+}
+.rest-point-panel {
+  width: min(520px, 100%);
+  padding: 30px 24px 24px;
+  border: 1px solid var(--paper-line, #b5d3d4);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--surface, #0d1921), var(--paper, #f2e6cf) 70%);
+  box-shadow: var(--panel-shadow, 0 20px 60px rgba(0, 0, 0, 0.45));
+}
+.rest-point-line {
+  margin: 0 0 22px;
+  color: var(--paper-ink, #22343d);
+  font: 20px/1.6 var(--font-reader, inherit);
+  text-align: center;
+}
+.rest-point-actions {
+  display: flex;
+  gap: 14px;
+}
+.rest-point-actions .choice-btn {
+  flex: 1 1 0;
+  min-height: 64px;
+  border-radius: 16px;
+  font-size: 17px;
+}
+.rest-point-actions .rest-continue {
+  background: var(--gold, var(--gold-300));
+  color: var(--bg-deep, #051018);
+}
+.rest-point-actions .rest-tomorrow {
+  background: transparent;
+  border: 1px solid var(--paper-line, #b5d3d4);
+  color: var(--paper-ink, #22343d);
+}
+@media (max-width: 420px) {
+  .rest-point-actions {
+    flex-direction: column;
+  }
+}
+
+#sticker-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  margin-right: 2px;
+  border: 0;
+  background: none;
+  color: var(--ui-stage-ink, #dce8df);
+  opacity: 0.82;
+  cursor: pointer;
+}
+#sticker-btn[hidden] {
+  display: none;
+}
+#stage > .hud #sticker-btn:hover,
+#stage > .hud #sticker-btn:focus-visible {
+  opacity: 1;
+  color: var(--ui-stage-ink-strong, var(--gold-200));
+  outline: none;
+}
+#sticker-btn svg {
+  width: 24px;
+  height: 24px;
+}
+.sticker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 9, 16, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.sticker-overlay[hidden] {
+  display: none;
+}
+.sticker-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100svh - 48px);
+  overflow: auto;
+  padding: 30px 24px 24px;
+  border: 1px solid var(--paper-line, #b5d3d4);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--surface, #0d1921), var(--paper, #f2e6cf) 70%);
+  box-shadow: var(--panel-shadow, 0 20px 60px rgba(0, 0, 0, 0.45));
+}
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 16px;
+}
+.sticker {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold, var(--gold-300)) 45%, var(--paper-line, #b5d3d4));
+  border-radius: 22px;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08));
+  color: var(--gold, var(--gold-300));
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.sticker:hover,
+.sticker:focus-visible {
+  transform: translateY(-2px);
+  outline: 2px solid var(--ui-focus, #8fd0ff);
+  outline-offset: 2px;
+}
+.sticker:active {
+  transform: scale(0.94);
+}
+.sticker-art {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+.sticker-art svg {
+  width: 100%;
+  height: 100%;
+}
+.sticker img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.sticker-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--paper-line, #b5d3d4);
+  border-radius: 50%;
+  background: var(--paper, #f2e6cf);
+  cursor: pointer;
+}
+.sticker-close::before,
+.sticker-close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--paper-ink, #22343d);
+}
+.sticker-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.sticker-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.sticker-close:focus-visible {
+  outline: 2px solid var(--ui-focus, #8fd0ff);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-age-guide] .choice-btn,
+  body[data-age-guide] .hotspot,
+  body[data-age-guide] .scene-touch,
+  body[data-age-guide] .choice-btn::after,
+  body[data-age-guide] .hotspot::after,
+  body[data-age-guide] .scene-touch::after {
+    animation: none !important;
+  }
+}

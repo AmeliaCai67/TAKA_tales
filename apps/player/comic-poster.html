@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>章后总结海报预览</title>
+</head>
+<body>
+    <main class="preview-shell">
+        <form class="preview-toolbar" id="controls">
+            <label>章节
+                <select id="chapter"></select>
+            </label>
+            <label id="ch01-branch-wrap">ch01 剧情分支
+                <select id="ch01-branch">
+                    <option value="ending_a">归乡线（ending_a）</option>
+                    <option value="ending_b">日落羁绊线（ending_b）</option>
+                    <option value="dream">梦境彩蛋线（dream）</option>
+                </select>
+            </label>
+            <label>比例
+                <select id="ratio">
+                    <option value="3:4">3:4 朋友圈</option>
+                    <option value="9:16">9:16 小红书</option>
+                </select>
+            </label>
+            <label>主题
+                <select id="theme">
+                    <option value="warm">暖纸 warm</option>
+                    <option value="eyecare">护眼 eyecare</option>
+                </select>
+            </label>
+            <label>构图
+                <select id="layout">
+                    <option value="cover">单页典藏卡（封面）</option>
+                    <option value="comic">结局小漫画</option>
+                </select>
+            </label>
+            <button type="button" id="export">一键导出高清图</button>
+        </form>
+        <section class="preview-stage">
+            <div id="stage"></div>
+            <p class="preview-status" id="status"></p>
+            <figure class="preview-export" id="export-preview" hidden>
+                <img id="export-image" alt="导出预览">
+            </figure>
+        </section>
+    </main>
+    <script type="module" src="./src/comic-poster/preview.ts"></script>
+</body>
+</html>

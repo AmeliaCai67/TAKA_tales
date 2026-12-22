@@ -1,0 +1,312 @@
+/* 序章第一幕：开场 CG → 拖拽塔卡去珊瑚 → 旁白收束气泡。
+   拼贴层（collage-props / collage-grain）仍是四层舞台的骨架，只加自己的类名；
+   不改 .portrait-bg、.portrait-characters 和 #reader-sheet 的既有规则。 */
+
+.portrait-camera > .collage-props {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.portrait-camera > .collage-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(90, 78, 62, .18) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(70, 60, 48, .14) 0 1px, transparent 1.5px);
+  background-size: 7px 9px, 11px 8px;
+  opacity: .45;
+}
+
+.collage-props[hidden],
+.collage-grain[hidden],
+.prelude-cg[hidden],
+.prelude-cg-fallback[hidden],
+.prelude-bubbles[hidden] {
+  display: none;
+}
+
+/* 前奏期间不激活正文，阅读卡整张不亮；旁白开始（拖到珊瑚）后由脚本摘掉这个类。 */
+body.pre-sequence-active #reader-sheet {
+  visibility: hidden;
+}
+
+/* 旋转提示的真正关闭是 hidden=true。这里再藏一层，避免观察器晚一拍时盖住 CG。 */
+body.pre-sequence-active .rotate-hint {
+  display: none;
+}
+
+/* 拼贴道具层仍是舞台骨架的一部分：future 包可能按 stageCue.activeProps 挂图，
+   这里只保留最小位姿与摆动动画，不再有贴纸底框和点亮态。 */
+.collage-props > i {
+  position: absolute;
+  width: 20%;
+  height: 16%;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+.collage-props > i.prop-wiggle {
+  animation: collage-prop-wiggle 500ms ease;
+}
+
+@keyframes collage-prop-wiggle {
+  50% { transform: translate(-50%, -50%) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage-props > i.prop-wiggle { animation: none; }
+}
+
+/* ===== 1. 开场 CG：全幅盖住背景/角色/前景珊瑚，在颗粒层之下 ===== */
+.portrait-camera > .prelude-cg {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  /* .portrait-camera 本身 pointer-events:none，CG 层必须自己打开，
+     否则「点击跳过」和整层跳过都点不到。 */
+  pointer-events: auto;
+  overflow: hidden;
+  background: #04121f;
+  opacity: 1;
+  transition: opacity .42s ease;
+}
+
+.prelude-cg.is-leaving {
+  opacity: 0;
+}
+
+.prelude-cg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 视频缺失时的深海占位：深蓝渐层 + 两团缓慢漂移的暖光，不放字幕。 */
+.prelude-cg-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #16405e 0%, #0a2135 45%, #04101c 100%);
+}
+
+.prelude-cg-fallback::before,
+.prelude-cg-fallback::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: .5;
+}
+
+.prelude-cg-fallback::before {
+  left: 12%;
+  top: 18%;
+  width: 42%;
+  height: 34%;
+  background: radial-gradient(circle, rgba(255, 206, 140, .28), transparent 70%);
+  animation: prelude-cg-drift 9s ease-in-out infinite alternate;
+}
+
+.prelude-cg-fallback::after {
+  right: 8%;
+  bottom: 14%;
+  width: 52%;
+  height: 40%;
+  background: radial-gradient(circle, rgba(96, 190, 190, .22), transparent 70%);
+  animation: prelude-cg-drift 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes prelude-cg-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4%, -6%, 0) scale(1.08); }
+}
+
+.prelude-cg-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(28% + env(safe-area-inset-bottom, 0px));
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(4, 16, 28, .55);
+  color: #f1e5cf;
+  font: 13px/1.5 var(--font-shell, system-ui, sans-serif);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.prelude-cg-skip {
+  position: absolute;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  min-width: 64px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(241, 229, 207, .4);
+  border-radius: 999px;
+  background: rgba(4, 16, 28, .5);
+  color: #f1e5cf;
+  font: 13px/1 var(--font-shell, system-ui, sans-serif);
+  letter-spacing: .08em;
+}
+
+.prelude-cg-skip:focus-visible {
+  outline: 2px solid #ffe2a8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prelude-cg-fallback::before,
+  .prelude-cg-fallback::after { animation: none; }
+  .portrait-camera > .prelude-cg { transition: none; }
+}
+
+/* ===== 2. 可拖拽塔卡 + 手绘引导 ===== */
+#taka-figure.is-prelude-draggable {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+#taka-figure.is-prelude-draggable.gesture-pressed {
+  cursor: grabbing;
+}
+
+/* 引导挂在角色安全带里（坐标与塔卡一致），不拦指针。 */
+.prelude-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.prelude-hint-trail {
+  position: absolute;
+  height: 0;
+  border-top: 2px dashed rgba(255, 226, 168, .62);
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, .4));
+  animation: prelude-hint-flow 2.6s ease-in-out infinite;
+}
+
+.prelude-hint-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(6, 20, 34, .62);
+  color: #ffe9c4;
+  font: 13px/1.5 var(--font-shell, system-ui, sans-serif);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 226, 168, .18);
+}
+
+@keyframes prelude-hint-flow {
+  0%, 100% { opacity: .45; }
+  50% { opacity: .95; }
+}
+
+/* ===== 4. 海底杂物：塔卡碰一下，晃两下消散 ===== */
+.prelude-debris {
+  position: absolute;
+  width: 22px;
+  height: 16px;
+  margin: -8px 0 0 -11px;
+  z-index: 6;
+  border-radius: 3px 6px 3px 5px;
+  background: linear-gradient(160deg, #8ea0a0, #4d6462 70%);
+  box-shadow: 0 1px 3px rgba(0, 12, 24, .45);
+  opacity: .92;
+  pointer-events: none;
+}
+
+.prelude-debris::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 22%;
+  width: 56%;
+  height: 18%;
+  border-radius: 999px;
+  background: rgba(226, 240, 236, .45);
+}
+
+.prelude-debris.is-cleared {
+  animation: prelude-debris-clear .52s ease forwards;
+}
+
+@keyframes prelude-debris-clear {
+  20% { transform: translateY(-2px) rotate(-8deg); }
+  45% { transform: translateY(-5px) rotate(9deg); }
+  100% { transform: translateY(4px) scale(.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prelude-hint-trail { animation: none; opacity: .7; }
+  .prelude-debris.is-cleared { animation: none; opacity: 0; }
+}
+
+/* ===== 5. 收束气泡：从塔卡上方往海面浮 ===== */
+.prelude-bubbles {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.prelude-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 246, 250, .75);
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .85), rgba(190, 232, 244, .18) 58%, transparent 72%);
+  opacity: 0;
+  animation: prelude-bubble-rise 2.2s ease-out forwards;
+}
+
+.prelude-bubble:nth-child(2n) { width: 9px; height: 9px; margin: -4px 0 0 -4px; animation-name: prelude-bubble-rise-left; }
+.prelude-bubble:nth-child(3n) { width: 15px; height: 15px; margin: -7px 0 0 -7px; animation-name: prelude-bubble-rise-right; animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+
+@keyframes prelude-bubble-rise {
+  0% { transform: translate(0, 0) scale(.7); opacity: 0; }
+  18% { opacity: .9; }
+  100% { transform: translate(10px, -150px) scale(1.08); opacity: 0; }
+}
+
+@keyframes prelude-bubble-rise-left {
+  0% { transform: translate(0, 0) scale(.7); opacity: 0; }
+  18% { opacity: .85; }
+  100% { transform: translate(-26px, -132px) scale(1); opacity: 0; }
+}
+
+@keyframes prelude-bubble-rise-right {
+  0% { transform: translate(0, 0) scale(.7); opacity: 0; }
+  18% { opacity: .9; }
+  100% { transform: translate(34px, -168px) scale(1.12); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prelude-bubble { animation: none; opacity: 0; }
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="已经不用再战斗了徽章">
+  <defs>
+    <radialGradient id="missionBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#D8ECF2"/>
+      <stop offset="50%" stop-color="#4A8BA8"/>
+      <stop offset="100%" stop-color="#1B4258"/>
+    </radialGradient>
+    <linearGradient id="missionGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="missionShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0F2E3F" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#missionShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#missionBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#DCF0F6" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#missionGloss)" transform="rotate(-18 66 48)"/>
+
+    <rect x="42" y="48" width="76" height="60" rx="14" fill="#C9D5E3" stroke="#283340" stroke-width="4.5"/>
+    <rect x="50" y="56" width="60" height="44" rx="8" fill="#283340" stroke="#283340" stroke-width="3"/>
+    <g stroke="#DCE6F0" stroke-width="2.6" stroke-linecap="round" opacity="0.5">
+      <path d="M56 63 H62"/>
+      <path d="M68 63 H74"/>
+      <path d="M88 63 H94"/>
+      <path d="M98 63 H104"/>
+      <path d="M56 70 H60"/>
+      <path d="M100 70 H104"/>
+      <path d="M56 86 H60"/>
+      <path d="M100 86 H104"/>
+      <path d="M56 93 H64"/>
+      <path d="M70 93 H76"/>
+      <path d="M96 93 H102"/>
+    </g>
+    <path d="M73.6 72.6 A9 9 0 1 0 86.4 72.6" fill="none" stroke="#FFD166" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M80 68 V78" fill="none" stroke="#FFD166" stroke-width="3.4" stroke-linecap="round"/>
+    <g transform="translate(58 120) rotate(90) scale(0.8)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g transform="translate(82 124) rotate(100) scale(0.8)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g transform="translate(104 120) rotate(80) scale(0.8)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="36" cy="62" r="2.6"/>
+      <circle cx="126" cy="88" r="2.2"/>
+      <circle cx="40" cy="104" r="2"/>
+    </g>
+    <path d="M104 30 L106.3 35.7 L112 38 L106.3 40.3 L104 46 L101.7 40.3 L96 38 L101.7 35.7 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

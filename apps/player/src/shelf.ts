@@ -3,10 +3,11 @@
 // 登录后左上角可切换孩子（切换后角标/成就随孩子隔离的存储而变）
 import { loadStoriesIndex } from "./story";
 import { ICON_CHILD, ICON_LOG, ICON_CODEX, ICON_SETTINGS, ICON_PARENT } from "./icons";
-import { themeControl, PICKER_CHEVRON } from "./theme";
+import { themeOptions, PICKER_CHEVRON } from "./theme";
 import type { StoryMeta } from "./story";
 import { session, selectedChild } from "./session";
 import { selectChild, openParentModal } from "./auth";
+import { openParentDashboard } from "./parent-gate";
 import { openArchive } from "./archive";
 import { openCodexPanel } from "./codex";
 import { switchLang } from "./language-switch";
@@ -16,6 +17,7 @@ import { speechPref } from "./settings";
 import { renderBadges, clearBadge } from "./badge";
 import { unlockedAchievementIds } from "./achievements";
 import { ICON_ACHIEVEMENT_SM } from "./icons";
+import { setUiV2ReaderActive } from "./ui-v2";
 
 let pickHandler: (s: StoryMeta) => void = () => {};
 let knownStories: StoryMeta[] | undefined;
@@ -35,6 +37,7 @@ export function hideShelf(): void {
 }
 
 export function showShelf(preparedStories?: StoryMeta[]): Promise<void> {
+    setUiV2ReaderActive(false);
     if (preparedStories?.length) knownStories = preparedStories;
     const el = document.getElementById("shelf-screen")!;
     el.hidden = false;
@@ -64,7 +67,10 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
     const summaryOf = (s: StoryMeta) => lang === "en" ? (s.alt?.en?.summary || s.summary) : s.summary;
     const achOf = (s: StoryMeta) => {
         const got = s.achIds.filter(id => unlocked.has(id)).length;
-        return s.achIds.length ? `<span class="sc-ach"><span class="sc-ach-ico">${ICON_ACHIEVEMENT_SM}</span>${got}/${s.achIds.length}</span>` : "";
+        if (!s.achIds.length) return "";
+        /* UX-07（P2-8）：成就徽章独立放封面区（不再挤在阅读状态旁的 sc-foot/jh-foot 里）；
+           aria 带完整数量（「已得 5 个成就，共 8 个」），可见文本带「成就」字样。 */
+        return `<span class="sc-ach" aria-label="${t("shelf.ach_badge_aria", { got, total: s.achIds.length })}"><span class="sc-ach-ico">${ICON_ACHIEVEMENT_SM}</span><span class="sc-ach-text">${t("shelf.ach_badge", { got, total: s.achIds.length })}</span></span>`;
     };
     const coverOf = (s: StoryMeta) => s.cover
         ? `<img class="sc-cover" src="${s.cover}" alt="${titleOf(s)} cover">`
@@ -85,11 +91,12 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
     const heroCard = hero ? `<button class="shelf-card journey-hero" data-id="${hero.id}">
         ${stepChip(heroI + 1, true)}
         ${coverOf(hero)}
+        ${achOf(hero)}
         <div class="jh-body">
             <div class="jh-kicker">${t("shelf.chapter_n", { n: heroI + 1 })} · ${t("shelf.up_next")}</div>
             <div class="jh-title">${titleOf(hero)}</div>
             <div class="jh-summary">${summaryOf(hero) || ""}</div>
-            <div class="jh-foot"><span class="sc-badge ${hb.cls}">${hb.text}</span>${achOf(hero)}</div>
+            <div class="jh-foot"><span class="sc-badge ${hb.cls}">${hb.text}</span></div>
             <span class="jh-cta">${t(hb.cls === "going" ? "shelf.hero_continue" : "shelf.hero_start")}</span>
         </div>
     </button>` : "";
@@ -103,10 +110,11 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
             return `<button class="shelf-card journey-card" data-id="${x.s.id}" style="animation-delay:${60 * (k + 1)}ms">
             ${stepChip(x.i + 1, false)}
             ${coverOf(x.s)}
+            ${achOf(x.s)}
             <div class="sc-body">
                 <div class="sc-title">${titleOf(x.s)}</div>
                 <div class="sc-summary">${summaryOf(x.s) || ""}</div>
-                <div class="sc-foot"><span class="sc-badge ${b.cls}">${b.text}</span>${achOf(x.s)}</div>
+                <div class="sc-foot"><span class="sc-badge ${b.cls}">${b.text}</span></div>
             </div>
         </button>`;
         });
@@ -118,13 +126,16 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
             <span class="shell-logo">${lang === "en" ? "TAKA" : "塔卡"}</span>
             <div class="st-actions">
                 ${chip}
-                ${themeControl()}
-                ${session.token ? "" : `<button data-act="parent">${ICON_PARENT}${t("gate.parent")}</button>`}
+                ${`<button data-act="parent">${ICON_PARENT}${t("gate.parent")}</button>`}
                 <details class="shell-tools"><summary>${ICON_SETTINGS}<span>${t("shell.tools")}</span></summary>
                     <div class="shell-tool-menu">
                         <button data-act="speech">${speechPref.on ? t("shelf.speech_on") : t("shelf.speech_off")}</button>
                         <button data-act="settings">${t("shelf.settings")}</button>
                         <button class="lang-toggle" data-act="lang">中 / EN</button>
+                        <div class="shell-theme">
+                            <span class="st-theme-label">${t("shell.theme")}</span>
+                            ${themeOptions().map(o => `<button type="button" data-theme-option="${o.value}" aria-selected="${o.selected}"><span class="picker-check" aria-hidden="true">✓</span><span>${o.label}</span></button>`).join("")}
+                        </div>
                     </div>
                 </details>
             </div>
@@ -141,7 +152,8 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
             <p class="shell-footer">${t("shell.shelf_footer")}</p>
         </div>`;
 
-    // 顶栏按钮复用隐藏 emoji 按钮的既有接线（成就/语音/设置）；「家 长」仅未登录显示（spec §2.4）
+    // 顶栏按钮复用隐藏 emoji 按钮的既有接线（成就/语音/设置）；「家 长」登录前后都显示（阻塞-2：
+    // 登录后不再只藏在孩子下拉里；旧 spec §2.4 的「仅未登录显示」已被取代）
     el.querySelector('[data-act="books"]')!.addEventListener("click", () => { clearBadge("books"); void openArchive(); });
     el.querySelector('[data-act="codex"]')!.addEventListener("click", () => { clearBadge("codex"); void openCodexPanel(); });
     el.querySelector('[data-act="ach"]')!.addEventListener("click", () => { clearBadge("ach"); document.getElementById("ach-btn")!.click(); });
@@ -177,26 +189,30 @@ async function render(el: HTMLElement, preparedStories?: StoryMeta[]): Promise<v
     if (chipBtn) chipBtn.onclick = (e) => { e.stopPropagation(); toggleChildMenu(el, chipBtn); };
 }
 
-/** 打开家长后台：VITE_PARENT_URL 可配置（本地 dev 指向 vite 5173），默认同源 /parent/。
- *  2026-08-18 起不再 hash 交接 token——后台改为 sessionStorage 独立会话 + 邮箱验证码门槛
- *  （spec §3）：每次新标签进后台都要重新验明家长在场，防孩子乱点。 */
-function openParentDashboard(): void {
-    const base = ((import.meta.env?.VITE_PARENT_URL as string | undefined) || "/parent/").replace(/\/?$/, "/");
-    window.open(base, "_blank");
-}
-
 function toggleChildMenu(el: HTMLElement, anchor: HTMLElement): void {
     const old = el.querySelector("#shelf-child-menu");
     if (old) { old.dispatchEvent(new Event("menu-dismiss")); return; }
+
+    const overlay = document.createElement("div");
+    overlay.className = "shelf-child-menu-overlay";
+    overlay.addEventListener("pointerdown", (e) => { e.stopPropagation(); closeMenu(); });
+
     const menu = document.createElement("div");
     menu.id = "shelf-child-menu";
     menu.className = "shelf-child-menu";
     menu.setAttribute("role", "group");
     menu.setAttribute("aria-label", t("shelf.pick_child"));
     anchor.setAttribute("aria-expanded", "true");
+
     const dismiss = new AbortController();
-    const closeMenu = () => { menu.remove(); anchor.setAttribute("aria-expanded", "false"); dismiss.abort(); };
+    const closeMenu = () => {
+        menu.remove();
+        overlay.remove();
+        anchor.setAttribute("aria-expanded", "false");
+        dismiss.abort();
+    };
     menu.addEventListener("menu-dismiss", closeMenu, { once: true });
+
     for (const c of session.children) {
         const b = document.createElement("button");
         b.className = c.id === session.childId ? "active" : "";
@@ -220,23 +236,48 @@ function toggleChildMenu(el: HTMLElement, anchor: HTMLElement): void {
         void openParentModal();
     };
     menu.appendChild(add);
-    // 家长后台入口：独立 Vue dashboard，新标签打开；token 不走 hash 交接（后台 sessionStorage 门槛，见 §3）
+    // 家长后台入口：独立 Vue dashboard；阻塞-2 起走 parent-gate（2 秒轻门槛 + 换票 + 同标签跳转）
     const divider = document.createElement("div");
     divider.className = "scm-divider";
     menu.appendChild(divider);
     const dash = document.createElement("button");
     dash.className = "scm-dash";
-    dash.innerText = t("shelf.dashboard");
+    dash.innerHTML = `<span class="ui-icon">${ICON_PARENT}</span><span>${t("shelf.dashboard")}</span>`;
     dash.onclick = (e) => {
         e.stopPropagation();
         closeMenu();
         openParentDashboard();
     };
     menu.appendChild(dash);
-    const r = anchor.getBoundingClientRect();
-    menu.style.top = (r.bottom + 6) + "px";
-    menu.style.right = Math.max(10, window.innerWidth - r.right) + "px";
+
+    const place = () => {
+        const r = anchor.getBoundingClientRect();
+        if (window.innerWidth < 560) {
+            menu.classList.add("scm-narrow");
+            menu.style.removeProperty("top");
+            menu.style.removeProperty("left");
+            menu.style.removeProperty("right");
+            menu.style.removeProperty("bottom");
+        } else {
+            menu.classList.remove("scm-narrow");
+            const m = menu.getBoundingClientRect();
+            const w = m.width;
+            const h = m.height;
+            const left = Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12));
+            const top = Math.max(12, Math.min(r.bottom + 6, window.innerHeight - h - 12));
+            menu.style.left = left + "px";
+            menu.style.top = top + "px";
+            menu.style.right = "auto";
+            menu.style.bottom = "auto";
+        }
+    };
+
+    menu.style.visibility = "hidden";
+    el.appendChild(overlay);
     el.appendChild(menu);
+    place();
+    menu.style.visibility = "";
+
     (menu.querySelector<HTMLButtonElement>("button.active") || menu.querySelector<HTMLButtonElement>("button"))?.focus();
     menu.addEventListener("keydown", e => {
         if (e.key === "Escape") { e.preventDefault(); closeMenu(); anchor.focus(); return; }
@@ -249,6 +290,11 @@ function toggleChildMenu(el: HTMLElement, anchor: HTMLElement): void {
         if (e.key === "End") next = buttons.length - 1;
         if (next !== null) { e.preventDefault(); buttons[next]?.focus(); }
     });
+
+    window.addEventListener("resize", () => { if (menu.isConnected) place(); }, { signal: dismiss.signal });
+    window.addEventListener("orientationchange", () => { if (menu.isConnected) place(); }, { signal: dismiss.signal });
+    el.addEventListener("scroll", () => closeMenu(), { signal: dismiss.signal, passive: true });
+
     setTimeout(() => {
         if (!menu.isConnected) return;
         document.addEventListener("pointerdown", ev => {

@@ -1,71 +1,66 @@
-body.otter-active #book-stage{display:flex!important}
-body.otter-active .dialog{display:none!important}
-body.otter-active #stage #taka-figure{visibility:hidden}
-.spread.otter-mode{min-height:500px;background:#102b3a;color:#dce7e8}
-.otter-mode .otter-canvas-host{position:relative;min-height:380px;overflow:hidden;background-size:cover}
-.otter-canvas-host::after{content:none!important}
-.otter-canvas-host canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#0b2634c9;z-index:3}
-.otter-mode .otter-panel{background:#102b3a;display:flex;flex-direction:column;justify-content:flex-start;padding:28px;gap:16px;overflow:auto;color:#dce7e8}
-.otter-mode h2{font:18px/1.7 var(--font-reader,serif);color:#d4c6a4;margin:0}
-.otter-caption{white-space:pre-wrap;font-size:17px;line-height:1.9;min-height:65px}
-.otter-controls,.otter-actions{display:flex;gap:10px;flex-wrap:wrap}
-.otter-mode button,.otter-mode input{font:14px/1.5 var(--font-shell,sans-serif);border:1px solid #5d7a85;border-radius:10px;padding:11px 16px;background:#183947;color:#dce7e8;min-height:44px;max-width:100%}
-.otter-mode button{cursor:pointer}
-.otter-mode button:disabled{opacity:.4;cursor:default}
-.otter-mode input:not([type=range]){width:100%;background:#0a2330}
-.otter-actions button{width:100%;background:#c9bb91;color:#102b3a;border-color:#c9bb91}
-.otter-status{font-size:12px;line-height:1.8;color:#a3bdc5;min-height:35px}
-.otter-panel small{font-size:11px;line-height:1.7;color:#90abb5}
-.otter-invite{border:1px solid #7f8e80;border-radius:10px;padding:12px;line-height:1.8;flex-basis:100%}
-.otter-invite button{margin:8px 5px 0}
-.otter-naming-actor{position:absolute;width:29%;height:auto;left:35.5%;top:22%;filter:drop-shadow(0 12px 30px #061c2780)}
-/* Registration and the light share one spread; the controls belong to the picture. */
-.otter-lamp-mode .otter-panel .otter-actions{margin-top:auto}
-/* Like the collection stage, the maze owns the whole play area. No text column. */
-body.otter-active:has(.otter-maze-mode) #book-stage{padding:0}
-.spread.otter-maze-mode{position:absolute;inset:70px 16px 16px;width:auto;height:auto;max-width:none;min-height:0;aspect-ratio:auto}
-.otter-maze-mode .otter-canvas-host{width:100%!important;height:100%;min-height:0;flex:1}
-.otter-maze-hud{position:absolute;inset:0;z-index:5;pointer-events:none}
-.otter-maze-hud>*{position:absolute;pointer-events:auto}
-.otter-maze-hud h2{top:17px;left:22px;font-size:17px;text-shadow:0 2px 10px #00131d}
-.otter-maze-hud>.otter-caption{top:48px;left:22px;max-width:min(620px,calc(100% - 120px));font-size:13px;min-height:0;margin:0;color:#b5cbd2;text-shadow:0 2px 6px #00131d}
-.otter-maze-hud>.otter-controls{bottom:18px;left:20px;right:20px;justify-content:center;align-items:center;gap:8px}
-.otter-maze-hud .otter-controls>button{background:#102b3ae8;box-shadow:0 3px 18px #00131d55;backdrop-filter:blur(10px)}
-.otter-maze-hud>.otter-actions{bottom:80px;right:22px;max-width:290px}
-.otter-maze-hud>.otter-status{bottom:78px;left:22px;max-width:min(550px,60%);margin:0;min-height:0;padding:6px 10px;border-radius:8px;background:#0a2330b8}
-.otter-maze-hud>.otter-status:empty{display:none}
-.otter-maze-hud .otter-invite,.otter-copilot{background:#0b2533f5;box-shadow:0 12px 40px #00131d70}
-.otter-copilot{position:absolute;right:20px;bottom:80px;z-index:8;width:min(330px,calc(100% - 40px));padding:16px;border:1px solid #74969e;border-radius:12px;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
-.otter-copilot button{font-size:12px}
-.otter-maze-hud .otter-invite{max-width:420px;padding:14px;flex-basis:auto}
-@media(max-width:767px){
- body.otter-active #book-stage{align-items:flex-start;overflow:auto;padding:65px 12px 24px}
- .spread.otter-mode{position:relative;inset:auto;width:100%;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;aspect-ratio:auto;transform:none!important}
- .otter-mode .otter-canvas-host{width:100%;height:330px;min-height:330px;flex:0 0 auto}
- .otter-mode .otter-panel{width:100%;height:auto;max-height:none;padding:21px;overflow:visible}
- .otter-panel .otter-caption{font-size:16px}
- .otter-mode button{padding:10px 12px}
- body.otter-active .spread.turned{display:none!important}
- .otter-lamp-mode .otter-panel{gap:10px}
- .otter-lamp-mode .otter-caption{min-height:0;margin:0}
- .spread.otter-maze-mode{position:absolute;inset:60px 8px 8px;width:auto;height:auto;overflow:hidden}
- .otter-maze-mode .otter-canvas-host{height:100%;min-height:0;flex:1}
- .otter-maze-hud h2{left:14px;top:13px;font-size:15px}
- .otter-maze-hud>.otter-caption{left:14px;top:45px;max-width:calc(100% - 28px);font-size:11px;line-height:1.8}
- .otter-maze-hud>.otter-controls{left:10px;right:10px;bottom:12px;gap:6px}
- .otter-maze-hud button{font-size:12px;padding:9px 10px}
- .otter-maze-hud>.otter-status{left:12px;right:12px;max-width:none;bottom:70px;font-size:11px}
- .otter-maze-hud>.otter-actions{left:14px;right:14px;bottom:115px;max-width:none}
+/* Otter activities live inside the fullscreen game stage (plan 任务 12):
+   the canvas fills the art-ratio frame, and copy/controls live in the game HUD slots. */
+#game-shell.otter-mode{background:transparent}
+#game-shell.otter-mode .game-canvas{pointer-events:auto}
+#game-shell.otter-mode .otter-canvas-host{position:absolute;inset:0;overflow:hidden;background-size:cover;background-position:center}
+#game-shell.otter-mode .otter-canvas-host::after{content:none!important}
+/* Fade only the lighting backdrop; actors, gestures and maze remain unmasked. */
+#game-shell.otter-mode .otter-canvas-host::before{content:"";position:absolute;inset:0;background:#0b2634c9;pointer-events:none;-webkit-mask-image:var(--game-art-mask);-webkit-mask-composite:source-in;mask-image:var(--game-art-mask);mask-composite:intersect}
+#game-shell.otter-mode .otter-canvas-host canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:transparent;z-index:3}
+
+/* Copy + controls: the panel sits in the game-task slot (maze uses the same panel as its HUD). */
+#game-shell.otter-mode .otter-panel{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;width:100%;height:auto;min-width:0;padding:0;background:transparent}
+#game-shell.otter-mode .otter-panel h2{font:var(--game-label-size)/1.5 var(--font-reader,serif);color:var(--game-accent);margin:0}
+#game-shell.otter-mode .otter-caption{white-space:pre-wrap;font-size:var(--game-text-size);line-height:1.8;margin:0;min-height:0}
+#game-shell.otter-mode .otter-controls,#game-shell.otter-mode .otter-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#game-shell.otter-mode .otter-actions{margin-top:0;padding-top:0;border-top:0}
+#game-shell.otter-mode .otter-status{font-size:var(--game-label-size);line-height:1.6;color:var(--game-muted);min-height:0;margin:0}
+#game-shell.otter-mode .otter-status:empty{display:none}
+#game-shell.otter-mode .otter-panel small{font-size:var(--game-label-size);line-height:1.7;color:var(--game-muted)}
+#game-shell.otter-mode .otter-controls:empty{display:none}
+
+/* 控件材质由 game.css 的 game-button / 输入窗统一管理。 */
+#game-shell.otter-mode .otter-panel .otter-invite{border:1px solid var(--game-line);border-radius:10px;padding:10px 12px;line-height:1.8;flex-basis:100%;font-size:var(--game-label-size)}
+#game-shell.otter-mode .otter-invite button{margin:8px 5px 0}
+
+/* 命名分为输入、反馈、主次行动；输入失败不能落到遮罩后的 HUD。 */
+#game-shell:has(.game-drawer[data-tone="naming"]:not([hidden])) :is(.game-hud, .game-hint) { visibility: hidden; }
+#game-shell .otter-naming-form { display: flex; flex-direction: column; gap: 14px; }
+#game-shell .otter-naming-form > label { font: 600 var(--game-label-size)/1.5 var(--font-shell); }
+#game-shell .otter-name-entry { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+#game-shell .otter-name-entry input { flex: 1 1 230px; width: auto; }
+#game-shell .otter-name-entry button { flex: 0 1 auto; }
+#game-shell .otter-name-feedback { display: flex; flex-direction: column; gap: 8px; }
+#game-shell .otter-name-feedback small { color: var(--game-muted); font: var(--game-label-size)/1.7 var(--font-shell); }
+#game-shell .otter-name-feedback .otter-status { margin: 0; color: var(--game-ink); font: var(--game-label-size)/1.7 var(--font-shell); }
+#game-shell .otter-name-feedback .otter-status:empty { display: none; }
+#game-shell .otter-name-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 6px; }
+#game-shell #asrClock:not([hidden]) { display: block; font-size: var(--game-label-size); }
+#game-shell .game-drawer-body > :is(.otter-copilot, .otter-ripple-form) { display: flex; flex-direction: column; gap: 12px; }
+#game-shell .game-drawer-body > :is(.otter-copilot, .otter-ripple-form) .otter-status { color: var(--game-ink); font-size: var(--game-label-size); }
+@media (max-width: 420px) {
+ #game-shell .otter-name-entry input { flex-basis: 100%; }
+ #game-shell .otter-name-actions { grid-template-columns: 1fr; }
 }
-body.otter-active:has(.otter-maze-mode) #reader-back{top:16px;left:22px}
-body.otter-active:has(.otter-maze-mode) #stage>.hud{top:16px;right:22px}
-.spread.otter-mode.otter-maze-mode{width:auto;aspect-ratio:auto}
-body.otter-active:has(.otter-maze-mode) #stage{max-width:none;width:100%}
 
-.otter-controls:empty,.otter-status:empty{display:none}
+/* Naming actor floats inside the frame. */
+#game-shell.otter-mode .otter-naming-actor{position:absolute;width:29%;height:auto;left:35.5%;top:22%;filter:drop-shadow(0 12px 30px #061c2780)}
 
-/* Match the reader rule's specificity; its gap:0 previously collapsed these groups. */
-body.book-mode .otter-mode .otter-panel{gap:18px}
-.otter-panel .otter-caption{margin:0;min-height:0}
-.otter-panel>.otter-actions{margin-top:auto;padding-top:22px;border-top:1px solid #74969e26}
-.otter-panel>.otter-status{margin:0}
+/* Daisy copilot floats over the frame, centred so it never collides with the reader's
+   z-70 chrome; it is clamped to the frame so short landscape frames cannot push it out of reach. */
+#game-shell.otter-mode .game-overlay .otter-copilot{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:8;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;padding:16px;border:1px solid var(--game-line);border-radius:12px;background:var(--game-surface-raised);color:var(--game-ink);box-shadow:var(--game-key-main-shadow);display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+#game-shell .game-overlay .otter-copilot button{font-size:var(--game-label-size)}
+@media (max-height:500px){
+ #game-shell.otter-mode .game-overlay .otter-copilot{padding:10px;gap:6px}
+ #game-shell.otter-mode .game-overlay .otter-copilot button,#game-shell.otter-mode .game-overlay .otter-copilot input{min-height:36px;padding:8px 10px}
+}
+
+#game-shell .game-actions :is(.otter-controls,.otter-actions){display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#game-shell .game-actions :is(.otter-controls,.otter-actions):empty{display:none}
+#game-shell .game-task .otter-caption {font-size:inherit;line-height:1.4}
+@media (orientation:landscape) and (max-height:600px){#game-shell .otter-naming-form{gap:8px}#game-shell .otter-name-entry{gap:8px}#game-shell .otter-name-entry input{flex-basis:180px}#game-shell .otter-name-feedback{gap:4px}}
+
+/* UX-04（P1-10）：转圈完成时「继续」轻弹一次；prefers-reduced-motion 不弹。 */
+#game-shell .game-actions .game-button.spin-celebrate{animation:otter-spin-celebrate .55s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes otter-spin-celebrate{0%{transform:scale(.96)}45%{transform:translateY(-3px) scale(1.04)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#game-shell .game-actions .game-button.spin-celebrate{animation:none}}

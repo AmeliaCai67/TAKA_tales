@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 132" fill="none" aria-hidden="true">
+ <!-- 前景珊瑚丛（左，清灰目标本体）：多枝扇形珊瑚 + 三支管状珊瑚 + 礁石基座。
+      画法手工感：每枝略带弧、粗细分三档、端点圆头；枝体是低饱和暖珊瑚红到浅赭石的渐变。
+      统一使用 taka-prefab-edge 位移勾出纸面手绘边，再叠 taka-prefab-grain 的极淡纸纹；
+      不用高斯模糊，也不再用椒盐点。所有局部 id 带 ccA- 前缀，注入页面时不与其它 SVG 串染。 -->
+ <defs>
+  <linearGradient id="ccA-warm" gradientUnits="userSpaceOnUse" x1="96" y1="22" x2="62" y2="132">
+   <stop offset="0" stop-color="#dcb7a1"/><stop offset=".34" stop-color="#c08f78"/>
+   <stop offset=".68" stop-color="#9c6754"/><stop offset="1" stop-color="#77493c"/>
+  </linearGradient>
+  <linearGradient id="ccA-ochre" gradientUnits="userSpaceOnUse" x1="52" y1="88" x2="28" y2="132">
+   <stop offset="0" stop-color="#d8c1a6"/><stop offset=".55" stop-color="#b79a80"/><stop offset="1" stop-color="#8d725c"/>
+  </linearGradient>
+  <linearGradient id="ccA-tube" gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="132">
+   <stop offset="0" stop-color="#dcb394"/><stop offset=".46" stop-color="#b78465"/><stop offset="1" stop-color="#85604a"/>
+  </linearGradient>
+  <linearGradient id="ccA-rock" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="132">
+   <stop offset="0" stop-color="#45565c"/><stop offset=".6" stop-color="#2c3d44"/><stop offset="1" stop-color="#18282f"/>
+  </linearGradient>
+  <filter id="taka-prefab-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="taka-prefab-edge-noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="taka-prefab-edge-noise" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="taka-prefab-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="taka-prefab-grain-noise"/>
+   <feColorMatrix in="taka-prefab-grain-noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="taka-prefab-grain-tint"/>
+   <feComposite in="taka-prefab-grain-tint" in2="SourceGraphic" operator="in" result="taka-prefab-grain-texture"/>
+   <feBlend in="SourceGraphic" in2="taka-prefab-grain-texture" mode="multiply"/>
+  </filter>
+  <g id="ccA-main">
+   <path d="M88 131C86 122 85 112 82 102"/>
+   <path d="M82 102C74 92 64 84 52 78"/>
+   <path d="M82 102C80 88 78 74 74 60"/>
+   <path d="M83 103C93 95 103 88 114 82"/>
+  </g>
+  <g id="ccA-mid">
+   <path d="M66 86C58 76 52 70 43 64"/>
+   <path d="M54 79C46 76 38 74 29 73"/>
+   <path d="M76 74C72 66 70 56 66 48"/>
+   <path d="M105 89C108 78 112 70 118 62"/>
+   <path d="M82 102C70 96 60 91 48 87"/>
+  </g>
+  <g id="ccA-twig">
+   <path d="M74 60C79 52 83 47 89 42"/>
+   <path d="M74 60C68 55 64 52 58 50"/>
+   <path d="M43 64C39 59 36 56 33 52"/>
+   <path d="M29 73C26 69 24 66 22 62"/>
+   <path d="M118 62C122 57 125 54 128 50"/>
+   <path d="M66 48C63 44 61 42 58 39"/>
+  </g>
+  <g id="ccA-ochremain">
+   <path d="M44 131C45 123 47 115 49 106"/>
+  </g>
+  <g id="ccA-ochretwig">
+   <path d="M49 106C43 101 37 97 30 94"/>
+   <path d="M49 106C54 100 58 96 62 93"/>
+   <path d="M49 112C43 109 38 107 33 106"/>
+  </g>
+ </defs>
+
+ <!-- 1. 暗色轮廓底：同样走标准位移，不用模糊，只把枝体压出一点深浅 -->
+ <g filter="url(#taka-prefab-edge)" opacity=".32" stroke="#1b2a2c" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#ccA-main" stroke-width="12"/>
+  <use href="#ccA-mid" stroke-width="9.4"/>
+  <use href="#ccA-ochremain" stroke-width="10"/>
+ </g>
+
+ <!-- 2. 礁石基座 -->
+ <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+  <path d="M10 132C22 120 34 114 48 113C60 112 72 116 84 114C100 111 118 114 132 119C148 124 160 128 172 132Z" fill="url(#ccA-rock)"/>
+  <path d="M26 132C34 126 44 122 56 121" stroke="#5a6f74" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+ </g></g>
+
+ <!-- 3. 管状珊瑚（右）：三支高低错落 -->
+ <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+  <g stroke="#6b4a3a" stroke-opacity=".85" stroke-width="1.1">
+   <path d="M116 132V98a6 6 0 0 1 12 0v34z" fill="url(#ccA-tube)"/>
+   <path d="M133 132V80a6.4 6.4 0 0 1 12.8 0v52z" fill="url(#ccA-tube)"/>
+   <path d="M151 132V92a5.8 5.8 0 0 1 11.6 0v40z" fill="url(#ccA-tube)"/>
+  </g>
+  <g fill="#5b3a2d" opacity=".8">
+   <ellipse cx="122" cy="99" rx="4.2" ry="2.4"/>
+   <ellipse cx="139.4" cy="81" rx="4.6" ry="2.6"/>
+   <ellipse cx="156.8" cy="93" rx="4" ry="2.3"/>
+  </g>
+  <g stroke="#e5c4a9" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+   <path d="M118.6 104v22M135.8 88v38M153.4 98v28"/>
+  </g>
+ </g></g>
+
+ <!-- 4. 扇形珊瑚主枝 -->
+ <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+  <g stroke="url(#ccA-warm)" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#ccA-main" stroke-width="6.6"/>
+   <use href="#ccA-mid" stroke-width="4.6"/>
+   <use href="#ccA-twig" stroke-width="3.1"/>
+  </g>
+  <!-- 5. 左侧浅赭石小珊瑚，错开暖枝的节奏 -->
+  <g stroke="url(#ccA-ochre)" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#ccA-ochremain" stroke-width="5"/>
+   <use href="#ccA-ochretwig" stroke-width="3.4"/>
+  </g>
+ </g></g>
+
+ <!-- 6. 顶部海光：几条冷白细线只压在朝上的枝干上，把珊瑚按进深海的光里 -->
+ <g stroke="#d9e4e4" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round">
+  <path d="M80.4 100C78.6 88 76.6 74 72.8 61"/>
+  <path d="M84.4 101C93.6 94 103 87 112.6 81.4"/>
+  <path d="M53.4 77C64 83.4 73.4 91 81 100.4"/>
+  <path d="M75.4 63C79.8 55.4 83.4 50 88 44"/>
+ </g>
+
+ <!-- 7. 枝尖虫黄点：珊瑚活着的那点暖色 -->
+ <g fill="#e7cfb2" opacity=".9">
+  <circle cx="89" cy="42" r="2.5"/><circle cx="58" cy="50" r="2.1"/>
+  <circle cx="33" cy="52" r="2.2"/><circle cx="22" cy="62" r="2"/>
+  <circle cx="128" cy="50" r="2.3"/><circle cx="58" cy="39" r="2"/>
+  <circle cx="66" cy="48" r="2.1"/><circle cx="29" cy="73" r="1.9"/>
+  <circle cx="118" cy="62" r="2.2"/><circle cx="43" cy="64" r="2"/>
+  <circle cx="30" cy="94" r="1.8"/><circle cx="62" cy="93" r="1.8"/>
+ </g>
+</svg>

@@ -1,0 +1,234 @@
+.stage-camera,
+.stage-bg,
+.stage-fx,
+.stage-actors,
+.stage-foreground {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stage-camera { transform-origin: 50% 50%; will-change: transform; }
+.stage-bg { z-index: 0; background-size: cover; background-position: center; transition: filter .35s ease; }
+.stage-fx { z-index: 1; overflow: hidden; opacity: 0; transition: opacity .35s ease; }
+.stage-actors { z-index: 2; }
+.stage-foreground { z-index: 3; overflow: hidden; opacity: 0; transition: opacity .35s ease; }
+.underwater .stage-fx,
+.surface .stage-fx,
+.underwater .stage-foreground { opacity: 1; }
+.page-scene[data-environment="underwater"] .stage-bg { filter: brightness(.84) saturate(1.02); }
+
+.stage-surface-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(105% 52% at 48% -12%, rgba(255, 244, 214, .36) 0%, rgba(202, 231, 229, .13) 42%, transparent 74%),
+        radial-gradient(70% 46% at 50% 18%, rgba(116, 185, 197, .08), transparent 76%);
+}
+
+.stage-caustics {
+    position: absolute;
+    inset: -12%;
+    opacity: .13;
+    filter: blur(5px);
+    mix-blend-mode: screen;
+    background:
+        radial-gradient(ellipse at 18% 24%, transparent 0 18%, rgba(196, 232, 226, .34) 20%, transparent 23%),
+        radial-gradient(ellipse at 72% 16%, transparent 0 22%, rgba(222, 239, 218, .28) 24%, transparent 27%),
+        radial-gradient(ellipse at 44% 62%, transparent 0 20%, rgba(177, 220, 221, .24) 22%, transparent 25%),
+        radial-gradient(ellipse at 86% 68%, transparent 0 16%, rgba(208, 234, 222, .22) 18%, transparent 21%);
+    background-size: 46% 34%, 58% 42%, 52% 38%, 44% 36%;
+    animation: stage-caustics-breathe 18s ease-in-out infinite alternate;
+}
+
+@keyframes stage-caustics-breathe {
+    0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: .09; }
+    50% { opacity: .14; }
+    100% { transform: translate3d(1.5%, 1%, 0) scale(1.035); opacity: .1; }
+}
+
+.stage-dust { position: absolute; inset: 0; overflow: hidden; }
+.stage-dust i {
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: -6%;
+    width: var(--s, 4px);
+    height: var(--s, 4px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, #fffdf0 0%, #ffe4a4 32%, rgba(255, 196, 88, .55) 58%, transparent 100%);
+    box-shadow: 0 0 6px rgba(255, 212, 130, .45);
+    opacity: 0;
+    animation: stage-mote-rise var(--dur, 40s) linear var(--delay, -8s) infinite;
+}
+.stage-dust i:nth-child(1) { --x: 18%; --s: 4px; --dur: 39s; --delay: -7s; --drift: 9px; --op: .42; }
+.stage-dust i:nth-child(2) { --x: 69%; --s: 5px; --dur: 45s; --delay: -24s; --drift: -7px; --op: .36; }
+.stage-dust i:nth-child(3) { --x: 82%; --s: 6px; --dur: 49s; --delay: -33s; --drift: 6px; --op: .32; }
+.stage-dust i:nth-child(4) { --x: 46%; --s: 3px; --dur: 34s; --delay: -13s; --drift: -10px; --op: .38; }
+.stage-dust i:nth-child(5) { --x: 57%; --s: 4px; --dur: 43s; --delay: -29s; --drift: 12px; --op: .3; }
+@keyframes stage-mote-rise {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    14% { opacity: var(--op, .35); }
+    66% { opacity: calc(var(--op, .35) * .72); }
+    100% { transform: translate3d(var(--drift, 8px), -82vh, 0); opacity: 0; }
+}
+
+.environment-coral { position: absolute; pointer-events: none; }
+.environment-coral svg { display: block; width: 100%; height: 100%; }
+
+.book-stage-foreground .environment-coral {
+    bottom: -5%;
+    filter: blur(.35px) drop-shadow(0 5px 9px rgba(2, 18, 38, .25));
+}
+.book-stage-foreground .environment-coral.left { left: -5%; width: 38%; aspect-ratio: 180 / 132; }
+.book-stage-foreground .environment-coral.right { right: -7%; height: 52%; aspect-ratio: 160 / 176; }
+
+.taka-contact-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    width: 54%;
+    height: 9%;
+    translate: -50% 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgba(4, 19, 28, .3) 0%, rgba(8, 27, 37, .14) 46%, transparent 76%);
+    filter: blur(5px);
+    transform-origin: center;
+    z-index: 0;
+}
+#taka-figure > svg { position: relative; z-index: 1; }
+#taka-figure .taka-motion { rotate: var(--drag-tilt, 0deg); }
+
+@keyframes stage-water-buoy {
+    0%, 100% { translate: 0 0 1px; }
+    50% { translate: 0 var(--buoy-lift, -4px) 1px; }
+}
+.underwater .stage-actors #taka-figure { animation: stage-water-buoy 4.2s ease-in-out infinite; }
+.underwater .stage-actors :is(.scene-actor, .portrait-actor)[data-actor="whale"] {
+    --buoy-lift: -5px;
+    animation: stage-water-buoy 4.5s ease-in-out -1.3s infinite;
+}
+.underwater .stage-actors :is(.scene-actor, .portrait-actor)[data-actor="seagull"] {
+    --buoy-lift: -3px;
+    animation: stage-water-buoy 3.8s ease-in-out -2.1s infinite;
+}
+.underwater .stage-actors :is(.scene-actor, .portrait-actor)[data-actor="otter"] {
+    --buoy-lift: -4px;
+    animation: stage-water-buoy 3.6s ease-in-out -.8s infinite;
+}
+[data-stage-motion="0"] .stage-caustics,
+[data-stage-motion="0"] .stage-dust i,
+[data-stage-motion="0"] .stage-actors,
+[data-stage-motion="0"] .stage-actors * {
+    animation: none !important;
+    transition: none !important;
+}
+[data-stage-motion="0"].scene-crossfade { animation: none !important; }
+[data-story="ch02-whale"].underwater .stage-dust i {
+    background: radial-gradient(circle at 35% 32%, #e0efeb 0%, #a8cbc9 34%, rgba(105, 157, 165, .42) 60%, transparent 100%);
+    box-shadow: 0 0 5px rgba(141, 185, 188, .3);
+}
+
+.stage-foreground { filter: blur(2.4px); }
+.page-scene.scene-crossfade { animation: book-scene-crossfade 950ms ease-in-out; }
+.stage-actors.scene-actors-enter { animation: book-actors-enter 580ms ease-in-out; }
+@keyframes book-scene-crossfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes book-actors-enter { from { opacity: 0; } to { opacity: 1; } }
+.stage-actors .scene-actor,
+.stage-actors .portrait-actor {
+    filter: brightness(.95) saturate(.96) blur(.2px);
+}
+.stage-actors #taka-figure,
+.stage-actors .scene-actor,
+.stage-actors .portrait-actor {
+    translate: 0 0 1px;
+    will-change: transform, opacity, filter;
+    transition: filter 320ms ease, opacity 320ms ease, transform 320ms ease, translate 320ms ease, scale 320ms ease;
+}
+.stage-actors .is-speaking {
+    z-index: 5;
+    translate: 0 -3px 1px;
+    scale: 1.035;
+    animation: active-speaker-body 1.25s ease-in-out infinite;
+}
+.stage-actors .is-listening {
+    opacity: .78;
+    filter: brightness(.84) saturate(.92);
+}
+@keyframes active-speaker-body {
+    0%, 100% { translate: 0 -3px 1px; scale: 1.035; }
+    50% { translate: 0 -1px 1px; scale: 1.028; }
+}
+#taka-figure.is-speaking .eyeGlow {
+    animation: active-speaker-eye 1.05s ease-in-out infinite;
+}
+@keyframes active-speaker-eye {
+    0%, 100% { opacity: .82; filter: drop-shadow(0 0 3px rgba(255, 190, 70, .6)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 11px rgba(255, 190, 70, .95)); }
+}
+#taka-figure.is-speaking [id$="tk-arms"] {
+    transform-origin: center;
+    animation: active-speaker-arms 1.4s ease-in-out infinite;
+}
+@keyframes active-speaker-arms {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(1.035); }
+}
+.scene-actor.is-speaking [id$="om-rf-lens-left"],
+.scene-actor.is-speaking [id$="om-rf-lens-right"],
+.portrait-actor.is-speaking [id$="om-rf-lens-left"],
+.portrait-actor.is-speaking [id$="om-rf-lens-right"] {
+    filter: brightness(1.2) drop-shadow(0 0 5px rgba(255, 193, 90, .65));
+}
+.scene-actor.is-speaking [id$="om-rf-speaker"],
+.portrait-actor.is-speaking [id$="om-rf-speaker"] {
+    transform-origin: center;
+    animation: active-speaker-waves 1s ease-out infinite;
+}
+@keyframes active-speaker-waves {
+    0% { transform: scale(.96); opacity: .7; }
+    65%, 100% { transform: scale(1.06); opacity: 1; }
+}
+.scene-actor.is-speaking .wh-fin,
+.scene-actor.is-speaking .wh-tail,
+.portrait-actor.is-speaking .wh-fin,
+.portrait-actor.is-speaking .wh-tail,
+.scene-actor.is-speaking .sg-wing-near,
+.scene-actor.is-speaking .sg-wing-far,
+.portrait-actor.is-speaking .sg-wing-near,
+.portrait-actor.is-speaking .sg-wing-far,
+.scene-actor.is-speaking .otw-whisker,
+.portrait-actor.is-speaking .otw-whisker,
+.scene-actor.is-speaking .rv-claw-l,
+.scene-actor.is-speaking .rv-claw-r,
+.portrait-actor.is-speaking .rv-claw-l,
+.portrait-actor.is-speaking .rv-claw-r {
+    transform-origin: center;
+    animation: active-speaker-part 1.15s ease-in-out infinite;
+}
+@keyframes active-speaker-part {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(2deg); }
+}
+body.reader-paused .stage-actors * { animation-play-state: paused !important; }
+
+body.book-mode .page-scene .scene-actor[data-visible="false"] { display: none; }
+body.book-mode .page-scene.sleeping #taka-figure svg { animation: none; filter: brightness(.65); }
+body.book-mode .page-scene.cleaning #taka-figure svg { animation: portrait-clean 2.8s ease-in-out infinite; }
+body.book-mode .page-scene.greeting #taka-figure { transform-origin: 50% 72%; animation: portrait-greeting-tilt 2s cubic-bezier(.42,0,.3,1) 1; }
+body.book-mode .page-scene.greeting :is(.eyeGlow, .eyeHi, .eyeCrescent) { transform-origin: center; animation: portrait-greeting-blink 2s cubic-bezier(.36,0,.24,1) 1; }
+body.book-mode .page-scene[data-stage-motion="0"] :is(#taka-figure, #taka-figure svg, .eyeGlow, .eyeHi, .eyeCrescent) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .stage-caustics,
+    .stage-dust i { animation: none !important; }
+    .stage-dust { display: none; }
+    .stage-caustics { opacity: .09; transform: none; }
+    .page-scene.scene-crossfade,
+    .stage-actors.scene-actors-enter { animation: none; }
+    .page-scene :is(#taka-figure, #taka-figure svg, .scene-actor, .eyeGlow, .eyeHi, .eyeCrescent) { animation: none; transition: none; }
+    .underwater .stage-actors :is(#taka-figure, .scene-actor, .portrait-actor) { animation: none; }
+    .stage-actors .is-speaking { animation: none; translate: 0 -2px 1px; scale: 1.02; }
+    .stage-actors .is-listening { opacity: .84; filter: brightness(.88) saturate(.95); }
+    #taka-figure.is-speaking .eyeGlow { animation: none; filter: drop-shadow(0 0 7px rgba(255, 190, 70, .8)); }
+}

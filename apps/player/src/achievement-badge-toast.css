@@ -1,0 +1,131 @@
+/* 故事内轻量徽章提示：只消费统一亮色主题的 8 个语义变量。 */
+.ach-badge-toast-layer {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    left: 0;
+    right: 0;
+    z-index: 88;
+    display: flex;
+    justify-content: center;
+    padding: 0 72px;
+    pointer-events: none;
+}
+
+.ach-badge-toast {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: max-content;
+    min-height: 46px;
+    padding: 6px 16px 6px 8px;
+    border-radius: 999px;
+    border: 2px solid var(--accent-color);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: 0 2px 0 var(--accent-soft), 0 9px 22px color-mix(in srgb, var(--text-primary) 24%, transparent);
+    font-family: inherit;
+    line-height: 1.25;
+    will-change: transform, opacity;
+}
+
+.ach-badge-toast__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.ach-badge-toast__icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.ach-badge-toast__name {
+    flex: none;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-primary);
+}
+
+.ach-badge-toast[data-state="entering"] {
+    animation: ach-badge-enter 300ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+
+.ach-badge-toast[data-state="leaving"] {
+    animation: ach-badge-leave 360ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.ach-badge-toast.is-reduced-motion[data-state="entering"] {
+    animation: ach-badge-fade-in 180ms ease both;
+}
+
+.ach-badge-toast.is-reduced-motion[data-state="leaving"] {
+    animation: ach-badge-fade-out 220ms ease both;
+}
+
+@keyframes ach-badge-enter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -12px, 0) scale(0.88);
+    }
+    42% {
+        opacity: 1;
+        transform: translate3d(0, 2px, 0) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ach-badge-leave {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    20% {
+        opacity: 1;
+        transform: translate3d(0, -4px, 0) scale(1.02);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(0, -30px, 0) scale(0.76);
+    }
+}
+
+@keyframes ach-badge-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ach-badge-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ach-badge-toast[data-state="entering"] {
+        animation: ach-badge-fade-in 180ms ease both;
+    }
+    .ach-badge-toast[data-state="leaving"] {
+        animation: ach-badge-fade-out 220ms ease both;
+    }
+}
+
+@media (max-width: 480px) {
+    .ach-badge-toast-layer {
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        padding: 0 56px;
+    }
+    .ach-badge-toast {
+        padding-right: 13px;
+    }
+}

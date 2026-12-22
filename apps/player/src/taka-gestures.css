@@ -1,0 +1,244 @@
+/* 塔卡本体手势层：轻戳眼灯闪 + 轻晃、拖拽跟手/柔回、长按聆听呼吸。
+   只挂在 #taka-figure 上，不改全站手势阈值。 */
+
+#taka-figure[data-taka-gestures] {
+    pointer-events: auto !important; /* 覆盖竖屏/序章留下的 inline pointer-events:none */
+    touch-action: none;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 按下瞬间（0ms）微形变：先确认「摸到了」，380ms 再放大进入聆听。 */
+#taka-figure[data-taka-gestures][data-taka-pressed] {
+    scale: .985;
+    transition: scale 60ms ease-out;
+}
+
+#taka-figure[data-taka-gestures][data-taka-dragging] {
+    cursor: grabbing;
+}
+
+#taka-figure[data-taka-gestures][data-taka-pressed] {
+    cursor: grabbing;
+}
+
+/* ===== 轻戳：眼灯闪一下 + 机身轻晃（确定性反馈，不依赖 preset 节流） ===== */
+#taka-figure[data-taka-gestures][data-taka-tap] {
+    animation: takaTapNudge .42s cubic-bezier(.36, .07, .19, .97);
+}
+
+#taka-figure[data-taka-gestures][data-taka-tap] .eyeGlow {
+    animation: takaTapFlash .42s ease-out;
+}
+
+@keyframes takaTapNudge {
+    0%, 100% { translate: 0 0; }
+    22% { translate: -2px 0; }
+    52% { translate: 2px 0; }
+    78% { translate: -1px 0; }
+}
+
+@keyframes takaTapFlash {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 183, 3, .9)); }
+    28% { opacity: .35; filter: drop-shadow(0 0 2px rgba(255, 183, 3, .3)); }
+    60% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 226, 154, 1)); }
+}
+
+/* ===== 长按：微微放大 + 眼灯呼吸倾听态 ===== */
+#taka-figure[data-taka-gestures][data-taka-listening] {
+    scale: 1.06;
+    transition: scale .18s ease;
+    animation: takaListenWave 1.15s ease-out infinite;
+}
+
+/* 声波：以机身为中心向外扩散的柔光，和眼灯呼吸同频 */
+@keyframes takaListenWave {
+    0% { filter: drop-shadow(0 0 0 rgba(255, 226, 154, 0)); }
+    45% { filter: drop-shadow(0 0 12px rgba(255, 226, 154, .55)); }
+    100% { filter: drop-shadow(0 0 0 rgba(255, 226, 154, 0)); }
+}
+
+/* 松手瞬间：切思考态，眼灯慢呼吸（比聆听更慢、更暗）。 */
+#taka-figure[data-taka-gestures][data-taka-thinking] .eyeGlow {
+    animation: takaThinkBreathe 1.9s ease-in-out infinite;
+}
+
+@keyframes takaThinkBreathe {
+    0%, 100% { opacity: .45; filter: drop-shadow(0 0 3px rgba(255, 183, 3, .4)); }
+    50% { opacity: .9; filter: drop-shadow(0 0 9px rgba(255, 208, 122, .75)); }
+}
+
+#taka-figure[data-taka-gestures][data-taka-listening] .eyeGlow {
+    animation: takaListenBreathe 1.15s ease-in-out infinite;
+}
+
+@keyframes takaListenBreathe {
+    0%, 100% { opacity: .55; filter: drop-shadow(0 0 3px rgba(255, 183, 3, .55)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 226, 154, 1)); }
+}
+
+/* ===== 气泡 =====
+   挂在 body 顶层：fixed + z=80（高于 3D canvas 12 与 HUD 70，低于设置抽屉 120、海报 140），
+   彻底脱离 .portrait-art 的 isolation、.portrait-characters 的 overflow:hidden 与 #taka-figure 的 scale。
+   left/top 由 taka-gestures.ts 按 3D 塔卡真实头顶位置逐次写入。 */
+.taka-gesture-bubble {
+    position: fixed;
+    z-index: 80;
+    width: max-content;
+    max-width: min(320px, 86vw);
+    padding: 8px 12px;
+    border-radius: 14px 14px 14px 4px;
+    background: rgba(13, 38, 58, .92);
+    color: #fff4dc;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: .5px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    box-shadow: 0 8px 22px rgba(0, 8, 18, .35);
+    animation: takaBubbleIn .18s ease-out;
+}
+
+@keyframes takaBubbleIn {
+    from { opacity: 0; transform: translateY(6px) scale(.96); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ===== 拖拽经过场景元素：轻微物理晃动 + 涟漪 ===== */
+.taka-bumped {
+    animation: takaSceneryBump .44s cubic-bezier(.36, .07, .19, .97);
+}
+
+@keyframes takaSceneryBump {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    22% { translate: -3px 0; rotate: -1.2deg; }
+    52% { translate: 2px 0; rotate: .9deg; }
+    78% { translate: -1px 0; rotate: -.4deg; }
+}
+
+.taka-gesture-ripple {
+    position: fixed;
+    z-index: 60;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 2px solid rgba(255, 226, 168, .8);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: takaRipple .68s ease-out forwards;
+}
+
+@keyframes takaRipple {
+    from { opacity: .85; scale: .35; }
+    to { opacity: 0; scale: 2.2; }
+}
+
+/* ===== 拖拽：跟手 + 倾角（倾角由 JS 写 inline rotate，这里只保证合成层顺滑） ===== */
+#taka-figure[data-taka-gestures][data-taka-dragging] {
+    will-change: translate, rotate;
+    filter: drop-shadow(0 16px 26px rgba(0, 12, 24, .35));
+}
+
+/* ===== 摇一摇：眼灯快速闪烁 + 身体果冻 ===== */
+#taka-figure[data-taka-gestures][data-taka-shake] .eyeGlow {
+    animation: takaShakeEye .26s steps(2, end) infinite;
+}
+
+@keyframes takaShakeEye {
+    0% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 214, 120, 1)); }
+    50% { opacity: .3; filter: drop-shadow(0 0 2px rgba(255, 183, 3, .35)) hue-rotate(24deg); }
+    100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 214, 120, 1)); }
+}
+
+#taka-figure[data-taka-gestures][data-taka-shake] > svg {
+    animation: takaJelly .66s cubic-bezier(.36, .07, .19, .97);
+    transform-origin: 50% 80%;
+}
+
+@keyframes takaJelly {
+    0%, 100% { transform: scale(1, 1) rotate(0deg); }
+    16% { transform: scale(1.07, .93) rotate(-3.2deg); }
+    34% { transform: scale(.94, 1.06) rotate(2.6deg); }
+    52% { transform: scale(1.04, .96) rotate(-1.7deg); }
+    70% { transform: scale(.98, 1.02) rotate(.9deg); }
+    86% { transform: scale(1.01, .99) rotate(-.4deg); }
+}
+
+/* 眼灯上的螺旋晕圈：纯视觉提示，不拦指针 */
+.taka-dizzy-vfx {
+    position: absolute;
+    left: 50%;
+    top: 41.9%;
+    width: 46%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    pointer-events: none;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+        rgba(255, 236, 178, 0) 0deg,
+        rgba(255, 236, 178, .55) 46deg,
+        rgba(255, 236, 178, 0) 92deg,
+        rgba(255, 236, 178, .42) 150deg,
+        rgba(255, 236, 178, 0) 210deg,
+        rgba(255, 236, 178, .5) 280deg,
+        rgba(255, 236, 178, 0) 340deg);
+    -webkit-mask: radial-gradient(circle, transparent 36%, #000 44%, #000 68%, transparent 73%);
+    mask: radial-gradient(circle, transparent 36%, #000 44%, #000 68%, transparent 73%);
+    mix-blend-mode: screen;
+    filter: blur(.4px);
+    animation: takaDizzySpin .6s linear infinite;
+}
+
+@keyframes takaDizzySpin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ===== 拖过珊瑚/老机器：微弱气泡粒子（配合元素轻晃与涟漪） ===== */
+.taka-bubble-particle {
+    position: fixed;
+    z-index: 60;
+    width: var(--bub-size, 4px);
+    height: var(--bub-size, 4px);
+    margin: calc(var(--bub-size, 4px) / -2) 0 0 calc(var(--bub-size, 4px) / -2);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 252, 236, .92), rgba(170, 224, 255, .28));
+    border: 1px solid rgba(196, 236, 255, .45);
+    animation: takaBubbleRise .9s ease-out forwards;
+    animation-delay: var(--bub-delay, 0ms);
+}
+
+@keyframes takaBubbleRise {
+    from { opacity: .9; transform: translate(0, 0) scale(.6); }
+    to { opacity: 0; transform: translate(var(--bub-dx, 0), calc(-1 * var(--bub-rise, 20px))) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #taka-figure[data-taka-tap],
+    #taka-figure[data-taka-tap] .eyeGlow,
+    #taka-figure[data-taka-listening],
+    #taka-figure[data-taka-listening] .eyeGlow,
+    #taka-figure[data-taka-thinking] .eyeGlow,
+    #taka-figure[data-taka-shake] .eyeGlow,
+    #taka-figure[data-taka-shake] > svg,
+    .taka-dizzy-vfx,
+    .taka-bumped,
+    .taka-bubble-particle,
+    .taka-gesture-bubble,
+    .taka-gesture-ripple {
+        animation: none;
+    }
+    #taka-figure[data-taka-listening],
+    #taka-figure[data-taka-pressed] {
+        transition: none;
+    }
+    #taka-figure[data-taka-gestures][data-taka-dragging] {
+        will-change: auto;
+        filter: none;
+    }
+}

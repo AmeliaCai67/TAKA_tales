@@ -5,9 +5,11 @@
 // 现移植 segments.py 的 parse_scene_en 状态机（后置归属/裸引号交替/提及推断/所有格发声）。
 // 引号对在 segments.py 直引号基础上扩弯引号 “”（LLM 动态生成实测弯引号；静态包为直引号，
 // 扩展是超集，双边已同步保持镜像）。
+// 2026-11-23 增加可选 attribution 结构标记：文本与 who 仍与 segments.py 严格镜像；
+// 前端附加标记只服务运行时 narrative chunk 组合，不进入 Python 输出或故事包。
 // ⚠ 不用 lookbehind——老 Safari/WKWebView 正则编译期崩（仓库规矩）。
 
-export type Seg = { who: string; text: string };
+export type Seg = { who: string; text: string; attribution?: "before" | "after" };
 
 const EN_SPEECH_VERBS = ("says|said|asks|asked|calls|called|shouts|shouted|whispers|whispered|" +
     "replies|replied|tells|told|cries|cried|answers|answered|mutters|muttered");
@@ -73,7 +75,7 @@ function parseParagraphZh(p: string, re: RegExp, speakers: Record<string, string
     if (intro === m[1]) intro = m[1] + "说";
     const outro = p.slice(m.index! + m[0].length).trim();
     const segs: Seg[] = [];
-    if (intro) segs.push({ who: "narrator", text: intro });
+    if (intro) segs.push({ who: "narrator", text: intro, attribution: "before" });
     const who = (overrides && overrides[m[1]]) || speakers[m[1]] || "narrator";
     segs.push({ who, text: m[3] });
     if (outro) {
@@ -204,8 +206,8 @@ function parseTextSegsEn(text: string, speakers: Record<string, string>,
             const contents = spans.filter(([k]) => k === "quote").map(([, s]) => s);
             const words = contents.join(" ").toLowerCase().match(/[a-z]+/g) || [];
             let who: string | null;
-            if (contents.length && words.length && words.every(w => w.length <= 3)) {
-                who = "narrator"; // 拟声词（Ooo... ooo...）：音效归旁白
+            if (contents.length && words.length && words.every(w => w.length <= 3 || w === "whoosh")) {
+                who = "narrator"; // 短拟声词及 Whoosh 风声归旁白
             } else {
                 who = null;
                 for (const [kind, s] of spans) {
@@ -224,7 +226,7 @@ function parseTextSegsEn(text: string, speakers: Record<string, string>,
                     lastQ = s;
                 } else {
                     const tx = stripChars(s.trim(), ",").trim();
-                    if (tx) segs.push({ who: "narrator", text: tx }); // 归属短语（says the Old Machine）旁白读
+                    if (tx) segs.push({ who: "narrator", text: tx, attribution: EN_ATTR_RE.test(tx) ? "after" : undefined }); // 归属短语（says the Old Machine）旁白读
                 }
             }
             note(resolved);
@@ -254,7 +256,7 @@ function parseTextSegsEn(text: string, speakers: Record<string, string>,
                 if (overrides && overrides[name]) who = overrides[name];
                 let introText = intro;
                 if (stripChars(introText, ":：").trim() === name) introText = name + " says";
-                if (introText) segs.push({ who: "narrator", text: introText });
+                if (introText) segs.push({ who: "narrator", text: introText, attribution: "before" });
                 segs.push({ who, text: mm[3] });
                 note(who); lastSpeaker = who;
                 rest = rest.slice(mm.index! + matched.length).trim();

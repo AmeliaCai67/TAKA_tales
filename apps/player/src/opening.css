@@ -1,18 +1,61 @@
-/* Approved bubble opening: one gesture, a clear light core, and the old nameplate. */
-#start-gate.bubble-opening .depth-world{animation:none;filter:brightness(.6) saturate(.75);transition:transform .55s ease}
-#start-gate.bubble-opening::before{background:radial-gradient(ellipse 154px 124px at 50% 52%,rgba(var(--depth),.55) 0 53%,rgba(var(--depth),.72) 66%,rgba(var(--depth),.94) 84%,rgba(var(--depth),.985) 100%);transition:opacity .2s}
+/* Unified deep-sea opening & wake-up scene:
+   - Seamlessly continues #boot-splash Taka silhouette & rising bubbles
+   - Textured glass signal lamp with warm-gold expanding ripples (no green ring)
+   - Full-screen tap-to-wake in Ready state, upward illumination beam into warm-paper shelf */
+#start-gate.bubble-opening{cursor:pointer}
+#start-gate.bubble-opening.is-awakening{cursor:default}
+#start-gate.bubble-opening .cover-header{display:flex;justify-content:flex-end;align-items:center;opacity:1;pointer-events:none;z-index:6;transition:opacity .35s ease}
+#start-gate.bubble-opening .cover-header .brand-small,
+#start-gate.bubble-opening .cover-header .shell-theme{display:none!important}
+#start-gate.bubble-opening #gate-parent{pointer-events:auto;min-height:44px;min-width:44px;padding:6px 13px;border-radius:999px;background:rgba(8,22,34,.34);border:1px solid rgba(214,226,220,.18);color:rgba(226,232,224,.72);font-size:12px;letter-spacing:.1em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:color .25s ease,border-color .25s ease,background .25s ease}
+#start-gate.bubble-opening #gate-parent:hover,
+#start-gate.bubble-opening #gate-parent:focus-visible{color:#F7EAD2;border-color:rgba(255,214,122,.42);background:rgba(8,22,34,.56)}
+#start-gate.bubble-opening.is-awakening .cover-header{opacity:0;pointer-events:none}
+#start-gate.bubble-opening .depth-world{animation:none;filter:brightness(.62) saturate(.78);transition:transform .55s ease,filter .9s ease}
+#start-gate.bubble-opening::before{background:radial-gradient(ellipse 68% 54% at 50% 48%,rgba(var(--depth),.52) 0%,rgba(var(--depth),.88) 58%,rgba(var(--depth),.98) 100%);transition:opacity .45s ease}
 #start-gate.bubble-opening.torch-active::before{opacity:0}
-#start-gate.bubble-opening .torch-overlay{background:radial-gradient(ellipse 154px 124px at var(--mouse-x,50%) var(--mouse-y,52%),rgba(var(--depth),.55) 0 53%,rgba(var(--depth),.72) 66%,rgba(var(--depth),.94) 84%,rgba(var(--depth),.985) 100%)}
-#start-gate.bubble-opening .depth-rays{opacity:.35;transition:none}
-#start-gate.bubble-opening .wake{top:52%;width:260px;transform:translate(-50%,-42%)}
+#start-gate.bubble-opening .torch-overlay{background:radial-gradient(ellipse 170px 140px at var(--mouse-x,50%) var(--mouse-y,52%),rgba(var(--depth),.48) 0 53%,rgba(var(--depth),.72) 66%,rgba(var(--depth),.94) 84%,rgba(var(--depth),.985) 100%)}
+#start-gate.bubble-opening .depth-rays{opacity:.38;transition:opacity .9s ease}
+#start-gate.bubble-opening .wake{top:52%;width:260px;transform:translate(-50%,-42%);cursor:pointer}
 #start-gate.bubble-opening .wake-art{animation:opening-float 6s ease-in-out infinite}
-#start-gate.bubble-opening .wake-art .takaBody{opacity:var(--taka-reveal,.08);transition:opacity .4s}
-#start-gate.bubble-opening .wake-art .eyeGlow{animation:opening-pulse 4s ease-in-out infinite;filter:drop-shadow(0 0 2px #ffd77b95)}
-#start-gate.bubble-opening .wake-art .eyeHi{opacity:.55}
-#start-gate.bubble-opening .wake-art::before{width:74px!important;height:74px!important;top:42%;opacity:.4!important;background:radial-gradient(circle,#f0c87e22 0 27%,#d5ac500d 48%,transparent 70%)!important;transition:opacity .25s!important}
-#start-gate.bubble-opening .wake-note{position:absolute;top:calc(100% + 14px);left:-30px;right:-30px;margin:0;font-size:12px;line-height:1.8;letter-spacing:.13em;color:#a4b4ab9c;filter:none;transform:none;opacity:.75!important;transition:opacity .16s}
+#start-gate.bubble-opening .wake-art .takaBody{opacity:var(--taka-reveal,.22);transition:opacity .55s ease,filter .7s ease;filter:drop-shadow(0 0 16px rgba(255,209,102,.14))}
+#start-gate.bubble-opening .wake-art .eyeGlow,
+#start-gate.bubble-opening .wake-art .eyeHi,
+#start-gate.bubble-opening .wake-art .taka-energy-ring{opacity:0!important;animation:none!important;pointer-events:none}
+#start-gate.bubble-opening .wake-art .taka-energy-ring{display:none!important}
+#start-gate.bubble-opening .wake-art::before{display:none!important}
+#start-gate.bubble-opening .wake-arc,
+#start-gate.bubble-opening .wake-ripple,
+#start-gate.bubble-opening .wake-ambient{display:none}
+
+/* Glass signal lamp anchored at Taka's eye center (110/220 = 50%, 88/210 = 41.9%) */
+#start-gate.bubble-opening .wake-lamp{position:absolute;left:50%;top:41.9%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+#start-gate.bubble-opening .lamp-ambient{position:absolute;left:50%;top:50%;width:450%;height:450%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,112,.30) 0%,rgba(245,158,11,.13) 34%,rgba(245,158,11,.04) 56%,transparent 74%);animation:lamp-ambient-idle 4.2s ease-in-out infinite;transition:transform .55s ease,opacity .55s ease}
+#start-gate.bubble-opening .lamp-ripple{position:absolute;inset:-4%;border-radius:50%;border:1.25px solid rgba(255,216,128,.62);box-shadow:0 0 10px rgba(245,158,11,.24),inset 0 0 6px rgba(255,232,165,.18);opacity:0;transform:scale(1);animation:lamp-ripple-out 2.8s cubic-bezier(.16,.68,.32,1) infinite}
+#start-gate.bubble-opening .lamp-ripple.r2{animation-delay:-1.4s}
+#start-gate.bubble-opening.is-nudging .lamp-ripple{animation-name:lamp-ripple-nudge;animation-duration:2.1s}
+#start-gate.bubble-opening.is-nudging .lamp-ripple.r2{animation-delay:-.38s}
+#start-gate.bubble-opening .lamp-bezel{position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#546067 0%,#283138 48%,#141a1f 100%);border:1.2px solid rgba(182,138,78,.4);box-shadow:0 3px 10px rgba(0,0,0,.72),0 0 0 2px rgba(20,28,34,.7),inset 0 1.5px 1.5px rgba(224,190,136,.34),inset 0 -2px 3px rgba(0,0,0,.8)}
+#start-gate.bubble-opening .lamp-bezel::before,
+#start-gate.bubble-opening .lamp-bezel::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#6b5c46;box-shadow:0 0 1px rgba(0,0,0,.9)}
+#start-gate.bubble-opening .lamp-bezel::before{transform:translate(-50%,-50%) translate(0,-22px)}
+#start-gate.bubble-opening .lamp-bezel::after{transform:translate(-50%,-50%) translate(0,22px)}
+#start-gate.bubble-opening .lamp-core{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 42% 36%,#FFFDF0 0%,#FFE69E 24%,#FFD166 52%,#F59E0B 82%,#9A5506 100%);box-shadow:0 0 14px rgba(255,232,158,.72),0 0 34px rgba(255,209,102,.46),0 0 68px rgba(245,158,11,.25),0 0 120px rgba(245,158,11,.12),inset 0 -3px 6px rgba(120,56,4,.48);animation:lamp-core-steady 4.2s ease-in-out infinite;transition:transform .35s ease,box-shadow .45s ease,filter .35s ease}
+#start-gate.bubble-opening .lamp-glass{position:absolute;inset:21%;border-radius:50%;border-top:1.8px solid rgba(255,253,240,.84);border-left:1px solid rgba(255,253,240,.28);border-right:1px solid transparent;border-bottom:1px solid transparent;transform:rotate(-28deg);opacity:.86}
+#start-gate.bubble-opening .lamp-glass::after{content:"";position:absolute;right:18%;bottom:20%;width:16%;height:16%;border-radius:50%;background:rgba(255,248,220,.36);filter:blur(.6px)}
+#start-gate.bubble-opening:not(.is-awakening):hover .lamp-core{filter:brightness(1.08);box-shadow:0 0 18px rgba(255,238,176,.85),0 0 42px rgba(255,209,102,.56),0 0 82px rgba(245,158,11,.3),0 0 135px rgba(245,158,11,.15),inset 0 -3px 6px rgba(120,56,4,.42)}
+
+/* Translucent warm-glow prompt capsule pulled close below the lamp */
+#start-gate.bubble-opening .wake-note{position:absolute;top:80%;left:50%;right:auto;margin:0;padding:6px 18px;border-radius:999px;background:rgba(8,22,34,.44);border:1px solid rgba(255,214,122,.32);box-shadow:0 4px 18px rgba(2,10,18,.42),0 0 14px rgba(255,209,102,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:13px;line-height:1.5;letter-spacing:.14em;color:#F7EAD2;text-shadow:0 0 10px rgba(255,209,102,.32);white-space:nowrap;filter:none;transform:translateX(-50%);opacity:1!important;transition:opacity .28s ease,border-color .35s ease,box-shadow .35s ease}
+#start-gate.bubble-opening.is-nudging .wake-note{border-color:rgba(255,222,140,.52);box-shadow:0 4px 20px rgba(2,10,18,.45),0 0 18px rgba(255,209,102,.24)}
 #start-gate.bubble-opening.is-awakening .wake-note{opacity:0!important}
-#start-gate.bubble-opening .wake-arc,#start-gate.bubble-opening .wake-ripple,#start-gate.bubble-opening .wake-ambient{display:none}
+
+/* Gentle idle rising bubbles matching #boot-splash */
+.wake-idle-bubbles{position:absolute;z-index:2;pointer-events:none;left:50%;width:180px;top:16%;bottom:44%;transform:translateX(-50%);transition:opacity .4s ease}
+.wake-idle-bubbles i{position:absolute;left:var(--bx);bottom:0;width:var(--size,5px);height:var(--size,5px);border:1px solid rgba(186,218,220,.38);border-radius:49%;box-shadow:inset 0 1px rgba(225,235,222,.22);opacity:0;animation:opening-idle-bubble var(--time,5s) var(--delay,0s) linear infinite}
+#start-gate.bubble-opening.is-awakening .wake-idle-bubbles{opacity:0}
+
+/* Title nameplate & upward illumination beam (preserved core wake ritual) */
 #start-gate.bubble-opening .cover-title{width:206px;top:15%;opacity:0;filter:none;transform:translate(-50%,7px);transition:opacity .3s,transform .4s;z-index:4}
 #start-gate.bubble-opening .cover-title::before{display:none}
 #start-gate.bubble-opening .cover-title h1{margin:0;padding:0;width:100%;font-size:0;line-height:0;letter-spacing:normal;background:none;color:#bcc9c6;opacity:1;filter:drop-shadow(0 1px 0 var(--black));mask-image:none;-webkit-mask-image:none;animation:none;transform:none;mix-blend-mode:normal}
@@ -22,22 +65,32 @@
 #start-gate.bubble-opening .title-mark::before,#start-gate.bubble-opening .title-mark::after{content:"";width:4px;height:4px;border:1px solid #8d9d9660;border-radius:50%;flex:none}
 .wake-bubbles{position:absolute;z-index:2;pointer-events:none;left:50%;width:110px;top:20%;bottom:48%;transform:translateX(-50%)}
 .wake-bubbles i{position:absolute;left:var(--bx);bottom:0;width:var(--size);height:var(--size);border:1px solid #bed6d66b;border-radius:49%;box-shadow:inset 0 1px #e2e8d53d;opacity:0}
-.opening-cone{position:absolute;z-index:2;pointer-events:none;left:50%;top:13%;height:39%;width:min(58vw,480px);transform:translateX(-50%);background:linear-gradient(0deg,#f0c87e20,#b3d2cf06 68%,transparent);clip-path:polygon(49% 100%,25% 0,75% 0,51% 100%);opacity:0;mix-blend-mode:screen}
+.opening-cone{position:absolute;z-index:2;pointer-events:none;left:50%;top:13%;height:39%;width:min(58vw,480px);transform:translateX(-50%);background:linear-gradient(0deg,rgba(255,214,122,.28),rgba(255,232,175,.10) 48%,rgba(179,210,207,.03) 74%,transparent);clip-path:polygon(49% 100%,25% 0,75% 0,51% 100%);opacity:0;mix-blend-mode:screen}
+
+/* Awakening -> illuminating -> revealed -> opening */
 #start-gate.bubble-opening.is-awakening .wake-art{animation:none}
-#start-gate.bubble-opening.is-awakening .eyeGlow{animation:opening-eye-wake .3s both;filter:drop-shadow(0 0 3px #ffc65fbb)}
+#start-gate.bubble-opening.is-awakening .lamp-ripple{animation:none;opacity:0;transition:opacity .25s ease}
+#start-gate.bubble-opening.is-awakening .lamp-core{animation:none;transform:scale(1.06);background:radial-gradient(circle at 44% 38%,#FFFFFF 0%,#FFF3C4 34%,#FFD166 68%,#F59E0B 100%);box-shadow:0 0 22px rgba(255,246,204,.95),0 0 54px rgba(255,209,102,.74),0 0 110px rgba(245,158,11,.42),0 0 170px rgba(245,158,11,.22)}
+#start-gate.bubble-opening.is-awakening .lamp-ambient{animation:none;opacity:1;transform:translate(-50%,-50%) scale(1.28)}
 #start-gate.bubble-opening.is-awakening .wake-bubbles i{animation:opening-bubble 1.25s var(--delay) linear both}
-#start-gate.bubble-opening.is-illuminating .takaBody{opacity:.26}
+#start-gate.bubble-opening.is-illuminating .takaBody{opacity:.42;filter:drop-shadow(0 0 24px rgba(255,209,102,.32))}
 #start-gate.bubble-opening.is-illuminating .opening-cone{animation:opening-beam .95s both}
-#start-gate.bubble-opening.is-revealed .cover-title{opacity:.82;transform:translate(-50%,0)}
+#start-gate.bubble-opening.is-revealed .cover-title{opacity:.88;transform:translate(-50%,0)}
 #start-gate.bubble-opening.is-opening{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s linear .35s}
-@keyframes opening-pulse{0%,100%{opacity:.72}50%{opacity:1}}
+
 @keyframes opening-float{50%{transform:translateY(-2px)}}
-@keyframes opening-eye-wake{0%{opacity:.72}40%{opacity:1;filter:drop-shadow(0 0 6px #ffdfa9)}100%{opacity:1;filter:drop-shadow(0 0 3px #ffc65f)}}
+@keyframes lamp-core-steady{0%,100%{filter:brightness(.97)}50%{filter:brightness(1.06)}}
+@keyframes lamp-ambient-idle{0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(.97)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes lamp-ripple-out{0%{opacity:0;transform:scale(1.02)}18%{opacity:.62}72%{opacity:.18}100%{opacity:0;transform:scale(2.55)}}
+@keyframes lamp-ripple-nudge{0%{opacity:0;transform:scale(1.02)}16%{opacity:.76}52%{opacity:.22}78%{opacity:0;transform:scale(2.65)}100%{opacity:0;transform:scale(2.65)}}
+@keyframes opening-idle-bubble{0%{opacity:0;transform:translate(0,0) scale(.75)}18%{opacity:.34}82%{opacity:.22}100%{opacity:0;transform:translate(var(--drift,6px),min(-30svh,-90px)) scale(1.15)}}
 @keyframes opening-bubble{0%{opacity:0;transform:translate(0,0) scale(.7)}20%{opacity:.6}85%{opacity:.3}100%{opacity:0;transform:translate(var(--drift),min(-28svh,-75px)) scale(1.2)}}
-@keyframes opening-beam{0%{opacity:0;clip-path:polygon(49% 100%,45% 0,55% 0,51% 100%)}45%{opacity:.75}100%{opacity:.24;clip-path:polygon(49% 100%,25% 0,75% 0,51% 100%)}}
-@media(max-width:600px){#start-gate.bubble-opening .wake{width:230px;top:52%}#start-gate.bubble-opening .cover-title{width:180px;top:16%}#start-gate.bubble-opening .wake-note{font-size:11px}.opening-cone{width:300px;top:16%;height:36%}}
-@media(max-height:500px) and (orientation:landscape){#start-gate.bubble-opening .wake{width:min(170px,40svh);top:47%}#start-gate.bubble-opening .cover-title{top:7%;width:min(118px,32svh)}#start-gate.bubble-opening .title-mark{font-size:6px;gap:var(--space-6);margin-top:0}#start-gate.bubble-opening .wake-note{top:calc(100% + 8px);font-size:10px}.opening-cone{top:11%;height:36%}.wake-bubbles{top:19%;bottom:53%}}
-@media(prefers-reduced-motion:reduce){#start-gate.bubble-opening .wake-art,#start-gate.bubble-opening .wake-art .eyeGlow{animation:none!important}.wake-bubbles,.opening-cone{display:none}#start-gate.bubble-opening .cover-title{transition:opacity .1s;transform:translateX(-50%)}#start-gate.bubble-opening.is-opening{transition:opacity .15s,visibility 0s linear .15s}}
+@keyframes opening-beam{0%{opacity:0;clip-path:polygon(49% 100%,45% 0,55% 0,51% 100%)}45%{opacity:.85}100%{opacity:.28;clip-path:polygon(49% 100%,25% 0,75% 0,51% 100%)}}
+
+@media(max-width:600px){#start-gate.bubble-opening .wake{width:230px;top:52%}#start-gate.bubble-opening .cover-title{width:180px;top:16%}#start-gate.bubble-opening .wake-note{font-size:12px;padding:5px 15px}.opening-cone{width:300px;top:16%;height:36%}#start-gate.bubble-opening .lamp-bezel::before{transform:translate(-50%,-50%) translate(0,-19px)}#start-gate.bubble-opening .lamp-bezel::after{transform:translate(-50%,-50%) translate(0,19px)}}
+@media(max-width:359px){#start-gate.bubble-opening .wake-note{letter-spacing:.08em;padding:5px 12px}}
+@media(max-height:500px) and (orientation:landscape){#start-gate.bubble-opening .wake{width:min(170px,40svh);top:47%}#start-gate.bubble-opening .cover-title{top:7%;width:min(118px,32svh)}#start-gate.bubble-opening .title-mark{font-size:6px;gap:var(--space-6);margin-top:0}#start-gate.bubble-opening .wake-note{top:82%;font-size:11px;padding:4px 12px}.opening-cone{top:11%;height:36%}.wake-bubbles{top:19%;bottom:53%}.wake-idle-bubbles{top:10%;bottom:50%}#start-gate.bubble-opening .lamp-bezel::before,#start-gate.bubble-opening .lamp-bezel::after{display:none}}
+@media(prefers-reduced-motion:reduce){#start-gate.bubble-opening .wake{transform:translate(-50%,-42%)!important}#start-gate.bubble-opening .wake-art,#start-gate.bubble-opening .lamp-ambient,#start-gate.bubble-opening .lamp-core,#start-gate.bubble-opening .lamp-ripple,.wake-idle-bubbles i{animation:none!important}#start-gate.bubble-opening .lamp-ripple.r1{opacity:.42;transform:scale(1.42)}#start-gate.bubble-opening .lamp-ripple.r2{display:none}.wake-bubbles,.opening-cone{display:none}#start-gate.bubble-opening .cover-title{transition:opacity .1s;transform:translateX(-50%)}#start-gate.bubble-opening.is-opening{transition:opacity .15s,visibility 0s linear .15s}}
 
 /* The inactive reader must never show through the cover fade or the shelf. */
 body:is(.on-gate,.on-shelf) :is(#taka-figure,.dialog,#book-stage){visibility:hidden}

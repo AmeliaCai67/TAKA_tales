@@ -1,5 +1,6 @@
 import { playConfirm } from "./sfx";
 import { uiIcon } from "./ui-icons";
+import { setOverlayOpen } from './overlays';
 // 如我所书（2026-08-19）：旅程存档系统前端
 // - 旅程日志抽屉：故事页左上角 📖 打开，实时展示当前故事线的对话流（左滑抽屉）
 // - 我的书架：主界面顶栏「我的书架」打开书书架（网格）→ 翻页阅读 → 导出有声书 MP3
@@ -45,6 +46,7 @@ function closeDrawer(): void {
     if (drawer) drawer.hidden = true;
     if (scrim) scrim.hidden = true;
     drawerOpen = false;
+    setOverlayOpen('journal', false);
 }
 
 function toggleDrawer(): void {
@@ -73,6 +75,7 @@ function toggleDrawer(): void {
     d.hidden = !opening;
     if (scrim) scrim.hidden = !opening;
     drawerOpen = opening;   // 先切换，再记录打开态（否则打开后 drawerOpen=false，实时刷新失效）
+    setOverlayOpen('journal', opening);
     if (drawerOpen) renderLog();
 }
 

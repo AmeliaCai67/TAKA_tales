@@ -1,7 +1,8 @@
 {
   "id": "ch01-wind",
   "title": "第一次听见风声",
-  "version": 1,
+  "version": 6,
+  "formatVersion": 2,
   "startScene": "prologue",
   "restartScene": "start",
   "depletedScene": "ending_b",
@@ -53,20 +54,59 @@
   ],
   "scenes": {
     "prologue": {
-      "mode": "swim",
-      "text": "这是塔卡。\n\n它住在海底。每天清理珊瑚，听老机器讲故事。\n\n塔卡是一只旧铁皮机器人，话少。\n\n今天，它第一次想去海面上看看。",
+      "preSequence": [
+        {
+          "type": "interactive_light_up",
+          "preset": "undersea_dark_v1",
+          "targets": [
+            {
+              "id": "prop_coral_left",
+              "x": 22,
+              "y": 68,
+              "act": "shrink"
+            },
+            {
+              "id": "prop_bubble_mid",
+              "x": 50,
+              "y": 24,
+              "act": "bubbles"
+            },
+            {
+              "id": "prop_seahorse_right",
+              "x": 78,
+              "y": 60,
+              "act": "peek"
+            }
+          ]
+        },
+        {
+          "type": "comic_panels",
+          "sequence": "cg_stars_and_old_bot",
+          "count": 4
+        }
+      ],
       "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 0,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "开始故事",
-          "next": "start"
+          "next": "start",
+          "ageVariants": {
+            "3-4": {
+              "label": "开始",
+              "spokenText": "开始故事",
+              "icon": "book-star"
+            },
+            "4-5": {
+              "label": "开始故事",
+              "spokenText": "开始故事",
+              "icon": "book-star"
+            }
+          }
         }
       ],
       "codex": [
@@ -74,17 +114,221 @@
           "word": "珊瑚",
           "entry": "coral"
         }
+      ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "text": "这是塔卡。\n\n它住在海底。每天清理珊瑚，听老机器讲故事。\n\n塔卡是一只旧铁皮机器人，话少。\n\n今天，它第一次想去海面上看看。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "这是塔卡。\n\n",
+          "pinyin": [
+            "zhè",
+            "shì",
+            "tǎ",
+            "kǎ",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "prologue-p001-01",
+              "kind": "static",
+              "file": "audio/vertical/prologue/p001-01-narrator.mp3",
+              "who": "narrator",
+              "text": "这是塔卡。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "prologue-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/prologue/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "这是塔卡。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p002",
+          "text": "它住在海底。每天清理珊瑚，听老机器讲故事。\n\n",
+          "pinyin": [
+            "tā",
+            "zhù",
+            "zài",
+            "hǎi",
+            "dǐ",
+            null,
+            "měi",
+            "tiān",
+            "qīng",
+            "lǐ",
+            "shān",
+            "hú",
+            null,
+            "tīng",
+            "lǎo",
+            "jī",
+            "qì",
+            "jiǎng",
+            "gù",
+            "shì",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "它住在海底。每天清理珊瑚，听老机器讲故事。",
+              "file": "audio/vertical/prologue/p002-01-narrator.mp3",
+              "id": "prologue-p002-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "prologue-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/prologue/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它住在海底。"
+                }
+              ]
+            },
+            {
+              "end": 23,
+              "cues": [
+                {
+                  "id": "prologue-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/prologue/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "每天清理珊瑚，听老机器讲故事。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "塔卡是一只旧铁皮机器人，话少。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "shì",
+            "yī",
+            "zhǐ",
+            "jiù",
+            "tiě",
+            "pí",
+            "jī",
+            "qì",
+            "rén",
+            null,
+            "huà",
+            "shǎo",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "prologue-p004-01",
+              "kind": "static",
+              "file": "audio/vertical/prologue/p004-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡是一只旧铁皮机器人，话少。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 17,
+              "cues": [
+                {
+                  "id": "prologue-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/prologue/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡是一只旧铁皮机器人，话少。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "今天，它第一次想去海面上看看。",
+          "pinyin": [
+            "jīn",
+            "tiān",
+            null,
+            "tā",
+            "dì",
+            "yī",
+            "cì",
+            "xiǎng",
+            "qù",
+            "hǎi",
+            "miàn",
+            "shàng",
+            "kàn",
+            "kàn",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "prologue-p005-01",
+              "kind": "static",
+              "file": "audio/vertical/prologue/p005-01-narrator.mp3",
+              "who": "narrator",
+              "text": "今天，它第一次想去海面上看看。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "prologue-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/prologue/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "今天，它第一次想去海面上看看。"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "start": {
-      "mode": "swim",
-      "freeInput": true,
-      "freeInputNext": "surface",
-      "text": "海底很亮。有很多光。\n\n塔卡每天清理珊瑚。光在动。\n\n它听到声音。呼呼。从上面来。\n\n老机器说：\"不要去。上面没有水。\"\n\n塔卡的灯闪了一下：\"我想知道。\"",
       "background": "backgrounds/ch01-background.jpg",
+      "beats": [
+        "命中“继续清理珊瑚”时必须进入 clean_branch，严禁收起链条上浮或进入 ascent-play",
+        "塔卡在海底清理珊瑚，第一次听到海面传来的呼呼声",
+        "照孩子的意思做：孩子想上去，塔卡就浮上去看看风声从哪里来；孩子想留下，塔卡就停下来陪着",
+        "孩子的想法和上浮无关时，先接住孩子的想法，再顺着对声音的好奇自然过渡；不替孩子决定，不违背孩子明确的意思",
+        "在场角色只有塔卡、老机器；海鸥在海面不在海底，不得出现；其他故事的角色（如小钉、757、抹香鲸）不得出现，如需出声必须先有入场动作"
+      ],
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ],
         "hotspots": [
           {
@@ -103,62 +347,622 @@
           }
         ]
       },
-      "cost": 0,
-      "eyeState": "st-standby",
       "choices": [
         {
-          "text": "A. 游上去看看",
-          "next": "ascent-play"
+          "aliases": [
+            "游上去",
+            "上浮",
+            "看看风声"
+          ],
+          "text": "游上去看看",
+          "next": "ascent-play",
+          "pinyin": {
+            "pinyin": [
+              "yóu",
+              "shàng",
+              "qù",
+              "kàn",
+              "kàn"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "上去",
+              "spokenText": "游上去",
+              "icon": "swim-up"
+            },
+            "4-5": {
+              "label": "游上去看看",
+              "spokenText": "游上去看看",
+              "icon": "swim-up"
+            }
+          }
         },
         {
-          "text": "B. 继续清理珊瑚",
-          "next": "clean_branch"
+          "aliases": [
+            "继续清理珊瑚",
+            "清理珊瑚"
+          ],
+          "text": "继续清理珊瑚",
+          "next": "clean_branch",
+          "pinyin": {
+            "pinyin": [
+              "jì",
+              "xù",
+              "qīng",
+              "lǐ",
+              "shān",
+              "hú"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "珊瑚",
+              "spokenText": "继续清理珊瑚",
+              "icon": "coral"
+            },
+            "4-5": {
+              "label": "继续清理珊瑚",
+              "spokenText": "继续清理珊瑚",
+              "icon": "coral"
+            }
+          }
         }
       ],
-      "beats": [
-        "塔卡在海底清理珊瑚，第一次听到海面传来的呼呼声",
-        "无论孩子想做什么，塔卡都对上面的声音产生好奇",
-        "承接孩子想法后回到主线：浮上去看看风声从哪里来",
-        "在场角色只有塔卡、老机器；海鸥在海面不在海底，不得出现；其他故事的角色（如小钉、757、抹香鲸）不得出现，如需出声必须先有入场动作"
-      ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "choiceRouting": true,
+      "freeInput": true,
+      "mode": "swim",
       "speakers": [
         "塔卡",
         "老机器"
-      ]
+      ],
+      "text": "海底很亮。有很多光。\n\n塔卡每天清理珊瑚。光在动。\n\n它听到声音。呼呼。从上面来。\n\n老机器说：“不要去。上面没有水。”\n\n塔卡的灯闪了一下：“我想知道。”",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "海底很亮。有很多光。\n\n",
+          "pinyin": [
+            "hǎi",
+            "dǐ",
+            "hěn",
+            "liàng",
+            null,
+            "yǒu",
+            "hěn",
+            "duō",
+            "guāng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "海底很亮。有很多光。",
+              "file": "audio/vertical/start/p001-01-narrator.mp3",
+              "id": "start-p001-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 5,
+              "cues": [
+                {
+                  "id": "start-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海底很亮。"
+                }
+              ]
+            },
+            {
+              "end": 12,
+              "cues": [
+                {
+                  "id": "start-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "有很多光。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p003",
+          "text": "塔卡每天清理珊瑚。光在动。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "měi",
+            "tiān",
+            "qīng",
+            "lǐ",
+            "shān",
+            "hú",
+            null,
+            "guāng",
+            "zài",
+            "dòng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡每天清理珊瑚。光在动。",
+              "file": "audio/vertical/start/p003-01-narrator.mp3",
+              "id": "start-p003-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "start-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡每天清理珊瑚。"
+                }
+              ]
+            },
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "start-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "光在动。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "它听到声音。呼呼。从上面来。\n\n",
+          "pinyin": [
+            "tā",
+            "tīng",
+            "dào",
+            "shēng",
+            "yīn",
+            null,
+            "hū",
+            "hū",
+            null,
+            "cóng",
+            "shàng",
+            "miàn",
+            "lái",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "它听到声音。呼呼。从上面来。",
+              "file": "audio/vertical/start/p005-01-narrator.mp3",
+              "id": "start-p005-01"
+            }
+          ],
+          "dwellMs": 2000,
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "start-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它听到声音。"
+                }
+              ]
+            },
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "start-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            },
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "start-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "，从上面来。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p008",
+          "text": "老机器说：“不要去。上面没有水。”\n\n",
+          "pinyin": [
+            "lǎo",
+            "jī",
+            "qì",
+            "shuō",
+            null,
+            null,
+            "bù",
+            "yào",
+            "qù",
+            null,
+            "shàng",
+            "miàn",
+            "méi",
+            "yǒu",
+            "shuǐ",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "start-p008-01",
+              "kind": "static",
+              "file": "audio/vertical/start/p008-01-narrator.mp3",
+              "who": "narrator",
+              "text": "老机器说："
+            },
+            {
+              "kind": "static",
+              "who": "oldmachine",
+              "text": "不要去。上面没有水。",
+              "file": "audio/vertical/start/p008-02-oldmachine.mp3",
+              "id": "start-p008-02"
+            }
+          ],
+          "stream": [
+            {
+              "end": 10,
+              "cues": [
+                {
+                  "id": "start-p008-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p008-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "老机器说："
+                },
+                {
+                  "id": "start-p008-02",
+                  "kind": "static",
+                  "file": "audio/stream/start/p008-02-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "不要去。"
+                }
+              ]
+            },
+            {
+              "end": 19,
+              "cues": [
+                {
+                  "id": "start-p009-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p009-01-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "上面没有水。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p010",
+          "text": "塔卡的灯闪了一下：“我想知道。”",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "de",
+            "dēng",
+            "shǎn",
+            "le",
+            "yī",
+            "xià",
+            null,
+            null,
+            "wǒ",
+            "xiǎng",
+            "zhī",
+            "dào",
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "start-p010-01",
+              "kind": "static",
+              "file": "audio/vertical/start/p010-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡的灯闪了一下："
+            },
+            {
+              "id": "start-p010-02",
+              "kind": "static",
+              "file": "audio/vertical/start/p010-02-taka.mp3",
+              "who": "taka",
+              "text": "我想知道。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "start-p010-01",
+                  "kind": "static",
+                  "file": "audio/stream/start/p010-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡的灯闪了一下："
+                },
+                {
+                  "id": "start-p010-02",
+                  "kind": "static",
+                  "file": "audio/stream/start/p010-02-taka.mp3",
+                  "who": "taka",
+                  "text": "我想知道。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "intentNext": {
+        "stay": "@stay",
+        "go": "ascent-play",
+        "back": "@exit"
+      }
     },
     "clean_branch": {
-      "mode": "swim",
-      "freeInput": true,
+      "background": "backgrounds/ch01-background.jpg",
       "beats": [
         "塔卡选择留下，继续清理珊瑚",
-        "夜里它的灯一直亮着，睡不着",
+        "夜里它闭上眼睛，灯慢慢变暗，准备进入梦境",
         "风声还在：呼呼",
         "在场角色只有塔卡、老机器；海鸥在海面不在海底，不得出现；其他故事的角色（如小钉、757、抹香鲸）不得出现，如需出声必须先有入场动作"
       ],
-      "text": "塔卡留下来清理珊瑚。\n\n夜里，它的灯一直亮着。它睡不着。\n\n呼呼。声音还在。",
-      "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 5,
-      "eyeState": "st-thinking",
       "choices": [
         {
-          "text": "A. 闭上眼睛睡觉",
-          "next": "dream"
+          "text": "闭上眼睛睡觉",
+          "next": "dream",
+          "pinyin": {
+            "pinyin": [
+              "bì",
+              "shàng",
+              "yǎn",
+              "jing",
+              "shuì",
+              "jiào"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "睡觉",
+              "spokenText": "闭上眼睛睡觉",
+              "icon": "moon"
+            },
+            "4-5": {
+              "label": "闭上眼睛睡觉",
+              "spokenText": "闭上眼睛睡觉",
+              "icon": "moon"
+            }
+          },
+          "aliases": [
+            "闭上眼睛睡觉",
+            "闭眼睡觉"
+          ]
         }
       ],
+      "cost": 5,
+      "environment": "underwater",
+      "eyeState": "st-thinking",
+      "freeInput": true,
+      "mode": "swim",
+      "restPoint": true,
       "speakers": [
         "塔卡",
         "老机器"
-      ]
+      ],
+      "text": "塔卡留下来清理珊瑚。\n\n夜里，它的灯一直亮着。它睡不着。\n\n呼呼。声音还在。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡留下来清理珊瑚。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "liú",
+            "xià",
+            "lái",
+            "qīng",
+            "lǐ",
+            "shān",
+            "hú",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "clean_branch-p001-01",
+              "kind": "static",
+              "file": "audio/vertical/clean_branch/p001-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡留下来清理珊瑚。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 12,
+              "cues": [
+                {
+                  "id": "clean_branch-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/clean_branch/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡留下来清理珊瑚。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p002",
+          "text": "夜里，它的灯一直亮着。它睡不着。\n\n",
+          "pinyin": [
+            "yè",
+            "lǐ",
+            null,
+            "tā",
+            "de",
+            "dēng",
+            "yī",
+            "zhí",
+            "liàng",
+            "zhe",
+            null,
+            "tā",
+            "shuì",
+            "bù",
+            "zháo",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "夜里，它的灯一直亮着。它睡不着。",
+              "file": "audio/vertical/clean_branch/p002-01-narrator.mp3",
+              "id": "clean_branch-p002-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "clean_branch-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/clean_branch/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "夜里，它的灯一直亮着。"
+                }
+              ]
+            },
+            {
+              "end": 18,
+              "cues": [
+                {
+                  "id": "clean_branch-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/clean_branch/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它睡不着。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "呼呼。声音还在。",
+          "pinyin": [
+            "hū",
+            "hū",
+            null,
+            "shēng",
+            "yīn",
+            "hái",
+            "zài",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "呼呼。声音还在。",
+              "file": "audio/vertical/clean_branch/p004-01-narrator.mp3",
+              "id": "clean_branch-p004-01"
+            }
+          ],
+          "dwellMs": 2000,
+          "stream": [
+            {
+              "end": 3,
+              "cues": [
+                {
+                  "id": "clean_branch-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/clean_branch/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            },
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "clean_branch-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/clean_branch/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "，声音还在。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choiceRouting": true
     },
     "dream": {
-      "mode": "swim",
-      "freeInput": true,
-      "freeInputNext": "surface",
+      "background": "backgrounds/ch01-background.jpg",
       "beats": [
         "塔卡睡着了，梦到了很亮的光",
         "它梦到风，像海浪，呼呼",
@@ -167,11 +971,9 @@
         "塔卡看着珊瑚，又看了看上面",
         "在场角色只有塔卡、老机器；海鸥在海面不在海底，不得出现；其他故事的角色（如小钉、757、抹香鲸）不得出现，如需出声必须先有入场动作"
       ],
-      "text": "塔卡睡着了。\n\n它梦到光。很亮。很亮。\n\n它梦到风。像海浪。呼呼。\n\n它梦到珊瑚。很大。不发光。\n\n老机器推它：\"该工作了。\"\n\n塔卡看着珊瑚。又看了看上面。",
-      "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ],
         "hotspots": [
           {
@@ -183,22 +985,406 @@
           }
         ]
       },
-      "cost": 5,
-      "eyeState": "st-thinking",
       "choices": [
         {
           "text": "上去看看",
-          "next": "ascent-play"
+          "next": "ascent-play",
+          "pinyin": {
+            "pinyin": [
+              "shàng",
+              "qù",
+              "kàn",
+              "kàn"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "上去",
+              "spokenText": "上去看看",
+              "icon": "swim-up"
+            },
+            "4-5": {
+              "label": "上去看看",
+              "spokenText": "上去看看",
+              "icon": "swim-up"
+            }
+          }
         }
       ],
+      "cost": 5,
+      "environment": "underwater",
+      "eyeState": "st-thinking",
+      "freeInput": true,
+      "mode": "swim",
       "speakers": [
         "塔卡",
         "老机器"
+      ],
+      "text": "塔卡睡着了。\n\n它梦到光。很亮。很亮。\n\n它梦到风。像海浪。呼呼。\n\n它梦到珊瑚。很大。不发光。\n\n老机器推它：“该工作了。”\n\n塔卡看着珊瑚。又看了看上面。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡睡着了。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "shuì",
+            "zháo",
+            "le",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "dream-p001-01",
+              "kind": "static",
+              "file": "audio/vertical/dream/p001-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡睡着了。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "dream-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡睡着了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p002",
+          "text": "它梦到光。很亮。很亮。\n\n",
+          "pinyin": [
+            "tā",
+            "mèng",
+            "dào",
+            "guāng",
+            null,
+            "hěn",
+            "liàng",
+            null,
+            "hěn",
+            "liàng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "它梦到光。很亮。很亮。",
+              "file": "audio/vertical/dream/p002-01-narrator.mp3",
+              "id": "dream-p002-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 5,
+              "cues": [
+                {
+                  "id": "dream-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它梦到光。"
+                }
+              ]
+            },
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "dream-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "很亮。"
+                }
+              ]
+            },
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "dream-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "很亮。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "它梦到风。像海浪。呼呼。\n\n",
+          "pinyin": [
+            "tā",
+            "mèng",
+            "dào",
+            "fēng",
+            null,
+            "xiàng",
+            "hǎi",
+            "làng",
+            null,
+            "hū",
+            "hū",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "它梦到风。像海浪。呼呼。",
+              "file": "audio/vertical/dream/p005-01-narrator.mp3",
+              "id": "dream-p005-01"
+            }
+          ],
+          "dwellMs": 2000,
+          "stream": [
+            {
+              "end": 5,
+              "cues": [
+                {
+                  "id": "dream-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它梦到风。"
+                }
+              ]
+            },
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "dream-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "像海浪。"
+                }
+              ]
+            },
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "dream-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p008",
+          "text": "它梦到珊瑚。很大。不发光。\n\n",
+          "pinyin": [
+            "tā",
+            "mèng",
+            "dào",
+            "shān",
+            "hú",
+            null,
+            "hěn",
+            "dà",
+            null,
+            "bù",
+            "fā",
+            "guāng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "它梦到珊瑚。很大。不发光。",
+              "file": "audio/vertical/dream/p008-01-narrator.mp3",
+              "id": "dream-p008-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "dream-p008-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p008-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它梦到珊瑚。"
+                }
+              ]
+            },
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "dream-p009-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p009-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "很大。"
+                }
+              ]
+            },
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "dream-p010-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p010-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "不发光。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p011",
+          "text": "老机器推它：“该工作了。”\n\n",
+          "pinyin": [
+            "lǎo",
+            "jī",
+            "qì",
+            "tuī",
+            "tā",
+            null,
+            null,
+            "gāi",
+            "gōng",
+            "zuò",
+            "le",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "dream-p011-01",
+              "kind": "static",
+              "file": "audio/vertical/dream/p011-01-narrator.mp3",
+              "who": "narrator",
+              "text": "老机器推它："
+            },
+            {
+              "id": "dream-p011-02",
+              "kind": "static",
+              "file": "audio/vertical/dream/p011-02-oldmachine.mp3",
+              "who": "oldmachine",
+              "text": "该工作了。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "dream-p011-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p011-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "老机器推它："
+                },
+                {
+                  "id": "dream-p011-02",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p011-02-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "该工作了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p012",
+          "text": "塔卡看着珊瑚。又看了看上面。",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "kàn",
+            "zhe",
+            "shān",
+            "hú",
+            null,
+            "yòu",
+            "kàn",
+            "le",
+            "kàn",
+            "shàng",
+            "miàn",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡看着珊瑚。又看了看上面。",
+              "file": "audio/vertical/dream/p012-01-narrator.mp3",
+              "id": "dream-p012-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "dream-p012-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p012-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡看着珊瑚。"
+                }
+              ]
+            },
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "dream-p013-01",
+                  "kind": "static",
+                  "file": "audio/stream/dream/p013-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "又看了看上面。"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "surface": {
-      "mode": "swim",
-      "freeInput": true,
+      "background": "backgrounds/ch01-dawn-background.jpg",
       "beats": [
         "塔卡浮出水面，第一次离开水，外壳很疼",
         "但它听到了风声：呼呼",
@@ -206,11 +1392,18 @@
         "塔卡说：我不知道在听什么，但我想听完",
         "在场角色只有塔卡、海鸥、老机器；其他故事的角色（如小钉、757、抹香鲸）不得出现，如需出声必须先有入场动作"
       ],
-      "text": "塔卡浮出水面。没有水。很疼。\n\n但它听到了。风声。呼呼。\n\n一只海鸥飞过来：\"你会掉下去。\"\n\n塔卡：\"我在听。\"\n\n海鸥：\"听什么？\"\n\n塔卡：\"我不知道。但我想听完。\"",
-      "background": "backgrounds/ch01-dawn-background.jpg",
       "book": {
         "decor": [
           "waves"
+        ],
+        "actors": [
+          {
+            "actor": "seagull",
+            "x": 70,
+            "y": 22,
+            "size": 16,
+            "flip": true
+          }
         ],
         "hotspots": [
           {
@@ -218,7 +1411,8 @@
             "actor": "seagull",
             "x": 70,
             "y": 20,
-            "size": 15
+            "size": 15,
+            "flip": true
           },
           {
             "choice": 1,
@@ -229,22 +1423,81 @@
           }
         ]
       },
-      "cost": 40,
-      "eyeState": "st-standby",
       "choices": [
         {
-          "text": "A. 问风声：\"你从哪里来？\"",
-          "next": "ask_wind"
+          "text": "问风声：“你从哪里来？”",
+          "next": "ask_wind",
+          "pinyin": {
+            "pinyin": [
+              "wèn",
+              "fēng",
+              "shēng",
+              null,
+              null,
+              "nǐ",
+              "cóng",
+              "nǎ",
+              "lǐ",
+              "lái",
+              null,
+              null
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "问风",
+              "spokenText": "问风声",
+              "icon": "wind"
+            },
+            "4-5": {
+              "label": "问问风声",
+              "spokenText": "问问风声",
+              "icon": "wind"
+            }
+          },
+          "aliases": [
+            "问风声",
+            "问问风声",
+            "风声从哪里来"
+          ]
         },
         {
-          "text": "B. 只是听（保持沉默）",
-          "next": "just_listen"
+          "text": "只是听（保持沉默）",
+          "next": "just_listen",
+          "pinyin": {
+            "pinyin": [
+              "zhǐ",
+              "shì",
+              "tīng",
+              null,
+              "bǎo",
+              "chí",
+              "chén",
+              "mò",
+              null
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "听风",
+              "spokenText": "只是听风",
+              "icon": "ear"
+            },
+            "4-5": {
+              "label": "只是听风",
+              "spokenText": "只是听风",
+              "icon": "ear"
+            }
+          },
+          "aliases": [
+            "只是听",
+            "安静听",
+            "安安静静听风",
+            "安静听风"
+          ]
         }
-      ],
-      "speakers": [
-        "塔卡",
-        "海鸥",
-        "老机器"
       ],
       "codex": [
         {
@@ -252,25 +1505,426 @@
           "entry": "seagull"
         }
       ],
+      "cost": 40,
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "freeInput": true,
+      "mode": "swim",
       "sounds": [
         {
           "id": "splash-accent",
           "kind": "splash",
           "match": "塔卡浮出水面。没有水。很疼。"
         }
-      ]
+      ],
+      "speakers": [
+        "塔卡",
+        "海鸥",
+        "老机器"
+      ],
+      "text": "塔卡浮出水面。没有水。很疼。\n\n但它听到了。风声。呼呼。\n\n一只海鸥飞过来：“你会掉下去。”\n\n塔卡：“我在听。”\n\n海鸥：“听什么？”\n\n塔卡：“我不知道。但我想听完。”",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡浮出水面。没有水。很疼。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "fú",
+            "chū",
+            "shuǐ",
+            "miàn",
+            null,
+            "méi",
+            "yǒu",
+            "shuǐ",
+            null,
+            "hěn",
+            "téng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡浮出水面。没有水。很疼。",
+              "file": "audio/vertical/surface/p001-01-narrator.mp3",
+              "id": "surface-p001-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "surface-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡浮出水面。"
+                }
+              ]
+            },
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "surface-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "没有水。"
+                }
+              ]
+            },
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "surface-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "很疼。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "但它听到了。风声。呼呼。\n\n",
+          "pinyin": [
+            "dàn",
+            "tā",
+            "tīng",
+            "dào",
+            "le",
+            null,
+            "fēng",
+            "shēng",
+            null,
+            "hū",
+            "hū",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "但它听到了。风声。呼呼。",
+              "file": "audio/vertical/surface/p004-01-narrator.mp3",
+              "id": "surface-p004-01"
+            }
+          ],
+          "dwellMs": 2200,
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "surface-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "但它听到了。"
+                }
+              ]
+            },
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "surface-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "风声。"
+                }
+              ]
+            },
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "surface-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p007",
+          "text": "一只海鸥飞过来：“你会掉下去。”\n\n",
+          "pinyin": [
+            "yī",
+            "zhǐ",
+            "hǎi",
+            "ōu",
+            "fēi",
+            "guò",
+            "lái",
+            null,
+            null,
+            "nǐ",
+            "huì",
+            "diào",
+            "xià",
+            "qù",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "surface-p007-01",
+              "kind": "static",
+              "file": "audio/vertical/surface/p007-01-narrator.mp3",
+              "who": "narrator",
+              "text": "一只海鸥飞过来："
+            },
+            {
+              "id": "surface-p007-02",
+              "kind": "static",
+              "file": "audio/vertical/surface/p007-02-seagull.mp3",
+              "who": "seagull",
+              "text": "你会掉下去。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 18,
+              "cues": [
+                {
+                  "id": "surface-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "一只海鸥飞过来："
+                },
+                {
+                  "id": "surface-p007-02",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p007-02-seagull.mp3",
+                  "who": "seagull",
+                  "text": "你会掉下去。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p008",
+          "text": "塔卡：“我在听。”\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            null,
+            null,
+            "wǒ",
+            "zài",
+            "tīng",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "surface-p008-01",
+              "kind": "static",
+              "file": "audio/vertical/surface/p008-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡："
+            },
+            {
+              "id": "surface-p008-02",
+              "kind": "static",
+              "file": "audio/vertical/surface/p008-02-taka.mp3",
+              "who": "taka",
+              "text": "我在听。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "surface-p008-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p008-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡："
+                },
+                {
+                  "id": "surface-p008-02",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p008-02-taka.mp3",
+                  "who": "taka",
+                  "text": "我在听。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p009",
+          "text": "海鸥：“听什么？”\n\n",
+          "pinyin": [
+            "hǎi",
+            "ōu",
+            null,
+            null,
+            "tīng",
+            "shén",
+            "me",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "surface-p009-01",
+              "kind": "static",
+              "file": "audio/vertical/surface/p009-01-narrator.mp3",
+              "who": "narrator",
+              "text": "海鸥："
+            },
+            {
+              "id": "surface-p009-02",
+              "kind": "static",
+              "file": "audio/vertical/surface/p009-02-seagull.mp3",
+              "who": "seagull",
+              "text": "听什么？"
+            }
+          ],
+          "stream": [
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "surface-p009-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p009-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海鸥："
+                },
+                {
+                  "id": "surface-p009-02",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p009-02-seagull.mp3",
+                  "who": "seagull",
+                  "text": "听什么？"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p010",
+          "text": "塔卡：“我不知道。但我想听完。”",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            null,
+            null,
+            "wǒ",
+            "bù",
+            "zhī",
+            "dào",
+            null,
+            "dàn",
+            "wǒ",
+            "xiǎng",
+            "tīng",
+            "wán",
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "surface-p010-01",
+              "kind": "static",
+              "file": "audio/vertical/surface/p010-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡："
+            },
+            {
+              "kind": "static",
+              "who": "taka",
+              "text": "我不知道。但我想听完。",
+              "file": "audio/vertical/surface/p010-02-taka.mp3",
+              "id": "surface-p010-02"
+            }
+          ],
+          "stream": [
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "surface-p010-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p010-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡："
+                },
+                {
+                  "id": "surface-p010-02",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p010-02-taka.mp3",
+                  "who": "taka",
+                  "text": "我不知道。"
+                }
+              ]
+            },
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "surface-p011-01",
+                  "kind": "static",
+                  "file": "audio/stream/surface/p011-01-taka.mp3",
+                  "who": "taka",
+                  "text": "但我想听完。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "intentNext": {
+        "stay": "@stay",
+        "go": "ask_wind",
+        "back": "@exit"
+      },
+      "choiceRouting": true
     },
     "ask_wind": {
-      "mode": "swim",
+      "background": "backgrounds/ch01-sunrise-background.jpg",
       "beats": [
         "塔卡问风：你从哪里来",
         "海鸥说：从有云的地方来",
         "塔卡问：云是什么",
         "海鸥说：云是天上的海，只是它抓不住",
-        "太阳渐渐升起来了"
+        "太阳渐渐升起来了",
+        "叙事写完整：塔卡问“云是什么？”后必须把海鸥的解答（云是天上的海，只是它抓不住）与塔卡的反应写完，不得停在反问处"
       ],
-      "text": "塔卡问：\"你从哪里来？\"\n\n海鸥回答：\"我从有云的地方来。\"\n\n塔卡问：\"云是什么？\"\n\n海鸥说：\"云是天上的海，只是它抓不住。\"\n\n太阳渐渐升起来了。",
-      "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
@@ -285,40 +1939,546 @@
           }
         ]
       },
-      "cost": 20,
-      "sun": 5,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "继续",
-          "next": "climax"
+          "next": "climax",
+          "pinyin": {
+            "pinyin": [
+              "jì",
+              "xù"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "继续",
+              "spokenText": "继续",
+              "icon": "play"
+            },
+            "4-5": {
+              "label": "继续",
+              "spokenText": "继续",
+              "icon": "play"
+            }
+          }
+        }
+      ],
+      "cost": 20,
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "sun": 5,
+      "text": "塔卡问：“你从哪里来？”\n\n海鸥回答：“我从有云的地方来。”\n\n塔卡问：“云是什么？”\n\n海鸥说：“云是天上的海，只是它抓不住。”\n\n太阳渐渐升起来了。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡问：“你从哪里来？”\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "wèn",
+            null,
+            null,
+            "nǐ",
+            "cóng",
+            "nǎ",
+            "lǐ",
+            "lái",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ask_wind-p001-01",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p001-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡问："
+            },
+            {
+              "id": "ask_wind-p001-02",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p001-02-taka.mp3",
+              "who": "taka",
+              "text": "你从哪里来？"
+            }
+          ],
+          "stream": [
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "ask_wind-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡问："
+                },
+                {
+                  "id": "ask_wind-p001-02",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p001-02-taka.mp3",
+                  "who": "taka",
+                  "text": "你从哪里来？"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p002",
+          "text": "海鸥回答：“我从有云的地方来。”\n\n",
+          "pinyin": [
+            "hǎi",
+            "ōu",
+            "huí",
+            "dá",
+            null,
+            null,
+            "wǒ",
+            "cóng",
+            "yǒu",
+            "yún",
+            "de",
+            "dì",
+            "fang",
+            "lái",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ask_wind-p002-01",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p002-01-narrator.mp3",
+              "who": "narrator",
+              "text": "海鸥回答："
+            },
+            {
+              "id": "ask_wind-p002-02",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p002-02-seagull.mp3",
+              "who": "seagull",
+              "text": "我从有云的地方来。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 18,
+              "cues": [
+                {
+                  "id": "ask_wind-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海鸥回答："
+                },
+                {
+                  "id": "ask_wind-p002-02",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p002-02-seagull.mp3",
+                  "who": "seagull",
+                  "text": "我从有云的地方来。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p003",
+          "text": "塔卡问：“云是什么？”\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "wèn",
+            null,
+            null,
+            "yún",
+            "shì",
+            "shén",
+            "me",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ask_wind-p003-01",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p003-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡问："
+            },
+            {
+              "id": "ask_wind-p003-02",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p003-02-taka.mp3",
+              "who": "taka",
+              "text": "云是什么？"
+            }
+          ],
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "ask_wind-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡问："
+                },
+                {
+                  "id": "ask_wind-p003-02",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p003-02-taka.mp3",
+                  "who": "taka",
+                  "text": "云是什么？"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "海鸥说：“云是天上的海，只是它抓不住。”\n\n",
+          "pinyin": [
+            "hǎi",
+            "ōu",
+            "shuō",
+            null,
+            null,
+            "yún",
+            "shì",
+            "tiān",
+            "shàng",
+            "de",
+            "hǎi",
+            null,
+            "zhǐ",
+            "shì",
+            "tā",
+            "zhuā",
+            "bù",
+            "zhù",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ask_wind-p004-01",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p004-01-narrator.mp3",
+              "who": "narrator",
+              "text": "海鸥说："
+            },
+            {
+              "id": "ask_wind-p004-02",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p004-02-seagull.mp3",
+              "who": "seagull",
+              "text": "云是天上的海，只是它抓不住。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "ask_wind-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海鸥说："
+                },
+                {
+                  "id": "ask_wind-p004-02",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p004-02-seagull.mp3",
+                  "who": "seagull",
+                  "text": "云是天上的海，只是它抓不住。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "太阳渐渐升起来了。",
+          "pinyin": [
+            "tài",
+            "yáng",
+            "jiàn",
+            "jiàn",
+            "shēng",
+            "qǐ",
+            "lái",
+            "le",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ask_wind-p005-01",
+              "kind": "static",
+              "file": "audio/vertical/ask_wind/p005-01-narrator.mp3",
+              "who": "narrator",
+              "text": "太阳渐渐升起来了。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "ask_wind-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/ask_wind/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "太阳渐渐升起来了。"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "just_listen": {
-      "mode": "swim",
+      "background": "backgrounds/ch01-sunrise-background.jpg",
       "beats": [
         "塔卡没有说话，只是听",
         "它的灯光慢慢变亮",
         "风声变得很清晰：呼呼，呼呼",
         "没有问题。只有风"
       ],
-      "text": "塔卡没有说话。它的灯光慢慢变亮。\n\n风声变得很清晰。呼呼。呼呼。\n\n没有问题。只有风。",
-      "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
         ]
       },
       "cost": 20,
+      "environment": "surface",
       "eyeState": "st-listening",
       "isSpecialListen": true,
       "listenLabel": "睁开眼睛，太阳升起来了",
-      "next": "climax"
+      "listenLabelPinyin": {
+        "pinyin": [
+          "zhēng",
+          "kāi",
+          "yǎn",
+          "jing",
+          null,
+          "tài",
+          "yáng",
+          "shēng",
+          "qǐ",
+          "lái",
+          "le"
+        ],
+        "reviewed": true
+      },
+      "mode": "swim",
+      "next": "climax",
+      "text": "塔卡没有说话。它的灯光慢慢变亮。\n\n风声变得很清晰。呼呼。呼呼。\n\n没有问题。只有风。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡没有说话。它的灯光慢慢变亮。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "méi",
+            "yǒu",
+            "shuō",
+            "huà",
+            null,
+            "tā",
+            "de",
+            "dēng",
+            "guāng",
+            "màn",
+            "màn",
+            "biàn",
+            "liàng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡没有说话。它的灯光慢慢变亮。",
+              "file": "audio/vertical/just_listen/p001-01-narrator.mp3",
+              "id": "just_listen-p001-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "just_listen-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡没有说话。"
+                }
+              ]
+            },
+            {
+              "end": 18,
+              "cues": [
+                {
+                  "id": "just_listen-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它的灯光慢慢变亮。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p003",
+          "text": "风声变得很清晰。呼呼。呼呼。\n\n",
+          "pinyin": [
+            "fēng",
+            "shēng",
+            "biàn",
+            "de",
+            "hěn",
+            "qīng",
+            "xī",
+            null,
+            "hū",
+            "hū",
+            null,
+            "hū",
+            "hū",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "风声变得很清晰。呼呼。呼呼。",
+              "file": "audio/vertical/just_listen/p003-01-narrator.mp3",
+              "id": "just_listen-p003-01"
+            }
+          ],
+          "dwellMs": 2400,
+          "stream": [
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "just_listen-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "风声变得很清晰。"
+                }
+              ]
+            },
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "just_listen-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            },
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "just_listen-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "呼呼。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p006",
+          "text": "没有问题。只有风。",
+          "pinyin": [
+            "méi",
+            "yǒu",
+            "wèn",
+            "tí",
+            null,
+            "zhǐ",
+            "yǒu",
+            "fēng",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "没有问题。只有风。",
+              "file": "audio/vertical/just_listen/p006-01-narrator.mp3",
+              "id": "just_listen-p006-01"
+            }
+          ],
+          "dwellMs": 2200,
+          "stream": [
+            {
+              "end": 5,
+              "cues": [
+                {
+                  "id": "just_listen-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "没有问题。"
+                }
+              ]
+            },
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "just_listen-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/just_listen/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "只有风。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "climax": {
-      "mode": "swim",
-      "text": "太阳出来了。塔卡的电量不多了。\n\n老机器的信号很弱：\"回来。现在。\"\n\n塔卡看着海面。风声还在。\n\n海鸥说：\"你选。我不帮你选。\"\n\n塔卡的灯闪了三次。",
       "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
@@ -354,73 +2514,1101 @@
           }
         ]
       },
-      "cost": 25,
-      "eyeState": "st-low",
       "choices": [
         {
-          "text": "A. 回海底充电（安全，但听不到风声了）",
-          "next": "ending_a"
+          "text": "回海底充电（安全，但听不到风声了）",
+          "next": "ending_a",
+          "pinyin": {
+            "pinyin": [
+              "huí",
+              "hǎi",
+              "dǐ",
+              "chōng",
+              "diàn",
+              null,
+              "ān",
+              "quán",
+              null,
+              "dàn",
+              "tīng",
+              "bù",
+              "dào",
+              "fēng",
+              "shēng",
+              "le",
+              null
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "充电",
+              "spokenText": "回海底充电",
+              "icon": "battery"
+            },
+            "4-5": {
+              "label": "回海底充电",
+              "spokenText": "回海底充电",
+              "icon": "battery"
+            }
+          }
         },
         {
-          "text": "B. 再听一分钟（可能关机，但听到了完整的歌）",
-          "next": "ending_b"
+          "text": "再听一分钟（可能关机，但听到了完整的歌）",
+          "next": "ending_b",
+          "pinyin": {
+            "pinyin": [
+              "zài",
+              "tīng",
+              "yī",
+              "fēn",
+              "zhōng",
+              null,
+              "kě",
+              "néng",
+              "guān",
+              "jī",
+              null,
+              "dàn",
+              "tīng",
+              "dào",
+              "le",
+              "wán",
+              "zhěng",
+              "de",
+              "gē",
+              null
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "再听",
+              "spokenText": "再听一分钟",
+              "icon": "music"
+            },
+            "4-5": {
+              "label": "再听一分钟",
+              "spokenText": "再听一分钟",
+              "icon": "music"
+            }
+          }
+        }
+      ],
+      "cost": 25,
+      "environment": "surface",
+      "eyeState": "st-low",
+      "mode": "swim",
+      "text": "太阳出来了。塔卡的电量不多了。\n\n老机器的信号很弱：“回来。现在。”\n\n塔卡看着海面。风声还在。\n\n海鸥说：“你选。我不帮你选。”\n\n塔卡的灯闪了三次。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "太阳出来了。塔卡的电量不多了。\n\n",
+          "pinyin": [
+            "tài",
+            "yáng",
+            "chū",
+            "lái",
+            "le",
+            null,
+            "tǎ",
+            "kǎ",
+            "de",
+            "diàn",
+            "liàng",
+            "bù",
+            "duō",
+            "le",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "太阳出来了。塔卡的电量不多了。",
+              "file": "audio/vertical/climax/p001-01-narrator.mp3",
+              "id": "climax-p001-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "climax-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "太阳出来了。"
+                }
+              ]
+            },
+            {
+              "end": 17,
+              "cues": [
+                {
+                  "id": "climax-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡的电量不多了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p003",
+          "text": "老机器的信号很弱：“回来。现在。”\n\n",
+          "pinyin": [
+            "lǎo",
+            "jī",
+            "qì",
+            "de",
+            "xìn",
+            "hào",
+            "hěn",
+            "ruò",
+            null,
+            null,
+            "huí",
+            "lái",
+            null,
+            "xiàn",
+            "zài",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "climax-p003-01",
+              "kind": "static",
+              "file": "audio/vertical/climax/p003-01-narrator.mp3",
+              "who": "narrator",
+              "text": "老机器的信号很弱……"
+            },
+            {
+              "kind": "static",
+              "who": "oldmachine",
+              "text": "回来。现在。",
+              "file": "audio/vertical/climax/p003-02-oldmachine.mp3",
+              "id": "climax-p003-02"
+            }
+          ],
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "climax-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "老机器的信号很弱……"
+                },
+                {
+                  "id": "climax-p003-02",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p003-02-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "回来。"
+                }
+              ]
+            },
+            {
+              "end": 19,
+              "cues": [
+                {
+                  "id": "climax-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p004-01-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "现在。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "塔卡看着海面。风声还在。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "kàn",
+            "zhe",
+            "hǎi",
+            "miàn",
+            null,
+            "fēng",
+            "shēng",
+            "hái",
+            "zài",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡看着海面。风声还在。",
+              "file": "audio/vertical/climax/p005-01-narrator.mp3",
+              "id": "climax-p005-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "climax-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡看着海面。"
+                }
+              ]
+            },
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "climax-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "风声还在。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p007",
+          "text": "海鸥说：“你选。我不帮你选。”\n\n",
+          "pinyin": [
+            "hǎi",
+            "ōu",
+            "shuō",
+            null,
+            null,
+            "nǐ",
+            "xuǎn",
+            null,
+            "wǒ",
+            "bù",
+            "bāng",
+            "nǐ",
+            "xuǎn",
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "climax-p007-01",
+              "kind": "static",
+              "file": "audio/vertical/climax/p007-01-narrator.mp3",
+              "who": "narrator",
+              "text": "海鸥说："
+            },
+            {
+              "kind": "static",
+              "who": "seagull",
+              "text": "你选。我不帮你选。",
+              "file": "audio/vertical/climax/p007-02-seagull.mp3",
+              "id": "climax-p007-02"
+            }
+          ],
+          "stream": [
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "climax-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海鸥说："
+                },
+                {
+                  "id": "climax-p007-02",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p007-02-seagull.mp3",
+                  "who": "seagull",
+                  "text": "你选。"
+                }
+              ]
+            },
+            {
+              "end": 17,
+              "cues": [
+                {
+                  "id": "climax-p008-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p008-01-seagull.mp3",
+                  "who": "seagull",
+                  "text": "我不帮你选。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p009",
+          "text": "塔卡的灯闪了三次。",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "de",
+            "dēng",
+            "shǎn",
+            "le",
+            "sān",
+            "cì",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "climax-p009-01",
+              "kind": "static",
+              "file": "audio/vertical/climax/p009-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡的灯闪了三次。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "climax-p009-01",
+                  "kind": "static",
+                  "file": "audio/stream/climax/p009-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡的灯闪了三次。"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "ending_a": {
-      "mode": "swim",
-      "text": "塔卡沉入海底。它接上了充电线。\n\n它把风声录进了记忆库。\n\n第二天，它带着满电回来，放给老机器听。\n\n老机器的灯第一次闪了：\"原来是这样。\"\n\n（完 - 分享而非牺牲）",
       "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 0,
-      "setBattery": 100,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "重新开始故事",
-          "next": "start"
+          "next": "start",
+          "pinyin": {
+            "pinyin": [
+              "chóng",
+              "xīn",
+              "kāi",
+              "shǐ",
+              "gù",
+              "shì"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "再玩",
+              "spokenText": "重新开始故事",
+              "icon": "restart"
+            },
+            "4-5": {
+              "label": "重新开始故事",
+              "spokenText": "重新开始故事",
+              "icon": "restart"
+            }
+          }
         }
       ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "setBattery": 100,
       "sounds": [
         {
           "id": "connect-accent",
           "kind": "connect",
           "match": "塔卡沉入海底。它接上了充电线。"
         }
+      ],
+      "text": "塔卡沉入海底。它接上了充电线。\n\n它把风声录进了记忆库。\n\n第二天，它带着满电回来，放给老机器听。\n\n老机器的灯第一次闪了：“原来是这样。”",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡沉入海底。它接上了充电线。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "chén",
+            "rù",
+            "hǎi",
+            "dǐ",
+            null,
+            "tā",
+            "jiē",
+            "shàng",
+            "le",
+            "chōng",
+            "diàn",
+            "xiàn",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡沉入海底。它接上了充电线。",
+              "file": "audio/vertical/ending_a/p001-01-narrator.mp3",
+              "id": "ending_a-p001-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "ending_a-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡沉入海底。"
+                }
+              ]
+            },
+            {
+              "end": 17,
+              "cues": [
+                {
+                  "id": "ending_a-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它接上了充电线。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p003",
+          "text": "它把风声录进了记忆库。\n\n",
+          "pinyin": [
+            "tā",
+            "bǎ",
+            "fēng",
+            "shēng",
+            "lù",
+            "jìn",
+            "le",
+            "jì",
+            "yì",
+            "kù",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_a-p003-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_a/p003-01-narrator.mp3",
+              "who": "narrator",
+              "text": "它把风声录进了记忆库。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "ending_a-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它把风声录进了记忆库。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "第二天，它带着满电回来，放给老机器听。\n\n",
+          "pinyin": [
+            "dì",
+            "èr",
+            "tiān",
+            null,
+            "tā",
+            "dài",
+            "zhe",
+            "mǎn",
+            "diàn",
+            "huí",
+            "lái",
+            null,
+            "fàng",
+            "gěi",
+            "lǎo",
+            "jī",
+            "qì",
+            "tīng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_a-p004-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_a/p004-01-narrator.mp3",
+              "who": "narrator",
+              "text": "第二天，它带着满电回来，放给老机器听。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "ending_a-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "第二天，它带着满电回来，放给老机器听。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "老机器的灯第一次闪了：“原来是这样。”",
+          "pinyin": [
+            "lǎo",
+            "jī",
+            "qì",
+            "de",
+            "dēng",
+            "dì",
+            "yī",
+            "cì",
+            "shǎn",
+            "le",
+            null,
+            null,
+            "yuán",
+            "lái",
+            "shì",
+            "zhè",
+            "yàng",
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_a-p005-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_a/p005-01-narrator.mp3",
+              "who": "narrator",
+              "text": "老机器的灯第一次闪了："
+            },
+            {
+              "id": "ending_a-p005-02",
+              "kind": "static",
+              "file": "audio/vertical/ending_a/p005-02-oldmachine.mp3",
+              "who": "oldmachine",
+              "text": "原来是这样。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 19,
+              "cues": [
+                {
+                  "id": "ending_a-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "老机器的灯第一次闪了："
+                },
+                {
+                  "id": "ending_a-p005-02",
+                  "kind": "static",
+                  "file": "audio/stream/ending_a/p005-02-oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "原来是这样。"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "ending_b": {
-      "mode": "swim",
-      "text": "塔卡没有动。一分钟。两分钟。\n\n它听到了完整的一首歌。\n\n咔哒。塔卡关机了。\n\n海鸥用巨大的翅膀，一点点把它推回了海面。\n\n它在日落时醒来。电池 0%。但记忆里有完整的风声。\n\n塔卡说：\"值了。\"它身边坐着海鸥。\n\n（完 - 体验优先，有友兜底）",
       "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
         ]
       },
-      "cost": 0,
-      "setBattery": 0,
-      "eyeState": "st-standby",
-      "endState": "st-off",
       "choices": [
         {
           "text": "重新开始故事",
-          "next": "start"
+          "next": "start",
+          "pinyin": {
+            "pinyin": [
+              "chóng",
+              "xīn",
+              "kāi",
+              "shǐ",
+              "gù",
+              "shì"
+            ],
+            "reviewed": true
+          },
+          "ageVariants": {
+            "3-4": {
+              "label": "再玩",
+              "spokenText": "重新开始故事",
+              "icon": "restart"
+            },
+            "4-5": {
+              "label": "重新开始故事",
+              "spokenText": "重新开始故事",
+              "icon": "restart"
+            }
+          }
+        }
+      ],
+      "cost": 0,
+      "endState": "st-off",
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "setBattery": 0,
+      "text": "塔卡没有动。一分钟。两分钟。\n\n它听到了完整的一首歌。\n\n咔哒。塔卡关机了。\n\n海鸥用巨大的翅膀，一点点把它推回了海面。\n\n它在日落时醒来。电池 0%。但记忆里有完整的风声。\n\n塔卡说：“值了。”它身边坐着海鸥。",
+      "verticalPages": [
+        {
+          "id": "p001",
+          "text": "塔卡没有动。一分钟。两分钟。\n\n",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "méi",
+            "yǒu",
+            "dòng",
+            null,
+            "yī",
+            "fēn",
+            "zhōng",
+            null,
+            "liǎng",
+            "fēn",
+            "zhōng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "塔卡没有动。一分钟。两分钟。",
+              "file": "audio/vertical/ending_b/p001-01-narrator.mp3",
+              "id": "ending_b-p001-01"
+            }
+          ],
+          "dwellMs": 2200,
+          "stream": [
+            {
+              "end": 6,
+              "cues": [
+                {
+                  "id": "ending_b-p001-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p001-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡没有动。"
+                }
+              ]
+            },
+            {
+              "end": 10,
+              "cues": [
+                {
+                  "id": "ending_b-p002-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p002-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "一分钟。"
+                }
+              ]
+            },
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "ending_b-p003-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p003-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "两分钟。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p004",
+          "text": "它听到了完整的一首歌。\n\n",
+          "pinyin": [
+            "tā",
+            "tīng",
+            "dào",
+            "le",
+            "wán",
+            "zhěng",
+            "de",
+            "yī",
+            "shǒu",
+            "gē",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_b-p004-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_b/p004-01-narrator.mp3",
+              "who": "narrator",
+              "text": "它听到了完整的一首歌。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "ending_b-p004-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p004-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它听到了完整的一首歌。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p005",
+          "text": "咔哒。塔卡关机了。\n\n",
+          "pinyin": [
+            "kā",
+            "dā",
+            null,
+            "tǎ",
+            "kǎ",
+            "guān",
+            "jī",
+            "le",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "咔哒。塔卡关机了。",
+              "file": "audio/vertical/ending_b/p005-01-narrator.mp3",
+              "id": "ending_b-p005-01"
+            }
+          ],
+          "dwellMs": 2400,
+          "stream": [
+            {
+              "end": 3,
+              "cues": [
+                {
+                  "id": "ending_b-p005-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p005-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "咔哒。"
+                }
+              ]
+            },
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "ending_b-p006-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p006-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡关机了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p007",
+          "text": "海鸥用巨大的翅膀，一点点把它推回了海面。\n\n",
+          "pinyin": [
+            "hǎi",
+            "ōu",
+            "yòng",
+            "jù",
+            "dà",
+            "de",
+            "chì",
+            "bǎng",
+            null,
+            "yī",
+            "diǎn",
+            "diǎn",
+            "bǎ",
+            "tā",
+            "tuī",
+            "huí",
+            "le",
+            "hǎi",
+            "miàn",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_b-p007-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_b/p007-01-narrator.mp3",
+              "who": "narrator",
+              "text": "海鸥用巨大的翅膀，一点点把它推回了海面。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "ending_b-p007-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p007-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "海鸥用巨大的翅膀，一点点把它推回了海面。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p008",
+          "text": "它在日落时醒来。电池 0%。但记忆里有完整的风声。\n\n",
+          "pinyin": [
+            "tā",
+            "zài",
+            "rì",
+            "luò",
+            "shí",
+            "xǐng",
+            "lái",
+            null,
+            "diàn",
+            "chí",
+            null,
+            null,
+            null,
+            null,
+            "dàn",
+            "jì",
+            "yì",
+            "lǐ",
+            "yǒu",
+            "wán",
+            "zhěng",
+            "de",
+            "fēng",
+            "shēng",
+            null,
+            null,
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "kind": "static",
+              "who": "narrator",
+              "text": "……它在日落时醒来。电池，百分之零。但记忆里有完整的风声。",
+              "file": "audio/vertical/ending_b/p008-01-narrator.mp3",
+              "id": "ending_b-p008-01"
+            }
+          ],
+          "stream": [
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "ending_b-p008-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p008-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "……它在日落时醒来。"
+                }
+              ]
+            },
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "ending_b-p009-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p009-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "电池，百分之零。"
+                }
+              ]
+            },
+            {
+              "end": 27,
+              "cues": [
+                {
+                  "id": "ending_b-p010-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p010-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "但记忆里有完整的风声。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p011",
+          "text": "塔卡说：“值了。”它身边坐着海鸥。",
+          "pinyin": [
+            "tǎ",
+            "kǎ",
+            "shuō",
+            null,
+            null,
+            "zhí",
+            "le",
+            null,
+            null,
+            "tā",
+            "shēn",
+            "biān",
+            "zuò",
+            "zhe",
+            "hǎi",
+            "ōu",
+            null
+          ],
+          "reviewed": true,
+          "cues": [
+            {
+              "id": "ending_b-p011-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_b/p011-01-narrator.mp3",
+              "who": "narrator",
+              "text": "塔卡说："
+            },
+            {
+              "id": "ending_b-p011-02",
+              "kind": "static",
+              "file": "audio/vertical/ending_b/p011-02-taka.mp3",
+              "who": "taka",
+              "text": "值了。"
+            },
+            {
+              "id": "ending_b-p012-01",
+              "kind": "static",
+              "file": "audio/vertical/ending_b/p012-01-narrator.mp3",
+              "who": "narrator",
+              "text": "它身边坐着海鸥。"
+            }
+          ],
+          "stream": [
+            {
+              "end": 9,
+              "cues": [
+                {
+                  "id": "ending_b-p011-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p011-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "塔卡说："
+                },
+                {
+                  "id": "ending_b-p011-02",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p011-02-taka.mp3",
+                  "who": "taka",
+                  "text": "值了。"
+                }
+              ]
+            },
+            {
+              "end": 17,
+              "cues": [
+                {
+                  "id": "ending_b-p012-01",
+                  "kind": "static",
+                  "file": "audio/stream/ending_b/p012-01-narrator.mp3",
+                  "who": "narrator",
+                  "text": "它身边坐着海鸥。"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "ascent-play": {
-      "text": "循声上浮",
-      "cost": 0,
-      "mode": "swim",
-      "eyeState": "st-standby",
       "background": "backgrounds/ch01-background.jpg",
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
       "mechanic": "sound-ascent",
-      "next": "surface"
+      "mode": "swim",
+      "next": "surface",
+      "text": "循声上浮"
     }
   },
   "cover": "cover.jpg",
@@ -437,6 +3625,101 @@
           "珊瑚虫一代一代住在一起，盖出硬硬的房子。",
           "珊瑚礁是好多好多海洋动物的家。"
         ],
+        "sciencePinyin": [
+          {
+            "pinyin": [
+              "shān",
+              "hú",
+              "kàn",
+              "qǐ",
+              "lái",
+              "xiàng",
+              "shí",
+              "tóu",
+              null,
+              "qí",
+              "shí",
+              "shì",
+              "yī",
+              "dà",
+              "qún",
+              "xiǎo",
+              "dòng",
+              "wù",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "měi",
+              "zhī",
+              "xiǎo",
+              "dòng",
+              "wù",
+              "jiào",
+              "shān",
+              "hú",
+              "chóng",
+              null,
+              "zhǐ",
+              "yǒu",
+              "xiǎo",
+              "zhī",
+              "ma",
+              "nà",
+              "me",
+              "dà",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "shān",
+              "hú",
+              "chóng",
+              "yī",
+              "dài",
+              "yī",
+              "dài",
+              "zhù",
+              "zài",
+              "yī",
+              "qǐ",
+              null,
+              "gài",
+              "chū",
+              "yìng",
+              "yìng",
+              "de",
+              "fáng",
+              "zi",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "shān",
+              "hú",
+              "jiāo",
+              "shì",
+              "hǎo",
+              "duō",
+              "hǎo",
+              "duō",
+              "hǎi",
+              "yáng",
+              "dòng",
+              "wù",
+              "de",
+              "jiā",
+              null
+            ],
+            "reviewed": true
+          }
+        ],
         "takaSays": [
           "珊瑚不是石头。是很多小虫子盖的房子。",
           "我每天打扫的，就是它们的家。"
@@ -446,6 +3729,116 @@
           "author": "Toby Hudson",
           "license": "CC BY-SA 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg"
+        }
+      },
+      {
+        "id": "oldmachine",
+        "name": "老机器",
+        "image": "characters/oldmachine.svg",
+        "imageFit": "contain",
+        "science": [
+          "老机器是一台旧旧的机器。",
+          "它在这里待了很久，记得很多以前的事。",
+          "它说话慢慢的，喜欢提醒塔卡小心。",
+          "人类去了很远的地方，它还在等他们回来。"
+        ],
+        "sciencePinyin": [
+          {
+            "pinyin": [
+              "lǎo",
+              "jī",
+              "qì",
+              "shì",
+              "yī",
+              "tái",
+              "jiù",
+              "jiù",
+              "de",
+              "jī",
+              "qì",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "tā",
+              "zài",
+              "zhè",
+              "lǐ",
+              "dài",
+              "le",
+              "hěn",
+              "jiǔ",
+              null,
+              "jì",
+              "de",
+              "hěn",
+              "duō",
+              "yǐ",
+              "qián",
+              "de",
+              "shì",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "tā",
+              "shuō",
+              "huà",
+              "màn",
+              "màn",
+              "de",
+              null,
+              "xǐ",
+              "huān",
+              "tí",
+              "xǐng",
+              "tǎ",
+              "kǎ",
+              "xiǎo",
+              "xīn",
+              null
+            ],
+            "reviewed": true
+          },
+          {
+            "pinyin": [
+              "rén",
+              "lèi",
+              "qù",
+              "le",
+              "hěn",
+              "yuǎn",
+              "de",
+              "dì",
+              "fāng",
+              null,
+              "tā",
+              "hái",
+              "zài",
+              "děng",
+              "tā",
+              "men",
+              "huí",
+              "lái",
+              null
+            ],
+            "reviewed": true
+          }
+        ],
+        "takaSays": [
+          "老机器比我更早来到这里。它记得以前的事。",
+          "它总说上面没有水，叫我不去。",
+          "人类去了很远的地方。老机器说，他们会回来。"
+        ],
+        "source": {
+          "title": "老机器 · 手绘旧金属版（TAKA 原创）",
+          "author": "TAKA 项目组",
+          "license": "TAKA 原创素材",
+          "url": "https://takatales.com"
         }
       },
       {
@@ -475,7 +3868,1037 @@
     "sound-ascent": {
       "type": "journey",
       "kind": "ascent",
-      "next": "surface"
+      "next": "surface",
+      "title": "循声上浮",
+      "titlePinyin": {
+        "pinyin": [
+          "xún",
+          "shēng",
+          "shàng",
+          "fú"
+        ],
+        "reviewed": true
+      },
+      "instruction": "向上拖动塔卡，或点上方水域。靠近水面，呼呼声会更清楚。",
+      "instructionPinyin": {
+        "pinyin": [
+          "xiàng",
+          "shàng",
+          "tuō",
+          "dòng",
+          "tǎ",
+          "kǎ",
+          null,
+          "huò",
+          "diǎn",
+          "shàng",
+          "fāng",
+          "shuǐ",
+          "yù",
+          null,
+          "kào",
+          "jìn",
+          "shuǐ",
+          "miàn",
+          null,
+          "hū",
+          "hū",
+          "shēng",
+          "huì",
+          "gèng",
+          "qīng",
+          "chǔ",
+          null
+        ],
+        "reviewed": true
+      },
+      "continue": "继续上浮",
+      "continuePinyin": {
+        "pinyin": [
+          "jì",
+          "xù",
+          "shàng",
+          "fú"
+        ],
+        "reviewed": true
+      },
+      "status": "一起上浮。",
+      "statusPinyin": {
+        "pinyin": [
+          "yī",
+          "qǐ",
+          "shàng",
+          "fú",
+          null
+        ],
+        "reviewed": true
+      },
+      "progressLabel": "风声越来越近",
+      "progressLabelPinyin": {
+        "pinyin": [
+          "fēng",
+          "shēng",
+          "yuè",
+          "lái",
+          "yuè",
+          "jìn"
+        ],
+        "reviewed": true
+      }
     }
-  }
+  },
+  "presentation": {
+    "portrait": {
+      "scenes": {
+        "prologue": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                50,
+                42,
+                0
+              ],
+              "takaSize": 76,
+              "effect": "greeting"
+            },
+            "p002": {
+              "taka": [
+                26,
+                96,
+                -13
+              ],
+              "effect": "cleaning",
+              "show": [
+                "oldmachine"
+              ],
+              "takaSize": 32
+            },
+            "p004": {
+              "taka": [
+                50,
+                55,
+                0
+              ]
+            },
+            "p005": {
+              "taka": [
+                55,
+                39,
+                -12
+              ]
+            }
+          }
+        },
+        "start": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                42,
+                82,
+                -10
+              ],
+              "takaSize": 32,
+              "effect": "cleaning",
+              "show": []
+            },
+            "p003": {
+              "taka": [
+                50,
+                86,
+                6
+              ],
+              "takaSize": 32,
+              "effect": "cleaning",
+              "show": []
+            },
+            "p005": {
+              "taka": [
+                48,
+                58,
+                -18
+              ],
+              "takaSize": 32,
+              "show": [],
+              "camera": {
+                "pan": [
+                  0,
+                  -2
+                ],
+                "durationMs": 1800
+              },
+              "lightPulse": {
+                "target": "eye",
+                "count": 1,
+                "intervalMs": 450,
+                "color": "warm"
+              }
+            },
+            "p008": {
+              "taka": [
+                32,
+                62,
+                -8
+              ],
+              "takaSize": 32,
+              "show": [
+                "oldmachine"
+              ],
+              "actorTweens": {
+                "oldmachine": {
+                  "from": [
+                    110,
+                    47,
+                    0
+                  ],
+                  "to": [
+                    70,
+                    47,
+                    0
+                  ],
+                  "ease": "ease-out",
+                  "durationMs": 750
+                }
+              },
+              "lightPulse": {
+                "target": "eye",
+                "count": 2,
+                "intervalMs": 450,
+                "color": "warn"
+              }
+            },
+            "p010": {
+              "taka": [
+                42,
+                54,
+                -10
+              ],
+              "takaSize": 32,
+              "show": [
+                "oldmachine"
+              ]
+            }
+          },
+          "codexSpots": [
+            {
+              "entry": "oldmachine",
+              "actor": "oldmachine",
+              "pages": [
+                "p008",
+                "p010"
+              ]
+            },
+            {
+              "entry": "coral",
+              "actor": {
+                "x": 10,
+                "y": 68,
+                "size": 16
+              }
+            }
+          ]
+        },
+        "clean_branch": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                26,
+                96,
+                -13
+              ],
+              "effect": "cleaning",
+              "takaSize": 32
+            },
+            "p002": {
+              "taka": [
+                49,
+                61,
+                0
+              ]
+            },
+            "p004": {
+              "taka": [
+                53,
+                49,
+                -10
+              ]
+            }
+          }
+        },
+        "dream": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                48,
+                64,
+                18
+              ],
+              "effect": "sleeping",
+              "show": []
+            },
+            "p002": {
+              "taka": [
+                49,
+                47,
+                -8
+              ],
+              "effect": "sleeping",
+              "show": []
+            },
+            "p005": {
+              "taka": [
+                49,
+                47,
+                -8
+              ],
+              "effect": "sleeping",
+              "show": []
+            },
+            "p008": {
+              "taka": [
+                40,
+                63,
+                12
+              ],
+              "effect": "sleeping",
+              "show": []
+            },
+            "p011": {
+              "taka": [
+                42,
+                57,
+                0
+              ],
+              "show": [
+                "oldmachine"
+              ]
+            },
+            "p012": {
+              "taka": [
+                52,
+                39,
+                -14
+              ],
+              "show": [
+                "oldmachine"
+              ]
+            }
+          }
+        },
+        "surface": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                45,
+                54,
+                0
+              ]
+            },
+            "p004": {
+              "taka": [
+                45,
+                54,
+                0
+              ]
+            },
+            "p007": {
+              "taka": [
+                37,
+                52,
+                6
+              ],
+              "show": [
+                "seagull"
+              ],
+              "actorTweens": {
+                "seagull": {
+                  "from": [
+                    110,
+                    -10,
+                    -15
+                  ],
+                  "ease": "glide",
+                  "durationMs": 900
+                }
+              }
+            },
+            "p008": {
+              "taka": [
+                37,
+                52,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p009": {
+              "taka": [
+                37,
+                52,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p010": {
+              "taka": [
+                37,
+                52,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        },
+        "ask_wind": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                38,
+                54,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p002": {
+              "taka": [
+                38,
+                54,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p003": {
+              "taka": [
+                38,
+                54,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p004": {
+              "taka": [
+                38,
+                54,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p005": {
+              "taka": [
+                48,
+                48,
+                -8
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        },
+        "just_listen": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                46,
+                55,
+                -6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p003": {
+              "taka": [
+                46,
+                55,
+                -6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p006": {
+              "taka": [
+                46,
+                55,
+                -6
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        },
+        "climax": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                39,
+                59,
+                9
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p003": {
+              "taka": [
+                39,
+                59,
+                9
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p005": {
+              "taka": [
+                43,
+                56,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p007": {
+              "taka": [
+                38,
+                57,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p009": {
+              "taka": [
+                38,
+                57,
+                5
+              ],
+              "show": [
+                "seagull"
+              ],
+              "camera": {
+                "zoom": 1.04,
+                "pan": [
+                  0,
+                  -1
+                ],
+                "durationMs": 900
+              },
+              "lightPulse": {
+                "target": "eye",
+                "count": 3,
+                "intervalMs": 450,
+                "color": "warn"
+              }
+            }
+          }
+        },
+        "ending_a": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                40,
+                66,
+                0
+              ],
+              "show": []
+            },
+            "p003": {
+              "taka": [
+                44,
+                61,
+                0
+              ],
+              "show": []
+            },
+            "p004": {
+              "taka": [
+                47,
+                49,
+                -6
+              ],
+              "show": [
+                "oldmachine"
+              ]
+            },
+            "p005": {
+              "taka": [
+                47,
+                49,
+                -6
+              ],
+              "show": [
+                "oldmachine"
+              ]
+            }
+          }
+        },
+        "ending_b": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            },
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                43,
+                56,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p004": {
+              "taka": [
+                43,
+                56,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p005": {
+              "taka": [
+                43,
+                65,
+                30
+              ],
+              "effect": "sleeping",
+              "show": [
+                "seagull"
+              ]
+            },
+            "p007": {
+              "taka": [
+                49,
+                58,
+                20
+              ],
+              "effect": "sleeping",
+              "show": [
+                "seagull"
+              ]
+            },
+            "p008": {
+              "taka": [
+                45,
+                53,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p011": {
+              "taka": [
+                43,
+                57,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "landscape": {
+      "scenes": {
+        "start": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 58,
+              "y": 34,
+              "size": 30
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                18,
+                56,
+                -10
+              ],
+              "takaSize": 32,
+              "effect": "cleaning",
+              "show": []
+            },
+            "p003": {
+              "taka": [
+                26,
+                60,
+                6
+              ],
+              "takaSize": 32,
+              "effect": "cleaning",
+              "show": []
+            },
+            "p005": {
+              "taka": [
+                22,
+                42,
+                -18
+              ],
+              "takaSize": 32,
+              "show": []
+            },
+            "p008": {
+              "taka": [
+                16,
+                50,
+                -8
+              ],
+              "takaSize": 32,
+              "show": [
+                "oldmachine"
+              ],
+              "actorTweens": {
+                "oldmachine": {
+                  "from": [
+                    115,
+                    34,
+                    0
+                  ],
+                  "to": [
+                    58,
+                    34,
+                    0
+                  ],
+                  "ease": "ease-out",
+                  "durationMs": 750
+                }
+              }
+            },
+            "p010": {
+              "taka": [
+                24,
+                46,
+                -10
+              ],
+              "takaSize": 32,
+              "show": [
+                "oldmachine"
+              ]
+            }
+          }
+        },
+        "surface": {
+          "actors": [
+            {
+              "actor": "seagull",
+              "x": 70,
+              "y": 22,
+              "size": 16,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                16,
+                42,
+                0
+              ]
+            },
+            "p004": {
+              "taka": [
+                16,
+                42,
+                0
+              ]
+            },
+            "p007": {
+              "taka": [
+                22,
+                46,
+                6
+              ],
+              "show": [
+                "seagull"
+              ],
+              "actorTweens": {
+                "seagull": {
+                  "from": [
+                    115,
+                    -15,
+                    -15
+                  ],
+                  "to": [
+                    70,
+                    22,
+                    0
+                  ],
+                  "ease": "glide",
+                  "durationMs": 900
+                }
+              }
+            },
+            "p008": {
+              "taka": [
+                22,
+                46,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p009": {
+              "taka": [
+                22,
+                46,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p010": {
+              "taka": [
+                22,
+                46,
+                6
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        },
+        "climax": {
+          "actors": [
+            {
+              "actor": "seagull",
+              "x": 46,
+              "y": 14,
+              "size": 14,
+              "flip": true
+            }
+          ],
+          "pages": {
+            "p001": {
+              "taka": [
+                20,
+                30,
+                9
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p003": {
+              "taka": [
+                20,
+                30,
+                9
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p005": {
+              "taka": [
+                22,
+                34,
+                0
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p007": {
+              "taka": [
+                20,
+                32,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            },
+            "p009": {
+              "taka": [
+                20,
+                32,
+                5
+              ],
+              "show": [
+                "seagull"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "choiceAgeBands": [
+    "3-4",
+    "4-5"
+  ],
+  "narrativeAgeBands": [
+    "3-4",
+    "4-5"
+  ],
+  "environment": "underwater"
 }

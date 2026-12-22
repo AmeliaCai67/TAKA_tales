@@ -4,20 +4,26 @@ import { playConfirm } from "./sfx";
 // 未登录完全可玩（本地存储），登录是「家长动作」，不挡孩子
 import { pack } from "./pack";
 import { ICON_PARENT } from "./icons";
-import { api } from "./api";
+import { api, ApiError } from "./api";
 import { session, setToken, setChild, clearSession } from "./session";
 import { syncFromServer, carryGuestAchievements } from "./achievements";
+import { syncAgeBandUi, syncPinyinUi, markGuestAgeBandSeen, type AgeBand } from "./age-band";
 import { setResumePoint } from "./engine";
+import { cleanupFreeInput } from "./free-input";
+import { applyTakaLook, loadTakaLook } from "./taka-look";
 import { showStatus } from "./settings";
 import { t } from "./i18n";
+import { openParentDashboard, setOpenParentModalHandler } from "./parent-gate";
+import { createSendCodeCooldown } from "../../../packages/login-ui/login-cooldown";
 
-
+// parent-gate 未登录时回弹家长登录弹窗；注入而非反向 import（避免模块环 + TDZ，AGENTS.md 踩坑 3）
+setOpenParentModalHandler(() => openParentModal());
 
 function syncParentBtn(): void {
     const btn = document.getElementById("parent-btn")!;
     if (!btn.dataset.iconSet) { btn.innerHTML = ICON_PARENT; btn.dataset.iconSet = "1"; }
-    // 已登录：chip 下拉是唯一家长枢纽，故事界面的「家长」入口隐藏（spec §2.4）；未登录保持可用
-    btn.style.display = session.token ? "none" : "";
+    // 阻塞-2：登录后也保留可见的「家长」入口，不再只藏在孩子名字下拉里（点开 = 家长弹窗）
+    btn.style.display = "";
     const child = session.children.find(c => c.id === session.childId);
     btn.title = session.token
         ? t("auth.parent_prefix") + session.email + (child ? " / " + child.nickname : "")
@@ -30,18 +36,20 @@ export function setAfterChildSelect(fn: (() => void | Promise<void>) | null): vo
 
 /** 选中孩子：成就合并 + 拉断点 */
 export async function selectChild(id: number): Promise<void> {
+    cleanupFreeInput(); // 身份切换先中止旧孩子的在途生成/等待 owner，再写新 childId。
     setChild(id);
     carryGuestAchievements(id); // 游客→登录一次性携带（首个孩子得游客成就；此后新建孩子从 0 开始）
     await syncFromServer();
     try {
         const p = await api.loadProgress(id, pack().id);
-        if (p.found && p.scene_key && p.scene_key !== pack().restartScene) {
-            setResumePoint({ sceneKey: p.scene_key, battery: p.battery ?? 100, path: p.path ?? [] });
+        if (p.found && p.scene_key && (p.scene_key !== pack().restartScene || !!p.page_id)) {
+            setResumePoint({ sceneKey: p.scene_key, battery: p.battery ?? 100, path: p.path ?? [], pageId: p.page_id ?? undefined, pageVersion: p.page_version ?? undefined });
         } else {
             setResumePoint(null);
         }
     } catch { setResumePoint(null); }
     syncParentBtn();
+    applyCurrentTakaLook();
     if (afterChildSelect) await afterChildSelect();
 }
 
@@ -76,6 +84,17 @@ function advanceIfOnGate(body: HTMLElement): void {
     renderLoggedIn(body);
 }
 
+// 发码 60 秒倒计时（阻塞-2）：与家长后台登录页共用同一套逻辑（packages/login-ui）。
+// 弹窗 innerHTML 会整体重渲，onTick/onDone 每次现查 #pm-send，避免拿住旧节点；
+// 冷却状态放模块级单例——重渲/重开弹窗都要能恢复剩余冷却。
+function syncSendBtn(left: number): void {
+    const b = document.querySelector<HTMLButtonElement>("#pm-send");
+    if (!b) return;
+    b.disabled = left > 0;
+    b.textContent = left > 0 ? t("auth.resend_in", { s: String(left) }) : t("auth.send_code");
+}
+const sendCooldown = createSendCodeCooldown(syncSendBtn, () => syncSendBtn(0));
+
 function renderLoggedOut(body: HTMLElement): void {
     body.innerHTML = `
         ${closeBtn()}
@@ -95,6 +114,7 @@ function renderLoggedOut(body: HTMLElement): void {
     });
     const hint = body.querySelector("#pm-hint")!;
     let devCode = "";
+    if (sendCooldown.remaining() > 0) syncSendBtn(sendCooldown.remaining()); // 重开弹窗恢复剩余冷却
     body.querySelector("#pm-send")!.addEventListener("click", async () => {
         const email = (body.querySelector("#pm-email") as HTMLInputElement).value.trim();
         if (!email) return;
@@ -104,7 +124,12 @@ function renderLoggedOut(body: HTMLElement): void {
             devCode = r.dev_code || "";
             hint.textContent = r.sent ? t("auth.sent")
                                       : t("auth.dev_code_prefix") + devCode; // SMTP 未配置时回显
-        } catch (e) { hint.textContent = t("auth.send_fail_prefix") + errorMessage(e); }
+            sendCooldown.start(); // 发码成功才进入 60 秒冷却；失败不冷却
+        } catch (e) {
+            hint.textContent = t("auth.send_fail_prefix") + errorMessage(e);
+            // 命中服务端 429：重开整轮冷却（两端都不解析 Retry-After，见 login-cooldown.ts 头注释）
+            if (e instanceof ApiError && e.status === 429) sendCooldown.start();
+        }
     });
     body.querySelector("#pm-login")!.addEventListener("click", async () => {
         const email = (body.querySelector("#pm-email") as HTMLInputElement).value.trim();
@@ -122,15 +147,37 @@ function renderLoggedOut(body: HTMLElement): void {
     });
 }
 
+function applyCurrentTakaLook(): void {
+    try {
+        applyTakaLook(loadTakaLook(pack().id));
+    } catch {
+        // 故事包未加载时不操作（如大门/书架首次渲染前）。
+    }
+}
+
+function esc(s: string): string {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 function renderLoggedIn(body: HTMLElement): void {
     const rows = session.children.map(c =>
         `<button class="pm-child${c.id === session.childId ? " active" : ""}" data-id="${c.id}">` +
-        `<span>${c.nickname}</span><span class="pm-band">${c.id === session.childId ? '<b class="pm-check">✓</b>' : ""}${c.age_band} ${t("auth.years_old")}</span></button>`).join("");
+        `<span>${esc(c.nickname)}</span><span class="pm-band">${c.id === session.childId ? '<b class="pm-check">✓</b>' : ""}${c.age_band} ${t("auth.years_old")}</span></button>`).join("");
+    const current = session.children.find(c => c.id === session.childId);
+    const selected = (band: string) => current && current.age_band === band ? ' selected' : '';
     body.innerHTML = `
         ${closeBtn()}
         <div class="pm-note">${session.email}</div>
         <div class="pm-label">${t("auth.who_playing")}</div>
         <div class="pm-children">${rows || `<div class="pm-hint">${t("auth.no_child")}</div>`}</div>
+        ${current ? `<div class="pm-editsec">
+            <div class="pm-addlabel">${t("auth.edit_child_label")}</div>
+            <div class="pm-row">
+                <span id="pm-edit-nick">${esc(current.nickname)}</span>
+                <select id="pm-edit-band"><option value="3-4"${selected('3-4')}>3-4</option><option value="4-5"${selected('4-5')}>4-5</option><option value="5-6"${selected('5-6')}>5-6</option></select>
+            </div>
+            <button class="pm-addbtn" id="pm-edit-band-save">${t("settings.save")}</button>
+        </div>` : ""}
         <div class="pm-addsec">
             <div class="pm-addlabel">${t("auth.add_child_label")}</div>
             <div class="pm-row">
@@ -139,8 +186,15 @@ function renderLoggedIn(body: HTMLElement): void {
             </div>
             <button class="pm-addbtn" id="pm-add">${t("shelf.add_child")}</button>
         </div>
+        <button class="pm-dash" id="pm-dash">${t("auth.dashboard")}</button>
         <button class="pm-logout" id="pm-logout">${t("auth.logout")}</button>`;
     bindClose(body);
+    // 阻塞-2：家长弹窗内的「家长后台」入口——关弹窗走轻门槛换票流程（同标签跳转）
+    body.querySelector("#pm-dash")!.addEventListener("click", e => {
+        e.stopPropagation();
+        document.getElementById("parent-overlay")!.hidden = true;
+        openParentDashboard();
+    });
     body.querySelectorAll(".pm-child").forEach(b =>
         b.addEventListener("click", async () => {
             const id = Number((b as HTMLElement).dataset.id);
@@ -154,10 +208,38 @@ function renderLoggedIn(body: HTMLElement): void {
                 showStatus(t("auth.now_playing", { nick }), 2500);
             }
         }));
+    const editSaveBtn = body.querySelector("#pm-edit-band-save") as HTMLButtonElement | null;
+    if (editSaveBtn) {
+        editSaveBtn.addEventListener("click", async () => {
+            const child = session.children.find(c => c.id === session.childId);
+            const band = (body.querySelector("#pm-edit-band") as HTMLSelectElement).value as AgeBand;
+            if (!child || child.age_band === band) return;
+            // 先改当前档案再同步，阅读器和设置不必等 PATCH 回来才换年龄段。
+            const before = child.age_band;
+            child.age_band = band;
+            syncAgeBandUi();
+            syncPinyinUi();
+            try {
+                const updated = await api.patchChild(child.id, { age_band: band });
+                const i = session.children.findIndex(c => c.id === updated.id);
+                if (i >= 0) session.children[i] = updated;
+                syncAgeBandUi();
+                syncPinyinUi();
+                if (afterChildSelect) await afterChildSelect();
+                renderLoggedIn(body);
+                showStatus(t("settings.saved"), 2000);
+            } catch (e) {
+                child.age_band = before;
+                syncAgeBandUi();
+                syncPinyinUi();
+                showStatus(errorMessage(e), 3000);
+            }
+        });
+    }
     body.querySelector("#pm-add")!.addEventListener("click", async () => {
         const nick = (body.querySelector("#pm-nick") as HTMLInputElement).value.trim();
-        const band = (body.querySelector("#pm-band") as HTMLSelectElement).value;
-        if (!nick) return;
+        const band = (body.querySelector("#pm-band") as HTMLSelectElement).value as AgeBand;
+        if (!nick || !["3-4", "4-5", "5-6"].includes(band)) return;
         try {
             const c = await api.createChild(nick, band);
             session.children.push(c);
@@ -173,6 +255,7 @@ function renderLoggedIn(body: HTMLElement): void {
 
 /** 设置面板「退出登录」走这里（2026-09-02）：与弹层同一套清理，不依赖弹层 DOM */
 export function logoutEverywhere(): void {
+    cleanupFreeInput(); // 退出登录先停旧身份的生成/等待，避免晚到回复落入游客或下一位孩子。
     clearSession();
     session.children = [];
     setResumePoint(null);
@@ -185,6 +268,7 @@ async function refreshMe(): Promise<void> {
     const r = await api.me();
     session.email = r.parent.email;
     session.children = r.children;
+    applyCurrentTakaLook();
 }
 
 /** 打开家长弹窗（登录/档案/退出）。导出给大门：未登录点「听风声」先弹这个 */
@@ -221,6 +305,8 @@ export async function initAuth(): Promise<void> {
             setChild(null);
             if (session.children.length === 1) await selectChild(session.children[0].id);
         }
+        // 登录态已看过选龄浮层；退出登录后不再以游客身份重弹。
+        markGuestAgeBandSeen();
         syncParentBtn();
     } catch {
         clearSession(); // token 失效，安静退回未登录

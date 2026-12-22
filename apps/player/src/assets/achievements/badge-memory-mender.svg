@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="让我把记忆结成冰徽章">
+  <defs>
+    <radialGradient id="memoryBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#F8E2CF"/>
+      <stop offset="50%" stop-color="#D98A5F"/>
+      <stop offset="100%" stop-color="#8F4A2B"/>
+    </radialGradient>
+    <linearGradient id="memoryGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="memoryShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#5E2D17" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#memoryShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#memoryBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#FFE9D8" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#memoryGloss)" transform="rotate(-18 66 48)"/>
+
+    <g transform="rotate(-6 80 80)">
+      <rect x="48" y="44" width="64" height="74" rx="6" fill="#FFF9E9" stroke="#283340" stroke-width="4"/>
+      <rect x="54" y="50" width="52" height="44" rx="3" fill="#EAD7AE" stroke="#283340" stroke-width="2.4"/>
+      <circle cx="92" cy="62" r="6" fill="#F2B84B" stroke="#283340" stroke-width="2"/>
+      <path d="M56 84 C64 78 72 88 80 82 C88 76 96 86 104 80" fill="none" stroke="#B98A4E" stroke-width="3" stroke-linecap="round"/>
+      <path d="M56 90 C64 84 72 94 80 88 C88 82 96 92 104 86" fill="none" stroke="#B98A4E" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="80" cy="105" r="5.5" fill="#B5763F" stroke="#283340" stroke-width="3"/>
+      <circle cx="78.6" cy="103.6" r="1.4" fill="#E0A87A"/>
+    </g>
+    <g transform="translate(40 70) rotate(200) scale(0.7)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g transform="translate(122 96) rotate(160) scale(0.7)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g transform="translate(70 128) rotate(250) scale(0.6)"><rect x="-2.6" y="0" width="5.2" height="9" rx="1.6" fill="#A9B7C7" stroke="#283340" stroke-width="2.6"/><path d="M-6 0 A6 6 0 0 1 6 0 Z" fill="#DCE5EE" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="118" cy="50" r="2.4"/>
+      <circle cx="36" cy="100" r="2.4"/>
+      <circle cx="96" cy="128" r="2"/>
+    </g>
+    <path d="M122 62 L124.3 67.7 L130 70 L124.3 72.3 L122 78 L119.7 72.3 L114 70 L119.7 67.7 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

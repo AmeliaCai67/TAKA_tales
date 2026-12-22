@@ -30,8 +30,14 @@ ALLOWED=(
     "index.html"
     "README.md"
     "README.en.md"
+    "LICENSE"
     ".gitignore"
     ".nojekyll"
+)
+
+# 白名单目录内仍不得公开的文件（含真实用户/服务器线索的内部分析脚本）
+EXCLUDE=(
+    "scripts/analysis/natural-traffic-rates.py"
 )
 
 # 红线二次校验：下列私有路径即使被误加进上方白名单，也直接中止发布。
@@ -57,6 +63,11 @@ trap 'git checkout -q -f main' EXIT   # 任何退出路径都强制切回 main
 
 # 路径级同步：只把白名单路径从 main 取过来
 git checkout main -- "${ALLOWED[@]}"
+
+# 白名单目录内的排除项：即使从 main 取过来，也不进入公开分支
+for f in "${EXCLUDE[@]}"; do
+    git rm -qf --ignore-unmatch -- "$f"
+done
 
 # 母带/源文件不入公开库（与 sync-content.mjs 同规则：「_」开头不发布，如 ch01-wind/_src/风声母带）
 UNDERSCORE=$(git -c core.quotepath=false ls-files | grep -E '(^|/)_[^/]+' || true)

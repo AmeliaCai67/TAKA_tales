@@ -44,6 +44,16 @@ export function t(key: string, vars?: Record<string, unknown>): string {
     return i18next.t(key, vars as Record<string, string>) as string;
 }
 
+/** W1 循环等待词池（spec docs/plans/2026-11-20-generation-wait-w1-spec.md §5）：
+ *  按「本条输入」的语言取池，与界面语言无关；缺字段/空池 → 返回 []（只保留思考演出，
+ *  不回退固定「塔卡在想...」）。不走 i18next.t：两种池都要能按输入语言取到。 */
+export function waitWordPool(input: "zh" | "en"): string[] {
+    const engine = (input === "en" ? enUS : zhCN).engine as { wait_words?: unknown };
+    return Array.isArray(engine?.wait_words)
+        ? engine.wait_words.filter((w): w is string => typeof w === "string" && w.length > 0)
+        : [];
+}
+
 /** 静态 HTML 文案：data-i18n="key"（textContent）/ data-i18n-title / data-i18n-ph（placeholder）
  *  初始化与切语言后各跑一次。动态生成的 DOM 在生成处直接用 t()。 */
 export function applyStatic(root: ParentNode = document): void {

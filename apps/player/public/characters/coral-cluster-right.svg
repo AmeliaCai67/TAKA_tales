@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 176" fill="none" aria-hidden="true">
+ <!-- 前景珊瑚丛（右，纯装饰框景）：与左丛明显不同的剪影——两支高杆向上分叉、
+      低处一丛小扇加上两支管状珊瑚，靠右下沉，和左丛形成高低错落的合围。
+      色盘与左丛一致：低饱和暖珊瑚红到浅赭石；统一走 taka-prefab-edge 位移与
+      taka-prefab-grain 极淡纸纹，不用高斯模糊，也不再用椒盐点。id 前缀 ccR-。 -->
+ <defs>
+  <linearGradient id="ccR-warm" gradientUnits="userSpaceOnUse" x1="104" y1="26" x2="72" y2="176">
+   <stop offset="0" stop-color="#dcb7a1"/><stop offset=".36" stop-color="#c08f78"/>
+   <stop offset=".72" stop-color="#9a6653"/><stop offset="1" stop-color="#75483b"/>
+  </linearGradient>
+  <linearGradient id="ccR-ochre" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="24" y2="176">
+   <stop offset="0" stop-color="#d8c1a6"/><stop offset=".58" stop-color="#b79a80"/><stop offset="1" stop-color="#8a6f59"/>
+  </linearGradient>
+  <linearGradient id="ccR-tube" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="176">
+   <stop offset="0" stop-color="#d9b092"/><stop offset=".48" stop-color="#b38163"/><stop offset="1" stop-color="#805b46"/>
+  </linearGradient>
+  <linearGradient id="ccR-rock" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="176">
+   <stop offset="0" stop-color="#425359"/><stop offset=".62" stop-color="#2a3b42"/><stop offset="1" stop-color="#17272e"/>
+  </linearGradient>
+  <filter id="taka-prefab-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="taka-prefab-edge-noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="taka-prefab-edge-noise" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="taka-prefab-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="taka-prefab-grain-noise"/>
+   <feColorMatrix in="taka-prefab-grain-noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="taka-prefab-grain-tint"/>
+   <feComposite in="taka-prefab-grain-tint" in2="SourceGraphic" operator="in" result="taka-prefab-grain-texture"/>
+   <feBlend in="SourceGraphic" in2="taka-prefab-grain-texture" mode="multiply"/>
+  </filter>
+  <g id="ccR-main">
+   <path d="M56 174C54 152 51 128 48 106C46 90 44 72 40 56"/>
+   <path d="M92 174C94 152 98 128 100 106C102 86 104 66 106 48"/>
+  </g>
+  <g id="ccR-mid">
+   <path d="M49 118C38 110 30 104 20 99"/>
+   <path d="M44 86C34 78 28 72 22 65"/>
+   <path d="M100 118C112 110 120 104 130 99"/>
+   <path d="M103 90C114 80 122 74 132 68"/>
+   <path d="M41 62C35 55 31 49 27 42"/>
+   <path d="M106 60C113 50 117 43 123 36"/>
+  </g>
+  <g id="ccR-twig">
+   <path d="M20 99C16 95 13 92 10 89"/>
+   <path d="M22 65C18 61 15 58 12 55"/>
+   <path d="M130 99C134 94 137 91 140 87"/>
+   <path d="M132 68C136 63 139 60 142 56"/>
+   <path d="M27 42C23 38 20 35 17 32"/>
+   <path d="M123 36C127 31 130 28 133 25"/>
+   <path d="M48 106C40 100 34 95 28 91"/>
+   <path d="M100 106C108 100 114 95 120 91"/>
+   <path d="M52 130C44 124 38 120 32 116"/>
+   <path d="M100 130C108 124 114 120 120 116"/>
+  </g>
+  <g id="ccR-foot">
+   <path d="M22 174C24 166 26 160 30 154"/>
+   <path d="M30 156C22 150 16 146 10 144"/>
+   <path d="M30 152C34 146 37 142 41 139"/>
+  </g>
+ </defs>
+
+ <!-- 1. 暗色轮廓底：标准位移，不用模糊 -->
+ <g filter="url(#taka-prefab-edge)" opacity=".32" stroke="#1b2a2c" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#ccR-main" stroke-width="12.5"/>
+  <use href="#ccR-mid" stroke-width="9.4"/>
+  <use href="#ccR-foot" stroke-width="8"/>
+ </g>
+
+ <!-- 2. 礁石基座：只铺到画布下缘，不抢上半幅 -->
+ <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+  <path d="M6 176C20 166 34 162 48 163C64 164 78 168 92 167C110 166 130 168 144 172C150 173 154 174 158 176Z" fill="url(#ccR-rock)"/>
+  <path d="M24 176C32 170 42 167 54 166" stroke="#586e74" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+ </g></g>
+
+ <!-- 3. 高杆珊瑚主枝 -->
+ <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+  <g stroke="url(#ccR-warm)" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#ccR-main" stroke-width="7"/>
+   <use href="#ccR-mid" stroke-width="4.8"/>
+   <use href="#ccR-twig" stroke-width="3.2"/>
+  </g>
+
+  <!-- 4. 低处小扇（浅赭石），把左侧重心压下来 -->
+  <g stroke="url(#ccR-ochre)" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#ccR-foot" stroke-width="4.4"/>
+  </g>
+
+  <!-- 5. 管状珊瑚（右下） -->
+  <g stroke="#684637" stroke-opacity=".85" stroke-width="1.1">
+   <path d="M132 176V140a5.6 5.6 0 0 1 11.2 0v36z" fill="url(#ccR-tube)"/>
+   <path d="M146 176V152a5 5 0 0 1 10 0v24z" fill="url(#ccR-tube)"/>
+  </g>
+  <g fill="#57392c" opacity=".8">
+   <ellipse cx="137.6" cy="141" rx="4" ry="2.3"/>
+   <ellipse cx="151" cy="153" rx="3.6" ry="2.1"/>
+  </g>
+  <g stroke="#e2c1a6" stroke-opacity=".48" stroke-width="1.4" stroke-linecap="round">
+   <path d="M134.4 146v20M148.4 158v12"/>
+  </g>
+ </g></g>
+
+ <!-- 6. 顶部海光 -->
+ <g stroke="#d9e4e4" stroke-opacity=".28" stroke-width="1.5" stroke-linecap="round">
+  <path d="M40.6 58C44 74 46.4 90 48.4 106"/>
+  <path d="M106.4 50C104 68 102 86 100.4 104"/>
+  <path d="M101.6 106C111 112 118.6 117 128 122"/>
+  <path d="M50 108C41 114 34.6 119 26 124"/>
+ </g>
+
+ <!-- 7. 枝尖暖点 -->
+ <g fill="#e7cfb2" opacity=".88">
+  <circle cx="17" cy="32" r="2.1"/><circle cx="27" cy="42" r="2.3"/>
+  <circle cx="12" cy="55" r="2.1"/><circle cx="22" cy="65" r="2.4"/>
+  <circle cx="10" cy="89" r="2"/><circle cx="20" cy="99" r="2.3"/>
+  <circle cx="133" cy="25" r="2.2"/><circle cx="123" cy="36" r="2.4"/>
+  <circle cx="142" cy="56" r="2.1"/><circle cx="132" cy="68" r="2.3"/>
+  <circle cx="140" cy="87" r="2"/><circle cx="130" cy="99" r="2.2"/>
+  <circle cx="41" cy="139" r="1.8"/><circle cx="10" cy="144" r="1.7"/>
+ </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="寒天之钉徽章">
+  <defs>
+    <radialGradient id="dingdingBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="50%" stop-color="#A2D0EE"/>
+      <stop offset="100%" stop-color="#4F7FB8"/>
+    </radialGradient>
+    <linearGradient id="dingdingGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dingdingMetal" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#EEF5FC"/>
+      <stop offset="55%" stop-color="#C5D7EA"/>
+      <stop offset="100%" stop-color="#93ACC8"/>
+    </linearGradient>
+    <filter id="dingdingShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#283340" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#dingdingShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#dingdingBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#DDF0FF" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#dingdingGloss)" transform="rotate(-18 66 48)"/>
+
+    <path d="M40 117 C52 108 64 112 78 114 C94 108 108 106 122 117 C112 128 96 132 80 132 C62 132 48 126 40 117 Z" fill="#BFE6F7" stroke="#283340" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M44 116 C56 111 68 114 78 115" fill="none" stroke="ivory" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+
+    <path d="M62 58 L59 114 L70 130 L81 114 L78 58 Z" fill="url(#dingdingMetal)" stroke="#283340" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M70 64 L70 116" fill="none" stroke="#283340" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+    <path d="M64 66 L62 108" fill="none" stroke="ivory" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+    <rect x="50" y="45" width="40" height="14" rx="5" fill="#DCE8F5" stroke="#283340" stroke-width="4.2"/>
+    <path d="M56 49 H82" fill="none" stroke="ivory" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M111 55 V79" stroke="#283340" stroke-width="8"/>
+      <path d="M111 55 V79" stroke="#FFF6E2" stroke-width="4"/>
+      <path d="M100 67 H122" stroke="#283340" stroke-width="8"/>
+      <path d="M100 67 H122" stroke="#FFF6E2" stroke-width="4"/>
+      <path d="M103 59 L119 75" stroke="#283340" stroke-width="6"/>
+      <path d="M103 59 L119 75" stroke="#FFD166" stroke-width="2.8"/>
+      <path d="M119 59 L103 75" stroke="#283340" stroke-width="6"/>
+      <path d="M119 59 L103 75" stroke="#FFD166" stroke-width="2.8"/>
+    </g>
+    <g fill="ivory" opacity="0.9">
+      <circle cx="46" cy="70" r="3.2"/>
+      <circle cx="121" cy="102" r="3"/>
+      <circle cx="42" cy="92" r="2.2"/>
+    </g>
+    <path d="M47 42 L49.2 47.8 L55 50 L49.2 52.2 L47 58 L44.8 52.2 L39 50 L44.8 47.8 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

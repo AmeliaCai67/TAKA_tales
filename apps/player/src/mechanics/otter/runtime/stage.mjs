@@ -17,7 +17,10 @@ export class Stage{
  }
  set(mode,scene=this.scene){
   this.stop();this.mode=mode;this.scene=scene;this.time=0;this.frameAt=performance.now();this.completed=false;this.fallSound=false;this.pickupEnabled=false;
-  this.small={mode:mode==='g'||mode==='h'?'spin':mode,spinStage:mode,config:this.config,lamp:new Lamp(),spin:new Spin(this.config.maxSpin),rhythm:new Rhythm(this.config),ripples:new Ripples(),kicks:{},lastMaterial:null};
+  /* UX-04（P1-10）：g 场景的手势示范——普通进场景自动绕圈约 2 秒；reduced-motion 只留静态轨迹。 */
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  this.small={mode:mode==='g'||mode==='h'?'spin':mode,spinStage:mode,config:this.config,lamp:new Lamp(),spin:new Spin(this.config.maxSpin),rhythm:new Rhythm(this.config),ripples:new Ripples(),kicks:{},lastMaterial:null,
+   demo:mode==='g'?{show:!reduced,staticTrail:reduced,start:0}:null};
   if(mode==='maze'){
    this.mazeView??=new MazeView(this.canvas,this.maze,this.mazeConfig,this.assetBase,this.lang);this.mazeView.resize();this.clock=new ActivityClock();this.lastOtter=-10;this.lastStep=0;
    this.m={point:[...this.maze.start],phase:'playing',visited:new Set([this.maze.key(this.maze.start)]),visualTime:0,mapRemaining:0,hintRemaining:0,hintEdge:null,rippleRemaining:0,dragging:false,hasMoved:false,takeProgress:0,wallContact:false};
@@ -33,9 +36,9 @@ export class Stage{
   else if(kind==='shell'||kind==='taka'){s.kicks[kind]=this.time;s.lastMaterial=kind;void this.effects.play(kind);this.hint(kind==='shell'?this.copy('贝壳 · 清亮的一声叮。','Shell · a clear ting.'):this.copy('铁皮 · 厚一点的金属碰撞声。','Metal · a deeper clank.'));}
   else if(kind==='boost'){s.spin.boost(this.time);void this.effects.play('water');}
   else if(kind==='stopSpin'){s.spin.stop();this.hint(this.copy('慢慢停下。想转的时候，再划一圈。','Slowly stopping. Draw another circle whenever you like.'));}
-  else if(kind==='rhythm'){s.rhythm.start(this.time,!!arg);this.fallSound=false;void this.effects.unlock();}
+  else if(kind==='rhythm'){s.rhythm.start(this.time,!!arg);if(!arg)s.rhythm.flashAt=this.time;this.fallSound=false;void this.effects.unlock();}
   else if(kind==='tap'){
-   const r=s.rhythm.tap(this.time);if(r.hit)void this.effects.play('hit');
+   const r=s.rhythm.tap(this.time);s.rhythm.flashAt=this.time;if(r.hit)void this.effects.play('hit');
    this.hint(r.hit?this.copy('跟上了！接着来。','On the beat! Keep going.'):this.copy('漏一拍也没关系，等光点再亮起来。','Missing a beat is fine. Wait for the light.'));
   }else if(kind==='ripple')this.ripple(.5,.55);
   else if(kind==='map'){this.m.mapRemaining=3;this.stopMotion();this.hint(this.copy('完整地图显示三秒。','The full map appears for three seconds.'));}
@@ -68,6 +71,7 @@ export class Stage{
   if(e.button!==0||!this.isActive()||this.pointer)return;
   if(this.mode==='story')return;
   const {canvas,view}=this;void this.effects.unlock();
+  if(this.mode==='g'&&this.small.demo)this.small.demo.show=false; // UX-04：首次真实 pointerdown 立即收起示范（示范层是画布内绘制，不拦手势）
   if(this.mode==='maze'){
    void this.audio.unlock();const p=this.mazeView.world(e.clientX,e.clientY),m=this.m;
    if(m.phase==='found'){if(Math.hypot(p[0]-this.maze.goal[0],p[1]-this.maze.goal[1])<.5)this.pointer={id:e.pointerId,start:[e.clientX,e.clientY],travel:0,pickup:true};else return;}
@@ -111,7 +115,9 @@ export class Stage{
   if(this.mode==='lamp'&&saved.lamp)this.action('lamp',Math.min(1,this.small.lamp.target+.3));
   else if(this.mode==='material'){if(this.view.hit('shell',p))this.action('shell');else if(this.view.hit('metal',p))this.action('taka');}
   else if(this.mode==='g'&&this.view.hit('otter',p))this.action('stopSpin');
-  else if(this.mode==='h'){if(this.small.rhythm.phase==='idle')this.action('rhythm',false);else this.action('tap');}
+  else if(this.mode==='h'){if(this.small.rhythm.phase==='idle')this.action('rhythm',false);else this.action('tap');
+   // UX-03：用户主动点按给一次短触觉反馈；不支持的引擎静默跳过（自动演示不震动）。
+   navigator.vibrate?.(10);}
  }
  updateMaze(dt,elapsed){
   const m=this.m;m.visualTime=this.time;
@@ -153,12 +159,14 @@ export class Stage{
   if(this.isActive()){
    this.time+=elapsed;const s=this.small;
    if(this.mode==='lamp'&&s.lamp.tick(elapsed)){void this.effects.play('lamp');this.completed=true;this.event('lamp');}
-   if(this.mode==='g')s.spin.tick(dt,this.time);
+   if(this.mode==='g'){s.spin.tick(dt,this.time);
+    if(s.demo?.show&&this.time-s.demo.start>=2)s.demo.show=false; // 示范约 2 秒后收起
+    if(s.spin.completed&&!this.completed){this.completed=true;void this.effects.play('hit');this.event('spin-done');}
+   }
    if(this.mode==='h'){
     if(s.rhythm.tick(this.time))void this.effects.play('beat');
     if(s.rhythm.phase==='fall'&&!this.fallSound){this.fallSound=true;void this.effects.play('fall');this.hint(this.copy('啪嗒！哐当！','Clatter! Clang!'));this.event('speech',{key:'robot-fall'});}
     if(s.rhythm.phase==='done'&&!this.completed){this.completed=true;this.event('rhythm');}
-    this.event('beat',s.rhythm);
    }
    s.ripples.tick(this.time);
    if(this.mode==='maze'){this.updateMaze(dt,elapsed);this.mazeView.draw(this.m);}
@@ -167,6 +175,6 @@ export class Stage{
   this.raf=requestAnimationFrame(this.frame);
  }
  cleanup(){this.lifetime.abort();cancelAnimationFrame(this.raf);this.stop();this.view.observer.disconnect();this.mazeView?.observer.disconnect();void this.effects.ctx?.close();void this.audio.context?.close();}
- snapshot(){return {mode:this.mode,scene:this.scene,time:this.time,completed:this.completed,dragging:!!this.pointer,lamp:{level:this.small.lamp.level,target:this.small.lamp.target,completed:this.small.lamp.completed},rhythm:{phase:this.small.rhythm.phase,count:this.small.rhythm.count,startAt:this.small.rhythm.startAt,interval:this.small.rhythm.interval,angle:this.small.rhythm.angle},spin:{speed:this.small.spin.speed,target:this.small.spin.target,angle:this.small.spin.angle},ripples:this.small.ripples.items.length,maze:this.m?{point:[...this.m.point],phase:this.m.phase,mapRemaining:this.m.mapRemaining,hintRemaining:this.m.hintRemaining,invited:this.clock.invited}:null,soundEvents:this.mode==='maze'?this.audio.events.slice():this.effects.events.slice()};}
+ snapshot(){return {mode:this.mode,scene:this.scene,time:this.time,completed:this.completed,dragging:!!this.pointer,lamp:{level:this.small.lamp.level,target:this.small.lamp.target,completed:this.small.lamp.completed},rhythm:{phase:this.small.rhythm.phase,count:this.small.rhythm.count,startAt:this.small.rhythm.startAt,interval:this.small.rhythm.interval,angle:this.small.rhythm.angle,guide:this.view.rhythmGuide(this.small.rhythm.required)},spin:{speed:this.small.spin.speed,target:this.small.spin.target,angle:this.small.spin.angle,completed:this.small.spin.completed,completionCount:this.small.spin.completions,guide:{demonstrating:!!this.small.demo?.show,staticDemonstration:!!this.small.demo?.staticTrail,progress:clamp(this.small.spin.arc/(Math.PI*2*3),0,1)}},ripples:this.small.ripples.items.length,maze:this.m?{point:[...this.m.point],phase:this.m.phase,mapRemaining:this.m.mapRemaining,hintRemaining:this.m.hintRemaining,invited:this.clock.invited}:null,soundEvents:this.mode==='maze'?this.audio.events.slice():this.effects.events.slice()};}
  client(p){return this.mode==='maze'?this.mazeView.client(p):Array.isArray(p)?this.view.client([p[0]*this.view.w,p[1]*this.view.h]):this.view.client(this.view.layout()[p]);}
 }

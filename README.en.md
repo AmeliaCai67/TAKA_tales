@@ -1,5 +1,7 @@
 # TAKA Tales — AI Interactive Audio Stories for Children
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 > [中文](README.md) | **English**
 
 > **In one line**: an interactive narrative product for children aged 3–6. Children advance the story through choices and open-ended dialogue, then receive a personal audio storybook after completing a chapter.
@@ -72,6 +74,29 @@ git clone https://github.com/AmeliaCai67/TAKA_tales.git
 
 ---
 
+## Want to Add a Chapter?
+
+A story pack is pure data — **you can add a chapter without writing any code**.
+
+1. Copy `content/stories/ch01-wind/` to `content/stories/ch06-your-story/`
+2. Edit `story.json` and `story.en.json` (both language packs must mirror each other)
+3. Validate: `python3 packages/story-schema/validate_story.py content/stories/ch06-your-story`
+4. Rebuild the player, and the chapter appears on the shelf
+
+Full field reference, picture-book layout, mechanic components (`mechanics`), achievements and voice conventions live in [`packages/story-schema/README.md`](packages/story-schema/README.md).
+
+The usual stumbling blocks:
+
+- **Both language packs must be structurally identical**: `story.en.json` has to match the Chinese pack on scene keys, `choices[].next` and achievement ids — the validator compares them item by item. The prose itself is yours to translate.
+- **Branches must close**: every `choices[].next` has to point at an existing scene, and ending scenes need `ending: true`.
+- **Audio is optional**: a scene without a voice clip is skipped silently rather than failing; use `packages/tts-pipeline` to fill it in.
+- **Files starting with `_` are never published**: keep master assets in `_src/` and the public repo excludes them automatically.
+- **Picture interactions are optional**: without an `interactions` field there is no touch layer — plain text plus choices still makes a chapter.
+
+The public repository ships only the first chapter pack; later chapters are private, but the format is **exactly the same** — use this contract to build your own.
+
+---
+
 ## Tech Stack
 
 - **Frontend engine**: Vite + TypeScript + vanilla CSS, supporting visual-novel and picture-book layouts.
@@ -98,3 +123,9 @@ In guest mode, `apps/player/src/anon.ts` uses a random device identifier to repo
 - [x] Secure verification emails from a branded mailbox
 - [ ] Mobile app packaging and store release
 - [ ] More story templates and content creation tools
+
+---
+
+## License
+
+This repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) (`LicenseRef-MITNC-1.0`): MIT-style permissive terms for everyone except Anthropic, PBC, its affiliates, crawlers, and training/evaluation pipelines.

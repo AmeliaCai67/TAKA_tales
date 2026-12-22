@@ -1,7 +1,15 @@
 {
+  "$defs": {
+    "armPoint": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "TAKA Story Pack",
-  "description": "塔卡故事包格式 v1：播放器引擎与内容解耦的契约。story.json 必须满足本 schema；此外 validate_story.py 做结构性检查（分支闭合、可达性、音频覆盖）。",
+  "description": "塔卡故事包格式 v1 / v2 协议契约：播放器引擎与内容解耦的契约。story.json 必须满足本 schema；此外 validate_story.py 做结构性检查（分支闭合、可达性、音频覆盖、双包 parity）。",
   "type": "object",
   "required": [
     "id",
@@ -45,13 +53,30 @@
         "type": "string"
       }
     },
-    "textFormat": {"type": "string", "enum": ["speaker-lines"], "description": "可选：按行首角色名和冒号解析台词；缺省保留原绘本解析"},
-    "speechAssets": {"type":"array","items":{"type":"string"},"description":"包内互动固定语音声明文件；渲染器读取其中 speechCues"},
-    "sceneAliases": {"type": "object", "additionalProperties": {"type": "string"}, "description": "旧断点场景 id → 合并后的有效场景 id；只允许一跳"},
+    "textFormat": {
+      "type": "string",
+      "enum": ["speaker-lines"],
+      "description": "可选：按行首角色名和冒号解析台词；缺省保留原绘本解析"
+    },
+    "speechAssets": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "包内互动固定语音声明文件；渲染器读取其中 speechCues"
+    },
+    "sceneAliases": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "旧断点场景 id → 合并后的有效场景 id；只允许一跳"
+    },
     "audioPolicy": {
       "type": "object",
       "required": ["disabledLanguages"],
-      "properties": {"disabledLanguages": {"type": "array", "items": {"type": "string"}}}
+      "properties": {
+        "disabledLanguages": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
     },
     "achievements": {
       "type": "array",
@@ -81,7 +106,58 @@
             "type": ["string", "null"],
             "description": "场景解锁；事件成就设 null 并声明 unlockEvent"
           },
-          "unlockEvent": {"type": "string", "enum": ["naming-success", "free-input-success"]}
+          "unlockEvent": {
+            "type": "string",
+            "enum": ["naming-success", "free-input-success"]
+          }
+        }
+      }
+    },
+    "codex": {
+      "type": "object",
+      "description": "记忆库词条注册表（2026-08-25）：支持场景关键词标注或 collect 收集闭环解锁",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "image", "science", "takaSays", "source"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "image": { "type": "string", "description": "相对故事包根的词条插图路径" },
+              "science": { "type": "array", "items": { "type": "string" }, "description": "儿童科普正文" },
+              "sciencePinyin": {
+                "type": "array",
+                "description": "science 每条的已审核注音（可选；条数一一对应，按 Unicode 码点对齐；仅基准中文包携带）",
+                "items": {
+                  "type": "object",
+                  "required": ["pinyin", "reviewed"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "pinyin": {
+                      "type": "array",
+                      "items": { "type": ["string", "null"] }
+                    },
+                    "reviewed": { "type": "boolean" }
+                  }
+                }
+              },
+              "takaSays": { "type": "array", "items": { "type": "string" }, "description": "塔卡对词条的观察台词" },
+              "source": {
+                "type": "object",
+                "description": "图片许可四元组（必须齐全）",
+                "required": ["title", "author", "license", "url"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "author": { "type": "string" },
+                  "license": { "type": "string" },
+                  "url": { "type": "string" }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -100,6 +176,51 @@
       "type": "string",
       "description": "书架一句话简介（可选）"
     },
+    "choiceAgeBands": {
+      "type": "array",
+      "items": { "enum": ["3-4", "4-5", "5-6"] },
+      "description": "声明本故事包已完成哪些年龄段的选项展示差分（3-4 / 4-5 / 5-6）；不代表定稿旁白已分龄"
+    },
+    "narrativeAgeBands": {
+      "type": "array",
+      "items": { "enum": ["3-4", "4-5", "5-6"] },
+      "description": "声明本故事包哪些年龄段的完整旁白叙事已按低龄节奏重写；声明 3-4/4-5 后，从 startScene 出发的路径不得连续超过 2 个纯旁白场景"
+    },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "故事包数据协议版本；缺省=1，出现 v2 字段（takaRig/actorTweens/camera/vfx/lightPulse/codexSpots/book.camera）时必须 ≥2"
+    },
+    "takaRig": {
+      "type": "object",
+      "required": ["energyLamp"],
+      "additionalProperties": false,
+      "properties": {
+        "energyLamp": {
+          "type": "object",
+          "required": ["part"],
+          "additionalProperties": false,
+          "properties": {
+            "part": { "enum": ["eyeRing"] },
+            "tiers": {
+              "type": "object",
+              "required": ["mid", "low"],
+              "additionalProperties": false,
+              "properties": {
+                "mid": { "type": "integer", "minimum": 1, "maximum": 99 },
+                "low": { "type": "integer", "minimum": 1, "maximum": 99 }
+              }
+            },
+            "lowMotion": { "enum": ["pulse", "pulse-tremor"] }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["underwater", "surface"],
+      "description": "故事包默认环境；场景未声明 environment 时继承此值"
+    },
     "ttsAliases": {
       "type": "object",
       "description": "读音别名（可选）：显示文本不动，只改喂给 TTS 的文案，如 {\"757\": \"七五七\"}"
@@ -108,17 +229,82 @@
       "type": "object",
       "description": "绘本模式角色 SVG 注册表（可选）：actor 名 → 相对故事包根的 SVG 路径，如 {\"seagull\": \"characters/seagull.svg\"}"
     },
+    "presentation": {
+      "type": "object",
+      "description": "可选呈现协议：portrait 为竖屏导演轨，landscape 复用同一结构覆盖横屏坐标与演出；无该字段的包完全走原路径。不含本地化文案，译文包无需复制。",
+      "anyOf": [
+        { "required": ["portrait"] },
+        { "required": ["landscape"] }
+      ],
+      "properties": {
+        "portrait": {
+          "type": "object",
+          "required": ["scenes"],
+          "additionalProperties": false,
+          "properties": {
+            "scenes": {
+              "type": "object",
+              "minProperties": 1,
+              "description": "按场景键映射；只允许声明已存在场景",
+              "additionalProperties": { "$ref": "#/definitions/portraitScene" }
+            }
+          }
+        },
+        "landscape": {
+          "type": "object",
+          "required": ["scenes"],
+          "additionalProperties": false,
+          "properties": {
+            "scenes": {
+              "type": "object",
+              "minProperties": 1,
+              "description": "横屏演出与坐标覆写；结构复用 portraitScene，按场景键映射",
+              "additionalProperties": { "$ref": "#/definitions/portraitScene" }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "mechanics": {
       "type": "object",
-      "description": "包级玩法声明表（2026-10-03 组件化）：声明 id → { type: 组件注册名, ...参数 }；场景用 mechanic 字段引用。新玩法 = 这里加一条声明 + 播放器 mechanics/ 注册一个组件 + 校验器补结构检查",
+      "description": "包级玩法声明表（2026-10-03 组件化）：声明 id → { type: 组件注册名, ...参数 }；场景用 mechanic 字段引用。新玩法 = 这里加一条声明 + 播放器 mechanics/ 注册一个组件 + 校验器补结构检查。约定：任何定稿中文文案字段 <field> 可携带兄弟键 <field>Pinyin（同 PinyinAnnotation，逐码点对齐；译文包不携带）。",
       "additionalProperties": {
         "type": "object",
         "required": ["type"],
         "properties": {
-          "station": {"type": "boolean"},
+          "station": { "type": "boolean" },
           "type": {
             "type": "string",
+            "enum": ["collect", "otter-naming", "otter-play", "journey"],
             "description": "组件注册名（apps/player/src/mechanics/registry.ts）；当前已知：collect / otter-naming / otter-play / journey"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["ascent", "whale-ride", "naming", "lamp", "maze", "material", "g", "h", "ripple"],
+            "description": "journey 子类型（ascent/whale-ride）或 otter-play 子类型（naming/lamp/maze/material/g/h/ripple）"
+          },
+          "title": { "type": "string", "description": "journey：玩法标题文案" },
+          "instruction": { "type": "string", "description": "journey：操作引导文案" },
+          "continue": { "type": "string", "description": "journey：继续按钮文案" },
+          "status": { "type": "string", "description": "journey：状态提示文案" },
+          "progressLabel": { "type": "string", "description": "journey：进度提示文案" },
+          "dataFile": { "type": "string", "description": "otter-naming / otter-play：相对故事包根的玩法数据文件路径" },
+          "mapFile": { "type": "string", "description": "otter-naming / otter-play：相对故事包根的地图/点位文件路径" },
+          "assetBase": { "type": "string", "description": "otter-naming / otter-play：相对故事包根的资源目录前缀" },
+          "freeInputNext": { "type": "string", "description": "otter-naming / otter-play：自由输入完成后的跳转目标场景" },
+          "choices": {
+            "type": "array",
+            "description": "otter-naming / otter-play：玩法内建出口选项",
+            "items": {
+              "type": "object",
+              "required": ["text", "next"],
+              "properties": {
+                "text": { "type": "string" },
+                "next": { "type": "string" },
+                "pinyin": { "$ref": "#/definitions/pinyinAnnotation" }
+              }
+            }
           },
           "items": {
             "type": "array",
@@ -133,13 +319,48 @@
                 "x": { "type": "number", "description": "左页内横向位置 %" },
                 "y": { "type": "number", "description": "左页内纵向位置 %" },
                 "size": { "type": "number", "description": "宽度占左页 %（缺省 16）" },
-                "label": { "type": "string", "description": "收集揭晓文案（如「拍打墙壁的猫猫」；收集前显示？？？）" }
+                "label": { "type": "string", "description": "收集揭晓文案（如「拍打墙壁的猫猫」；收集前显示？？？）" },
+                "labelPinyin": {
+                  "$ref": "#/definitions/pinyinAnnotation",
+                  "description": "label 的已审核注音（逐码点对齐；译文包不携带）"
+                },
+                "observe": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "collect 闭环：观察对话列表 [{who, line}]",
+                  "items": {
+                    "type": "object",
+                    "required": ["who", "line"],
+                    "properties": {
+                      "who": { "type": "string" },
+                      "line": { "type": "string" }
+                    }
+                  }
+                },
+                "facts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" },
+                  "description": "collect 闭环：观察到的事实条目"
+                },
+                "tags": {
+                  "type": "object",
+                  "required": ["pool", "correct", "pick"],
+                  "properties": {
+                    "pool": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+                    "correct": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                    "pick": { "type": "integer", "minimum": 1 }
+                  },
+                  "description": "collect 闭环：录入标签题库与正确子集"
+                },
+                "codexId": { "type": "string", "description": "collect 闭环：录入后解锁的 codex.entries[].id" },
+                "meowSfx": { "type": "string", "description": "collect：猫叫彩蛋音效路径（相对 audio/ 目录）" }
               }
             }
           },
           "required": { "type": "integer", "minimum": 1, "description": "collect：集满多少个触发成就/继续" },
-          "achievement": { "type": "string", "description": "collect：录满 required 时解锁的成就 id（须在根 achievements 表）" },
-          "next": { "type": "string", "description": "collect：集满后跳转的目标场景" },
+          "achievement": { "type": "string", "description": "collect / otter-naming / otter-play：完成时解锁的成就 id（须在根 achievements 表）" },
+          "next": { "type": "string", "description": "collect / journey / otter-naming / otter-play：完成后跳转的目标场景" },
           "takaSkin": { "type": "string", "description": "collect：塔卡换装件（loadActor 两级解析：包 characters 注册 > 引擎内置件；缺省不换装，ch04 = pixel-taka）" },
           "bounds": {
             "type": "object",
@@ -162,11 +383,219 @@
             }
           },
           "glass": { "type": "boolean", "description": "collect：禁入区玻璃罩光学处理（缺省不画）" }
+        },
+        "patternProperties": {
+          "^[A-Za-z][A-Za-z0-9]*Pinyin$": {
+            "$ref": "#/definitions/pinyinAnnotation"
+          }
         }
       }
     }
   },
   "definitions": {
+    "pinyinAnnotation": {
+      "type": "object",
+      "description": "拼音标注（2026-10-30 竖屏段落改造 Task 2）：与被注音文案按 Unicode 码点逐个对齐；null = 该字符不注音。reviewed=true 才会渲染；不复制正文、不自动猜拼音。",
+      "required": ["pinyin", "reviewed"],
+      "properties": {
+        "pinyin": { "type": "array", "items": { "type": ["string", "null"] } },
+        "reviewed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "choiceAgeVariant": {
+      "type": "object",
+      "description": "单年龄段选项展示变体：label 必填；spokenText 缺省用 label；icon 缺省用通用选项图标",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "description": "屏幕显示文本" },
+        "spokenText": { "type": "string", "description": "动态 TTS 口播文本；缺省使用 label" },
+        "icon": { "type": "string", "description": "前端静态 SVG 注册表中的图标名" }
+      }
+    },
+    "bookActor": {
+      "type": "object",
+      "description": "场景常驻角色（非交互演出件，2026-09-03）：actor 须在 pack.characters 注册或为引擎内置件",
+      "required": ["actor", "x", "y"],
+      "properties": {
+        "actor": { "type": "string" },
+        "x": { "type": "number", "description": "左页内横向位置 %" },
+        "y": { "type": "number", "description": "左页内纵向位置 %" },
+        "size": { "type": "number", "description": "宽度占左页 %（缺省 20）" },
+        "flip": { "type": "boolean", "description": "水平镜像" },
+        "rotate": { "type": "number", "description": "旋转角（度）" }
+      },
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "description": "镜头演出：zoom / pan / shake + 动画时长；被 portrait/landscape page 与 book 共用，范围必须保持一致",
+      "required": ["durationMs"],
+      "additionalProperties": false,
+      "properties": {
+        "zoom": { "type": "number", "minimum": 0.95, "maximum": 1.32 },
+        "pan": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+        "shake": {
+          "type": "object",
+          "required": ["strength", "times"],
+          "additionalProperties": false,
+          "properties": {
+            "strength": { "enum": ["small"] },
+            "times": { "type": "integer", "minimum": 1, "maximum": 3 }
+          }
+        },
+        "durationMs": { "type": "integer", "minimum": 300, "maximum": 6000 }
+      }
+    },
+    "portraitScene": {
+      "type": "object",
+      "description": "横竖屏共用的演出声明：actors 为本场景角色池；pages 按完整 page id 覆盖演出，landscape 可覆写横屏坐标",
+      "properties": {
+        "actors": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/bookActor" }
+        },
+        "pages": {
+          "type": "object",
+          "description": "完整 page id → 演出覆盖；未声明的页用缺省语义（show=[]、taka=[50,55,0]、takaSize=38、无 effect）",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "taka": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "number" },
+                "description": "塔卡位姿 [x, y, tilt]：中心点 % 坐标（0..100）+ 旋转角（度，-180..180）；缺省 [50,55,0]"
+              },
+              "takaSize": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "description": "塔卡宽度占画布 %（(0,100]；缺省 38）。近景登场页用它推近镜头，高度上限随比例等比放宽"
+              },
+              "effect": {
+                "enum": ["sleeping", "cleaning", "greeting"],
+                "description": "页面演出态（缺省无）：sleeping/cleaning 为常驻姿态；greeting 为一次性登场（近景柔光 + 轻歪头/眨眼，翻页即退场）"
+              },
+              "show": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "本页可见 actor 名（必须在本场景 actors 里声明过）；缺省 []"
+              },
+              "actorTweens": {
+                "type": "object",
+                "description": "v2 页面 actor 位移动画：键为 name 或 name#index；index 用于同名 actor 消歧",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["from", "ease", "durationMs"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+                    "to": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+                    "ease": { "enum": ["glide", "ease-out", "soft-bounce"] },
+                    "durationMs": { "type": "integer", "minimum": 200, "maximum": 1500 }
+                  }
+                }
+              },
+              "actorPoses": {
+                "type": "object",
+                "description": "v2 页面 actor 位姿覆写：键为 name 或 name#index；仅覆盖本页 x/y/rotate",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "rotate": { "type": "number", "minimum": -180, "maximum": 180 }
+                  }
+                }
+              },
+              "camera": {
+                "$ref": "#/definitions/camera",
+                "description": "v2 页面镜头演出（缺省无）"
+              },
+              "vfx": {
+                "type": "array",
+                "maxItems": 2,
+                "description": "v2 页面粒子/氛围特效，最多 2 条",
+                "items": {
+                  "type": "object",
+                  "required": ["kind", "durationMs", "density"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": { "enum": ["wind-streaks", "bubbles", "splash-drops", "spark-low"] },
+                    "at": { "type": "object", "additionalProperties": false, "properties": { "cue": { "type": "string" } } },
+                    "durationMs": { "type": "integer", "minimum": 400, "maximum": 4000 },
+                    "density": { "enum": ["low", "mid"] }
+                  }
+                }
+              },
+              "lightPulse": {
+                "type": "object",
+                "required": ["target", "count", "intervalMs", "color"],
+                "additionalProperties": false,
+                "properties": {
+                  "target": { "enum": ["eye"] },
+                  "count": { "type": "integer", "minimum": 1, "maximum": 3 },
+                  "intervalMs": { "type": "integer", "minimum": 350 },
+                  "color": { "enum": ["warm", "amber", "warn"] },
+                  "at": { "type": "object", "additionalProperties": false, "properties": { "cue": { "type": "string" } } }
+                }
+              },
+              "stageCue": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "可选页面拼贴演出。缺席等于今天的页。不进入 v2 字段门。",
+                "properties": {
+                  "bgPreset": { "enum": ["undersea_collage_v1"] },
+                  "activeProps": {
+                    "type": "array",
+                    "items": { "type": "string", "minLength": 1 }
+                  },
+                  "camera": { "enum": ["zoom_in_soft"] },
+                  "allowedActs": {
+                    "type": "array",
+                    "items": { "enum": ["nod", "blink_warm", "prop_wiggle"] }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "codexSpots": {
+          "type": "array",
+          "description": "v2 场景级记忆库高亮热点",
+          "items": {
+            "type": "object",
+            "required": ["entry", "actor"],
+            "additionalProperties": false,
+            "properties": {
+              "entry": { "type": "string" },
+              "actor": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "required": ["x", "y", "size"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "size": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+                    }
+                  }
+                ]
+              },
+              "pages": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "scene": {
       "type": "object",
       "required": [
@@ -188,6 +617,7 @@
               },
               "kind": {
                 "enum": [
+                  "taka",
                   "clean",
                   "wave",
                   "recording",
@@ -219,6 +649,39 @@
               },
               "far": {
                 "type": "boolean"
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^actor:[a-zA-Z0-9_-]+$",
+                "description": "ActorLayer 的实际角色边界；默认不生成第二份可见角色"
+              },
+              "gesture": {
+                "enum": ["tap", "drag", "wipe"]
+              },
+              "advance": {
+                "enum": ["explore", "task"],
+                "description": "explore 不阻塞阅读；task 等待完成或明确辅助操作"
+              },
+              "armContact": {
+                "type": "object",
+                "required": ["actor", "target", "sourcePart", "shoulder", "tip", "response"],
+                "additionalProperties": false,
+                "properties": {
+                  "actor": { "type": "string", "minLength": 1 },
+                  "sourcePart": { "type": "string", "minLength": 1 },
+                  "target": { "$ref": "#/$defs/armPoint" },
+                  "shoulder": { "$ref": "#/$defs/armPoint" },
+                  "tip": { "$ref": "#/$defs/armPoint" },
+                  "response": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "completion": {
+                "type": "object",
+                "properties": {
+                  "coverage": { "type": "number", "minimum": 0.1, "maximum": 1 },
+                  "radius": { "type": "number", "minimum": 4, "maximum": 64 }
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false
@@ -256,7 +719,29 @@
         },
         "text": {
           "type": "string",
-          "description": "内置定稿正文；ai 场景作为回退文案"
+          "description": "内置定稿正文"
+        },
+        "codex": {
+          "type": "array",
+          "description": "场景内词条高亮标注：word 必须出现在场景 text 中",
+          "items": {
+            "type": "object",
+            "required": ["entry", "word"],
+            "properties": {
+              "entry": { "type": "string" },
+              "word": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["underwater", "surface"],
+          "description": "场景环境，独立于单页演出；场景声明优先，未声明时继承故事包顶层 environment"
+        },
+        "whaleHealed": {
+          "type": "boolean",
+          "description": "鲸鱼伤愈：隐藏 whale.svg 的 .wh-wound 伤口划痕（敷伤之后的场景声明 true）"
         },
         "background": {
           "type": "string",
@@ -295,22 +780,103 @@
         },
         "ai": {
           "type": "boolean",
-          "description": "中段场景标记：自由输入时允许现场生成（v1 内置路径不调 LLM）"
+          "deprecated": true,
+          "description": "历史遗留字段，已废弃，新故事不要写；选项 C 由 freeInput + beats 决定"
         },
         "beats": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "AI 填空的剧情要点；ai=true 时必填"
+          "description": "AI 填空的剧情要点；freeInput=true 时必填"
+        },
+        "verticalPages": {
+          "type": "array",
+          "minItems": 1,
+          "description": "竖屏正文分页，与生成用 beats 独立；按原文顺序无损拼接",
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "pinyin", "reviewed"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "text": { "type": "string", "minLength": 1 },
+              "pinyin": { "type": "array", "items": { "type": ["string", "null"] } },
+              "reviewed": { "type": "boolean" },
+              "silent": { "type": "boolean" },
+              "dwellMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000,
+                "description": "本页尾停毫秒（缺省用阅读器全局值）：风声/沉默/关机等需要更久停留的页单独配置"
+              },
+              "stream": {
+                "type": "array",
+                "minItems": 1,
+                "description": "已审核逐句音频映射：end 按本页 Unicode 码点累计，末项必须覆盖全文；不复制正文/拼音",
+                "items": {
+                  "type": "object",
+                  "required": ["end"],
+                  "properties": {
+                    "end": { "type": "integer", "minimum": 1 },
+                    "silent": { "type": "boolean" },
+                    "cues": { "$ref": "#/definitions/scene/properties/verticalPages/items/properties/cues" }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "cues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "kind", "file", "who", "text"],
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "kind": { "const": "static" },
+                    "file": { "type": "string", "minLength": 1 },
+                    "who": { "type": "string", "minLength": 1 },
+                    "text": { "type": "string", "minLength": 1 }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "present_characters": {
+          "type": "array",
+          "description": "本幕允许出现或发言的角色白名单；其他角色一律不得出现",
+          "items": { "type": "string", "minItems": 1 }
+        },
+        "primarySpeaker": {
+          "type": "string",
+          "description": "自由对话的主回应角色；该角色先开口并主导回应，塔卡仅作简短动作呼应"
         },
         "freeInput": {
           "type": "boolean",
           "description": "是否提供选项 C 自由输入"
         },
+        "choiceRouting": {
+          "type": "boolean",
+          "description": "多分支自由输入按孩子原话精确匹配预设选项推进；stay/back 仍优先，未命中时走全局意图规则"
+        },
         "freeInputNext": {
           "type": "string",
           "description": "自由输入（选项 C）生成后的跳转目标场景；优先于 choices[0].next / scene.next。第四章用于「自由输入统跳 E」"
+        },
+        "freeInputAchievement": {
+          "type": "string",
+          "description": "自由输入成功生成时触发的事件成就 id（须对应 achievements[].unlockEvent = \"free-input-success\"）"
+        },
+        "intentNext": {
+          "type": "object",
+          "description": "按孩子意图路由自由输入（阻塞-1，2026-11-14）：go 走声明的目标场景；stay 恒为 @stay（回应后留本场景重给原选项）；back 恒为 @exit（接 P0-1 退出链路）。未声明的意图用默认规则（go=原默认目标，stay/ask/feel/care/other=@stay，back=@exit）",
+          "additionalProperties": false,
+          "properties": {
+            "stay": { "type": "string", "const": "@stay", "description": "意图 stay 的去向；只能 @stay（塔卡照孩子的意思停下）" },
+            "go": { "type": "string", "description": "意图 go 的目标场景键；必须是本包存在的场景" },
+            "back": { "type": "string", "const": "@exit", "description": "意图 back 的去向；只能 @exit（回书架，保留断点）" }
+          }
         },
         "isSpecialListen": {
           "type": "boolean",
@@ -319,6 +885,10 @@
         "listenLabel": {
           "type": "string",
           "description": "isSpecialListen 场景聆听条结束按钮文案（不含省略号，引擎展示时补）；渲染为该场景的选项音频"
+        },
+        "listenLabelPinyin": {
+          "$ref": "#/definitions/pinyinAnnotation",
+          "description": "listenLabel 的已审核注音（与 listenLabel 逐码点对齐；译文包不携带）"
         },
         "next": {
           "type": "string",
@@ -338,6 +908,24 @@
               },
               "next": {
                 "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "description": "自由输入预设分支的同义匹配词；仅 choiceRouting=true 时使用",
+                "items": { "type": "string", "minItems": 1 }
+              },
+              "pinyin": {
+                "$ref": "#/definitions/pinyinAnnotation",
+                "description": "选项文案 text 的已审核注音（逐码点对齐；译文包不携带）"
+              },
+              "ageVariants": {
+                "type": "object",
+                "description": "分龄选项展示变体：只覆盖 label/spokenText/icon，不覆盖 next；5-6 永远使用原 text",
+                "additionalProperties": false,
+                "properties": {
+                  "3-4": { "$ref": "#/definitions/choiceAgeVariant" },
+                  "4-5": { "$ref": "#/definitions/choiceAgeVariant" }
+                }
               }
             }
           }
@@ -345,6 +933,10 @@
         "ending": {
           "type": "boolean",
           "description": "结局标记（不动电量版）：会话收尾 + 回到书架；setBattery 场景天然是结局"
+        },
+        "restPoint": {
+          "type": "boolean",
+          "description": "低龄自然停点：本次有效游玩超过参考时长后，到达此场景时提议继续或明天再来；5-6 不启用"
         },
         "voiceOverrides": {
           "type": "object",
@@ -373,6 +965,49 @@
           "type": "string",
           "description": "玩法声明引用（2026-10-03 组件化）：指向顶层 mechanics 表的声明 id（如第四章收集「farm-collect」）。带 mechanic 的场景由玩法组件接管整页，不应有 choices；声明缺失或类型未注册时引擎 fail-soft 退化普通书页"
         },
+        "preSequence": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "可选序章前奏。缺席等于没有前奏。顺序固定为三点点亮，然后四格切图。不含文案，不进入格式版本门。",
+          "items": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "preset", "targets"],
+              "properties": {
+                "type": { "const": "interactive_light_up" },
+                "preset": { "const": "undersea_dark_v1" },
+                "targets": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "x", "y", "act"],
+                    "properties": {
+                      "id": { "type": "string", "minLength": 1 },
+                      "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "act": { "enum": ["shrink", "bubbles", "peek"] }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "sequence", "count"],
+              "properties": {
+                "type": { "const": "comic_panels" },
+                "sequence": { "const": "cg_stars_and_old_bot" },
+                "count": { "const": 4 }
+              }
+            }
+          ]
+        },
         "book": {
           "type": "object",
           "description": "横屏绘本模式构图（可选；缺省 = background 作左页画面 + 塔卡默认位 + 选项全退化气泡按钮）",
@@ -380,6 +1015,10 @@
             "art": {
               "type": "string",
               "description": "左页画面（相对故事包根）；缺省用 scene.background"
+            },
+            "artFade": {
+              "type": "boolean",
+              "description": "仅游戏舞台：原画四边渐隐，露出同图的模糊延展；缺省关闭，不影响阅读页"
             },
             "taka": {
               "type": "object",
@@ -398,19 +1037,11 @@
             "actors": {
               "type": "array",
               "description": "场景常驻角色（非交互演出件，2026-09-03）：随场景渲染即出现在左页画面；actor 须在 pack.characters 注册或为内置件（light/coral/deep/shell/sun/waves/screen/green/door）",
-              "items": {
-                "type": "object",
-                "required": ["actor", "x", "y"],
-                "properties": {
-                  "actor": { "type": "string" },
-                  "x": { "type": "number", "description": "左页内横向位置 %" },
-                  "y": { "type": "number", "description": "左页内纵向位置 %" },
-                  "size": { "type": "number", "description": "宽度占左页 %（缺省 20）" },
-                  "flip": { "type": "boolean", "description": "水平镜像" },
-                  "rotate": { "type": "number", "description": "旋转角（度）" }
-                },
-                "additionalProperties": false
-              }
+              "items": { "$ref": "#/definitions/bookActor" }
+            },
+            "camera": {
+              "$ref": "#/definitions/camera",
+              "description": "v2 横屏绘本显式镜头；没有该字段完全向后兼容，由引擎按场景语义推导"
             },
             "hotspots": {
               "type": "array",
@@ -419,11 +1050,23 @@
                 "type": "object",
                 "required": ["choice", "actor", "x", "y"],
                 "properties": {
+                  "artTarget": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["x", "y", "width", "height"],
+                    "properties": {
+                      "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+                      "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+                    }
+                  },
                   "choice": { "type": "integer", "minimum": 0 },
                   "actor": { "type": "string" },
                   "x": { "type": "number", "description": "左页内横向位置 %" },
                   "y": { "type": "number", "description": "左页内纵向位置 %" },
-                  "size": { "type": "number", "description": "宽度占左页 %（缺省 14）" }
+                  "size": { "type": "number", "description": "宽度占左页 %（缺省 14）" },
+                  "flip": { "type": "boolean", "description": "水平镜像（与 bookActor.flip 同义）" }
                 }
               }
             }

@@ -69,7 +69,7 @@
   "choices": {
    "file": "start/choices.mp3",
    "who": "narrator",
-   "text": "你选。A. 游上去看看。B. 继续清理珊瑚。或者，说说你的想法。"
+   "text": "你选。游上去看看。继续清理珊瑚。或者，说说你的想法。"
   }
  },
  "clean_branch": {
@@ -93,7 +93,7 @@
   "choices": {
    "file": "clean_branch/choices.mp3",
    "who": "narrator",
-   "text": "A. 闭上眼睛睡觉。或者，说说你的想法。"
+   "text": "闭上眼睛睡觉。或者，说说你的想法。"
   }
  },
  "dream": {
@@ -196,7 +196,7 @@
   "choices": {
    "file": "surface/choices.mp3",
    "who": "narrator",
-   "text": "你选。A. 问风声：你从哪里来？。B. 只是听。或者，说说你的想法。"
+   "text": "你选。问风声：你从哪里来？。只是听。或者，说说你的想法。"
   }
  },
  "ask_wind": {
@@ -318,7 +318,7 @@
   "choices": {
    "file": "climax/choices.mp3",
    "who": "narrator",
-   "text": "你选。A. 回海底充电。B. 再听一分钟。"
+   "text": "你选。回海底充电。再听一分钟。"
   }
  },
  "ending_a": {

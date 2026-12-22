@@ -2,12 +2,11 @@
 body:not(.book-mode) #dialog{background:var(--paper);background-image:radial-gradient(color-mix(in srgb,var(--paper-ink) 1.5%,transparent) .7px,transparent .8px);background-size:4px 4px;color:var(--paper-ink);border:1px solid color-mix(in srgb,var(--paper-line) 65%,transparent);border-radius:20px;box-shadow:0 14px 40px #07151f25;backdrop-filter:none;-webkit-backdrop-filter:none;padding:22px var(--space-24);font-family:var(--font-reader)}
 body:not(.book-mode) #speaker-label{color:var(--paper-muted);font:12px var(--font-shell);letter-spacing:.13em;padding:0 0 13px;margin-bottom:13px;border-bottom:1px solid color-mix(in srgb,var(--paper-line) 50%,transparent)}
 body:not(.book-mode) #story-text{color:var(--paper-ink);font:17px/2 var(--font-reader);font-style:normal;letter-spacing:.03em;scrollbar-color:var(--paper-line) transparent}
-body:not(.book-mode) #story-text .codex-link{color:var(--gold);border-bottom-color:var(--gold)}
+body:not(.book-mode) #story-text .codex-link{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 body:not(.book-mode) #choices{gap:var(--space-10)}
 body:not(.book-mode) #choices .choice-btn{min-height:48px;background:var(--surface);border:1px solid var(--paper-line);border-radius:13px;box-shadow:0 3px 10px color-mix(in srgb,var(--paper-ink) 6%,transparent);color:var(--paper-ink);font:15px/1.65 var(--font-reader);padding:var(--space-10) var(--space-16);letter-spacing:.02em}
 body:not(.book-mode) #choices .choice-btn:hover{background:color-mix(in srgb,var(--surface) 90%,var(--gold));border-color:var(--gold);transform:none}
 body:not(.book-mode) #choices .choice-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-body:not(.book-mode):has(#mic-fab.recording) #choices .voice-chip{color:var(--gold);border-color:var(--gold);background:var(--panel-tint)}
 body:not(.book-mode) .choice-input{background:color-mix(in srgb,var(--surface) 65%,var(--paper));border:1px solid var(--paper-line);border-radius:13px;min-height:52px;padding:var(--space-4) 5px var(--space-4) 15px;box-shadow:none;color:var(--paper-ink)}
 body:not(.book-mode) .choice-input:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 15%,transparent)}
 body:not(.book-mode) .choice-input input{color:var(--paper-ink);font:16px var(--font-reader)}
@@ -24,7 +23,6 @@ body:not(.book-mode) .mic-guide-bubble::after{border-top-color:var(--paper-line)
 body:not(.book-mode) .mic-guide-bubble .mgb-sub{color:var(--paper-muted)}
 body:not(.book-mode) .mic-guide-bubble.guide-inline{position:static;max-width:none;width:100%;box-sizing:border-box;pointer-events:none;margin:2px 0;background:var(--surface);box-shadow:none;padding:var(--space-12) var(--space-16)}
 body:not(.book-mode) .mic-guide-bubble.guide-inline::after{display:none}
-body:not(.book-mode) .mic-guide-bubble.guide-inline .mgb-anim{display:none}
 .rotate-hint .rh-card{background:var(--paper);color:var(--paper-ink);border-color:var(--paper-line);font-family:var(--font-reader)}
 @media(orientation:portrait){
  body:not(.book-mode):not(.on-gate):not(.on-shelf){background:var(--sea);overflow-x:hidden}
@@ -38,9 +36,6 @@ body:not(.book-mode) .mic-guide-bubble.guide-inline .mgb-anim{display:none}
  body:not(.book-mode) #dialog{margin-top:0;padding:22px 21px;width:100%;height:auto}
  body:not(.book-mode) #story-text{flex:none;max-height:none;overflow-y:visible;line-height:2.1}
  body:not(.book-mode) #choices{position:static;min-width:0;width:100%;margin-top:var(--space-20)}
- :is([data-theme=dark-forest],[data-theme=forest-light]) body:not(.book-mode):not(.on-gate):not(.on-shelf) .bg-shade{background:#e2ebe63d}
- :is([data-theme=dark-forest],[data-theme=forest-light]) body:not(.book-mode):not(.on-gate):not(.on-shelf) .bg-layer{filter:brightness(.9) saturate(.65)}
- :is([data-theme=dark-forest],[data-theme=forest-light]) body:not(.book-mode):not(.on-gate):not(.on-shelf) .bg-layer.show{opacity:.5}
 }
 
 .rotate-hint .rh-text{color:var(--paper-ink);font-family:var(--font-reader)}
@@ -52,7 +47,7 @@ body:not(.book-mode) .mic-guide-bubble.guide-inline .mgb-anim{display:none}
 @media(pointer:coarse) and (orientation:landscape){
  body:not(.book-mode):not(.on-gate):not(.on-shelf){overflow-y:auto}
  body:not(.book-mode) #stage{display:flex;flex-direction:column;align-items:center;height:auto;min-height:100dvh;padding:68px var(--space-16) var(--space-32)}
- body:not(.book-mode) .taka-figure{position:static;order:1;margin:0 0 var(--space-16)}
+ body:not(.book-mode) .taka-figure{position:relative;order:1;margin:0 0 var(--space-16)}
  body:not(.book-mode) .taka-figure svg{height:160px}
  body:not(.book-mode) #dialog{position:static;order:2;width:100%;height:auto;margin:0}
  body:not(.book-mode) #story-text{flex:none;max-height:none;overflow-y:visible}
@@ -62,4 +57,246 @@ body:not(.book-mode) .mic-guide-bubble.guide-inline .mgb-anim{display:none}
 @media(pointer:coarse) and (max-height:500px){
  body.book-mode .hotspot{min-height:44px;min-width:0;max-width:calc(100% - 16px);width:max-content;padding:var(--space-6) var(--space-8);gap:var(--space-6)}
  body.book-mode .hotspot .actor{width:26px;flex-basis:26px}
+}
+
+/* Shared portrait stage. Theme changes replace materials only; dimensions and
+   hit regions are identical in every skin. Story atmosphere remains scene-owned.
+   The reading layer is an old radio: molded shell, inset caption window, physical
+   keys. Materials come from the portrait contract in tokens.css (--pr-* chrome,
+   --radio-* deck), so no skin is spelled out here. */
+body.portrait-reader:not(.book-mode){overflow:hidden}
+body.portrait-reader:not(.book-mode) #stage{display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:0;width:100%;max-width:none;height:100dvh;min-height:100svh;margin:0;position:relative;isolation:isolate;overflow:hidden;background:var(--sea)}
+body.portrait-reader .bg-layer,body.portrait-reader .bg-shade{visibility:hidden}
+body.portrait-reader:not(.book-mode) .portrait-art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;background:var(--sea)}
+.portrait-camera{position:absolute;inset:0;transform-origin:50% 50%;pointer-events:none}
+.portrait-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease-in-out,filter .35s ease}
+.portrait-bg.show{opacity:1}
+.portrait-art::after{content:'';position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(0deg,#0612213d,transparent 30%)}
+body.portrait-reader .portrait-characters{position:absolute;left:0;right:0;top:calc(100px + env(safe-area-inset-top,0px));bottom:max(220px,calc(var(--portrait-sheet-height,200px) + 42px + env(safe-area-inset-bottom,0px)));z-index:4;overflow:hidden;pointer-events:none}
+body.portrait-reader:not(.book-mode) .portrait-art .taka-figure{position:absolute;margin:0;width:38%;height:auto;z-index:4;animation:none;box-shadow:none;border-radius:0;pointer-events:none;transition:left .32s ease,top .32s ease,transform .32s ease}
+body.portrait-reader:not(.book-mode) .portrait-art .taka-figure svg{width:100%;height:auto;max-height:none;animation:portrait-float 5s ease-in-out infinite;filter:drop-shadow(0 8px 16px #001e3c66)}
+.portrait-actor{position:absolute;z-index:3;display:none;width:25%;pointer-events:none}
+.portrait-actor[data-visible="true"]{display:block}
+.portrait-actor svg{display:block;width:100%;height:auto}
+#taka-figure[data-stage-light-pulse="warm"] .eyeGlow{fill:#ffd54a}
+#taka-figure[data-stage-light-pulse="amber"] .eyeGlow{fill:#f0c33c}
+#taka-figure[data-stage-light-pulse="warn"] .eyeGlow{fill:#c77b1e}
+body.portrait-reader .portrait-art .vn-touch-host{position:absolute!important;left:0;right:0;top:calc(88px + env(safe-area-inset-top,0px));bottom:calc(var(--portrait-sheet-height,200px) + 42px + env(safe-area-inset-bottom,0px));height:auto;width:100%;z-index:10;pointer-events:none}
+body.portrait-reader #stage>.vn-touch-host{z-index:10}
+/* 底部外壳：与顶栏共用同一块「乳白/主题双包边软胶」——外 2px 环 + 1px 暖炭描边 +
+   内侧压印线 + 模压内缝 + 轻纸纹，配上旧仪器的轻微不齐圆角；底色走 --pr-panel-fill，
+   透明度滑块照旧生效，正文/拼音/按键本身不随透明度变淡。 */
+body.portrait-reader:not(.book-mode) #reader-sheet{position:relative;z-index:9;display:flex;flex-direction:column;flex:none;box-sizing:border-box;width:calc(100% - 24px);max-height:calc(100svh - 180px - env(safe-area-inset-bottom,0px));min-height:0;height:auto;margin:0 12px calc(16px + env(safe-area-inset-bottom,0px));padding:12px 16px 10px;border:1px solid var(--pr-chrome-line);border-radius:20px 17px 21px 18px;background:var(--pr-panel-fill);background-image:var(--pr-chrome-sheen);box-shadow:0 0 0 2px var(--pr-chrome-rim),0 1px 0 3px var(--radio-outer-soft),0 8px 20px rgba(0,15,30,.25),0 9px 18px #05162459,0 22px 44px #04101c38,inset 0 0 0 1px var(--pr-chrome-hair),inset 0 1px 0 var(--radio-inner-highlight);color:var(--pr-chrome-ink);backdrop-filter:blur(5px) saturate(.94);-webkit-backdrop-filter:blur(5px) saturate(.94)}
+/* 轻纹理与模压内缝只画在机身底面上：z-index:-1 落在外壳背景之上、所有内容之下，
+   玩法面板与说明文字不会被纹理洗淡；collect 收起态高度为 0，直接不画。 */
+body.portrait-reader:not(.book-mode) #reader-sheet::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--radio-texture)}
+body.portrait-reader:not(.book-mode) #reader-sheet::after{content:'';position:absolute;inset:4px;z-index:-1;border-radius:15px 13px 16px 14px;pointer-events:none;box-shadow:var(--radio-seam)}
+body.portrait-reader:not(.book-mode) #reader-sheet.collect-mode::before,body.portrait-reader:not(.book-mode) #reader-sheet.collect-mode::after{display:none}
+/* 分页阅读盘面：字幕窗与实体键按宣传片间距排布（8/12/9 内距、7px 缝、48px 键列）。 */
+body.portrait-reader.vertical-pages:not(.book-mode) #reader-sheet{padding:8px 12px 9px;gap:7px}
+body.portrait-reader:not(.book-mode) #dialog,body.portrait-reader #speaker-label{display:none}
+body.portrait-reader:not(.book-mode) #book-stage{display:none!important}
+/* 旧 .portrait-mechanic-canvas 安全区已退役（2026-11-07 全屏舞台改造）：玩法统一挂全屏 #game-shell，
+   竖屏画幅与 HUD 避让由 game-shell 的画幅几何负责。 */
+body.portrait-reader #reader-sheet.collect-mode:has(#story-text:empty):has(#choices:empty){padding:0;border:0;box-shadow:none;height:0;margin-bottom:0;background:none}
+body.portrait-reader #reader-sheet .otter-panel{padding:0;min-height:0;background:transparent;gap:8px;color:var(--ui-text)}
+body.portrait-reader #reader-sheet .otter-caption{max-height:18svh;overflow:auto;min-height:0;font-size:17px}
+body.portrait-reader #reader-sheet .otter-maze-hud{position:static;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+body.portrait-reader #reader-sheet .otter-maze-hud>*{position:static;max-width:none;min-height:0;margin:0}
+/* 内嵌字幕窗：窗面是主题自己的暖纸/深玻璃，1px 窗框 + 内压阴影做出嵌进机身的深度。
+   窗框改用 inset 环而不是 border——逐句流那块固定 80px 的窗口因此不会被边框吃掉
+   2px 内容高度（行盒仍是一行 40px）。 */
+body.portrait-reader #story-text{flex:0 1 auto;min-height:0;margin:0;padding:10px 12px 12px;font-family:'Kaiti','STKaiti','KaiTi',var(--font-reader);font-size:clamp(22px,5.6vw,24px);font-weight:600;line-height:2.35;letter-spacing:.03em;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;text-align:center;color:var(--radio-ink);background:var(--radio-window);border:0;border-radius:12px 11px 13px 12px;box-shadow:inset 0 0 0 1px var(--radio-window-line),var(--radio-window-shadow);scrollbar-width:thin;scrollbar-color:var(--radio-window-line) transparent}
+body.portrait-reader #story-text:empty{display:none}
+body.portrait-reader ruby{ruby-position:over}
+body.portrait-reader rt{font-family:var(--font-shell);font-size:max(11px,.5em);font-weight:400;line-height:1;letter-spacing:0;white-space:nowrap;color:var(--radio-muted)}
+body.portrait-reader:not(.book-mode) #choices{display:flex;flex-flow:row wrap;position:static;gap:8px;margin:0;min-width:0;width:100%}
+/* 选项是嵌在机身上的纸标签：同一扇窗面 + 窗框，比实体键轻，仍能被一眼认出可点。 */
+body.portrait-reader:not(.book-mode) #choices .choice-btn{flex:1 1 auto;min-width:44px;min-height:56px;width:auto;padding:10px 14px;border:1px solid var(--radio-window-line);border-radius:14px;background:var(--radio-window);box-shadow:var(--radio-window-shadow);color:var(--radio-ink);font-size:16px;line-height:1.75;text-shadow:none;transition:border-color .12s,translate .12s,filter .12s}
+body.portrait-reader:not(.book-mode) #choices .choice-btn:hover{border-color:var(--radio-accent);color:var(--radio-ink);filter:brightness(1.03);transform:none}
+body.portrait-reader #choices .choice-btn:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px color-mix(in srgb,var(--radio-ink) 26%,transparent)}
+body.portrait-reader #choices .choice-btn:disabled{color:var(--radio-muted);opacity:.55;cursor:default}
+body.portrait-reader #choices .choice-btn:focus-visible{outline:2px solid var(--radio-focus);outline-offset:3px}
+body.portrait-reader #choices .choice-btn rt{font-size:11px}
+body.portrait-reader:not(.book-mode) #choices .choice-input{flex:1 1 100%;background:var(--radio-window);color:var(--radio-ink);border:1px solid var(--radio-window-line);min-height:56px}
+body.portrait-reader .choice-input input{color:var(--radio-ink)}
+body.portrait-reader .choice-input input::placeholder{color:var(--radio-muted)}
+body.portrait-reader .choice-input:focus-within{border-color:var(--radio-focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--radio-focus) 22%,transparent)}
+body.portrait-reader:has(.choice-input input:focus) #reader-sheet{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+body.portrait-reader .choice-input button{background:var(--radio-key);color:var(--radio-key-ink);border-color:var(--radio-key-line)}
+body.portrait-reader .choice-input button:hover,body.portrait-reader .choice-input button.recording{color:var(--radio-accent);border-color:var(--radio-accent)}
+body.portrait-reader #stage>.hud,body.portrait-reader #exit-to-shelf{z-index:15}
+/* 顶部返回/设置/电量：两块双包边胶囊——2px 乳白（主题）外环 + 1px 暖炭描边 + 内侧压印线
+   + 深海投影，与底部外壳同一块软胶。外环用 box-shadow 画在 border 之外，命中几何不变。 */
+body.portrait-reader:not(.book-mode) .hud,body.portrait-reader:not(.book-mode) #reader-back{background:var(--pr-panel-fill);background-image:var(--pr-chrome-sheen);border:1px solid var(--pr-chrome-outline);border-radius:16px 17px 15px 18px;box-shadow:0 0 0 2px var(--pr-chrome-rim),0 1px 0 3px var(--radio-outer-soft),var(--pr-chrome-cast),inset 0 0 0 1px var(--pr-chrome-seam),inset 0 1px 0 var(--radio-inner-highlight),0 2px 6px rgba(3,18,32,.2);backdrop-filter:blur(7px) saturate(1.04);-webkit-backdrop-filter:blur(7px) saturate(1.04);color:var(--pr-chrome-ink);min-height:44px}
+body.portrait-reader:not(.book-mode) #stage>.hud{color:var(--pr-chrome-ink);padding:0 10px 0 6px}
+body.portrait-reader:not(.book-mode) #reader-back{opacity:1;padding:0 14px}
+body.portrait-reader:not(.book-mode) #stage #settings-btn{opacity:1;color:var(--pr-chrome-ink)}
+body.portrait-reader:not(.book-mode) .hud .lang-toggle{color:var(--pr-chrome-ink);border-color:var(--pr-chrome-outline)}
+body.portrait-reader:not(.book-mode) #reader-back:hover,body.portrait-reader:not(.book-mode) #stage #settings-btn:hover,body.portrait-reader:not(.book-mode) .hud .lang-toggle:hover{color:var(--radio-accent);border-color:var(--radio-accent)}
+body.portrait-reader #reader-back:focus-visible,body.portrait-reader #settings-btn:focus-visible{outline:2px solid var(--radio-focus);outline-offset:4px}
+/* body 级全局退出在竖屏阅读器里沿用原 #reader-back 的软胶胶囊外观 */
+body.portrait-reader:not(.book-mode) #exit-to-shelf{top:calc(12px + env(safe-area-inset-top,0px));left:16px;background:var(--pr-panel-fill);background-image:var(--pr-chrome-sheen);border:1px solid var(--pr-chrome-outline);border-radius:16px 17px 15px 18px;box-shadow:0 0 0 2px var(--pr-chrome-rim),0 1px 0 3px var(--radio-outer-soft),var(--pr-chrome-cast),inset 0 0 0 1px var(--pr-chrome-seam),inset 0 1px 0 var(--radio-inner-highlight),0 2px 6px rgba(3,18,32,.2);backdrop-filter:blur(7px) saturate(1.04);-webkit-backdrop-filter:blur(7px) saturate(1.04);color:var(--pr-chrome-ink);padding:0 14px;opacity:1}
+body.portrait-reader:not(.book-mode) #exit-to-shelf:hover{color:var(--radio-accent);border-color:var(--radio-accent)}
+body.portrait-reader #exit-to-shelf:focus-visible{outline:2px solid var(--radio-focus);outline-offset:4px}
+body.portrait-reader #stage>.hud .core-ico{width:31px;height:31px}
+body.portrait-reader[data-taka-energy-lamp="1"] #stage>.hud .core-ico{width:26px;height:26px}
+body.portrait-reader .hud #battery-text{font-size:13px;letter-spacing:.05em}
+body.reader-paused .portrait-art *,body.reader-held .portrait-art *{animation-play-state:paused!important}
+
+/* Media-driven radio display: current utterance plus one inert preview. */
+.vh-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body.portrait-reader.vertical-pages #story-text.stream-viewport{display:block;position:relative;box-sizing:border-box;height:80px;min-height:80px;max-height:80px;padding:0;overflow:hidden;scrollbar-width:none;font-size:22px;line-height:28px;text-align:center}
+.stream-viewport::-webkit-scrollbar{display:none}
+.stream-viewport .stream-sentence{position:absolute;inset:0 0 auto;height:40px;overflow:hidden;color:var(--radio-ink);opacity:1;transform:translateY(0);transition:transform .4s ease-out,opacity .4s ease-out}
+.stream-viewport .stream-current{overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.stream-viewport .stream-current::-webkit-scrollbar{display:none}
+body.portrait-reader #story-text .stream-track{position:relative;display:inline-block;width:max-content;min-width:100%;box-sizing:border-box;height:40px;margin:0;padding:2px 8px 0;white-space:nowrap;overflow-wrap:normal;line-height:28px;text-align:center;transition:transform .12s linear}
+.stream-viewport .stream-preview{top:40px;opacity:.65;pointer-events:none}
+.stream-viewport .stream-enter{opacity:0;transform:translateY(20px)}
+.stream-viewport .stream-outgoing{pointer-events:none}
+.stream-viewport .stream-outgoing.stream-exit{opacity:0;transform:translateY(-20px)}
+.stream-viewport .stream-char{color:var(--subtitle-unread);transition:color .12s linear}
+.stream-viewport .stream-char.stream-read{color:var(--subtitle-active)}
+.stream-viewport .stream-track .stream-char.stream-space{white-space:pre}
+/* AI narrative chunk（自由输入，unit 带 dynamicCues）：一个 chunk = 旁白＋完整话轮，
+   可能长到几百字。固定 80px 单行横向跟读会把它挤成一行、只露出开头，所以这类 unit
+   改成多行换行窗口：窗口随内容长高、封顶交给 sheet 的 max-height（超出时窗口自己纵向
+   滚动，全部字符都可达），横向不再滚动。中文按字符换行、英文按单词换行（空格 span
+   保留白空格，仍是合法断点）。静态故事包与 chunk=0 旧逐句路径不带 dynamicCues，
+   继续走上面的 80px 单行横向跟读 + preview。 */
+body.portrait-reader.vertical-pages #story-text.stream-viewport.stream-chunk-mode{height:auto;min-height:80px;max-height:none;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y}
+.stream-viewport .stream-sentence.stream-chunk{position:absolute;top:0;right:0;bottom:0;left:0;height:auto;overflow:hidden}
+/* 当前行在窗口里纵向居中：单行 chunk 也落在既有的 80px 窗口基线上，不会顶在最上面。 */
+.stream-viewport .stream-sentence.stream-chunk.stream-current{position:relative;inset:auto;display:flex;align-items:center;min-height:80px;overflow:visible}
+/* 多行块只做淡入淡出：上下位移会在窗口里短暂制造可滚动溢出（细滚动条闪一下）。 */
+.stream-viewport .stream-sentence.stream-chunk.stream-enter,
+.stream-viewport .stream-sentence.stream-chunk.stream-exit{transform:none}
+body.portrait-reader #story-text .stream-chunk .stream-track{display:block;flex:1 1 auto;width:auto;min-width:0;max-width:100%;height:auto;padding:4px 8px 6px;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:34px;text-align:center}
+body.portrait-reader #story-text.stream-viewport rt{color:inherit;font-size:11px}
+.subtitle-hang{margin-right:-.5em}
+.stream-viewport .subtitle-hang{margin-right:0}
+/* 页码：盘面右下角的独立小窗口，像磁带机的走带表（等宽数字、下压的浅槽）。 */
+body.portrait-reader.vertical-pages .portrait-counter{position:absolute;z-index:3;right:13px;bottom:23px;display:inline-block;margin:0;padding:2px 7px 3px;font:10.5px/1.35 var(--font-shell);font-variant-numeric:tabular-nums;letter-spacing:.06em;text-align:center;color:var(--radio-muted);background:var(--radio-counter);border:1px solid var(--radio-counter-line);border-radius:6px;box-shadow:var(--radio-counter-shadow)}
+body.portrait-reader.vertical-pages #choices .reader-transport{display:grid;grid-template-columns:56px 64px 56px;justify-content:center;justify-items:center;align-items:center;gap:9px}
+/* 传输键：旧随身听的椭圆凸键。两侧 56×44、中央 64×48（热区最小边仍 ≥44px），
+   内高光 + 下缘阴影做出实体键的微凹凸，主键多一圈极淡的暖光；按下轻轻陷入。 */
+body.portrait-reader.vertical-pages #choices .reader-transport .choice-btn{display:inline-flex;align-items:center;justify-content:center;width:56px;height:44px;min-height:44px;min-width:44px;flex:none;padding:0;border:1px solid var(--radio-key-line);border-radius:50%;background:var(--radio-key);box-shadow:var(--radio-key-shadow);color:var(--radio-key-ink);text-shadow:none;animation:none;font-size:0;transition:filter .12s,translate .12s}
+body.portrait-reader.vertical-pages #choices .reader-transport .choice-btn:hover{filter:brightness(1.06);color:var(--radio-ink);transform:none}
+body.portrait-reader.vertical-pages #choices .reader-transport .reader-pause{width:64px;height:48px;min-height:48px;border-color:var(--radio-key-main-line);background:var(--radio-key-main);box-shadow:var(--radio-key-main-shadow);color:var(--radio-ink)}
+body.portrait-reader.vertical-pages #choices .reader-transport .choice-btn:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px color-mix(in srgb,var(--radio-ink) 26%,transparent),0 1px 0 color-mix(in srgb,var(--radio-ink) 12%,transparent)}
+body.portrait-reader.vertical-pages #choices .reader-transport .choice-btn:disabled{opacity:.38;filter:saturate(.45);cursor:default}
+body.portrait-reader.vertical-pages #choices .reader-transport .choice-btn:focus-visible{outline:2px solid var(--radio-focus);outline-offset:3px}
+body.portrait-reader #choices .reader-transport .ui-icon{width:22px;height:22px}
+body.portrait-reader #choices .reader-transport .reader-pause .ui-icon{width:25px;height:25px}
+body.portrait-reader #choices .reader-transport .reader-pause svg{stroke-width:2.5}
+body.portrait-reader #choices [data-transport='pause'] svg{stroke-width:4}
+body.portrait-reader #choices [data-transport='play'] svg path{fill:currentColor}
+body.portrait-reader #choices :is(.reader-previous,.reader-next) svg path:first-child{fill:currentColor;stroke-width:1}
+/* 家长帮写：独立末行、透明低权重文字按钮；命中区保持 44px。 */
+body.portrait-reader:not(.book-mode) #choices .parent-write-entry{
+    flex:0 0 auto;
+    gap:6px;
+    min-width:44px;
+    min-height:44px;
+    padding:6px 10px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:transparent;
+    box-shadow:none;
+    color:var(--radio-muted);
+    font:13px/1.65 var(--font-reader);
+    text-shadow:none;
+}
+body.portrait-reader:not(.book-mode) #choices .parent-write-entry:hover{color:var(--radio-ink);background:var(--radio-window);filter:none;transform:none}
+body.portrait-reader:not(.book-mode) #choices .parent-write-entry svg{width:16px;height:16px;opacity:.8}
+body.portrait-reader .fi-hint.slide{color:var(--radio-accent);border-color:var(--radio-accent)}
+.portrait-foreground{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .35s ease,filter .35s ease}
+.underwater .portrait-foreground{opacity:1}
+.environment-coral{position:absolute;bottom:max(220px,calc(var(--portrait-sheet-height,200px) + 42px + env(safe-area-inset-bottom,0px)));pointer-events:none;filter:drop-shadow(0 6px 12px #02122666)}
+.environment-coral svg{display:block;width:100%;height:100%}
+.environment-coral.left{left:6%;width:clamp(96px,27vw,112px);aspect-ratio:180/132}
+.environment-coral.right{right:-3%;height:clamp(104px,16vh,148px);aspect-ratio:160/176;transform-origin:50% 100%;animation:coral-sway 13s ease-in-out infinite}
+@keyframes coral-sway{0%,100%{rotate:-.7deg}50%{rotate:.6deg}}
+@media(max-width:360px){body.portrait-reader.vertical-pages .portrait-counter{padding:2px 3px 3px;font-size:9px;right:10px}}
+@media(prefers-reduced-motion:reduce){.portrait-art *,.portrait-art::before,.portrait-art::after,.stream-sentence,.stream-track,.stream-char{animation:none!important;transition:none!important}}
+
+/* ===== 近景登场（effect:"greeting"，2026-11-02）=====
+   进页头两秒把注意力先给塔卡：铁皮暖亮部与冷灰暗部一起读体积；塔卡按页面 takaSize
+   推成近景。随后一次清楚但柔和的歪头（峰值短暂停住）+ 一次同步眼灯快门，回正后定格。
+   页面数据只控制角色尺寸与动作，环境光由场景 underwater 控制；
+   暂停由 body.reader-paused 冻结，reduced-motion 由上方 media query 关闭动作。 */
+body.portrait-reader:not(.book-mode) .portrait-art::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s ease;background:
+    radial-gradient(128% 52% at 46% -10%,rgba(255,244,216,.58) 0%,rgba(255,232,188,.2) 40%,rgba(255,226,170,0) 70%),
+    /* 顶部偏侧的一束柔光（不是硬光柱）：两段窄而长的椭圆光斑错开叠放，上段略偏左、下段
+       稍向右带，合起来是一根从画面外斜着漏向塔卡左肩的宽光路；边缘全是十几到二十几个
+       百分点的软过渡，不描边、不加锐角，所以不会读成三角/激光/舞台灯。它画在暗角之上、
+       立绘之下（z2 < z4），光落在塔卡身后，只在头顶与两侧露出空气感。 */
+    radial-gradient(13% 23% at 39.5% -4%,rgba(255,248,226,.2) 0%,rgba(255,242,212,.1) 42%,rgba(255,238,202,.03) 68%,rgba(255,236,198,0) 84%),
+    radial-gradient(14% 30% at 46.5% 2%,rgba(255,246,220,.19) 0%,rgba(255,240,208,.1) 42%,rgba(255,236,200,.025) 68%,rgba(255,236,198,0) 86%),
+    radial-gradient(30% 43% at 43% -4%,rgba(255,240,206,.1) 0%,rgba(255,236,198,.05) 48%,rgba(255,234,192,0) 78%),
+    radial-gradient(40% 28% at 44% 32%,rgba(255,222,158,.16) 0%,rgba(255,214,146,0) 72%),
+    radial-gradient(96% 74% at 50% 42%,rgba(2,10,18,0) 30%,rgba(2,10,18,.56) 100%)}
+body.portrait-reader:not(.book-mode) .portrait-art.underwater::before{opacity:1}
+/* 场景级明暗：水下与横屏共用海青蓝基准，水面保留原画。 */
+body.portrait-reader:not(.book-mode) .portrait-art.underwater .portrait-bg{filter:brightness(.78) saturate(1.04)}
+body.portrait-reader:not(.book-mode) .portrait-art.surface .portrait-bg{filter:brightness(1)}
+/* 去掉立绘容器的内阴影/圆角底块（矩形贴纸感）。歪头落在容器上：animation 简写整条替掉
+   base.css 的 floatY（只有近景页需要关掉它——它会盖掉内联的居中 transform），转的是
+   rotate 单项属性，不碰 portrait-stage 写的定位 transform。
+   漂浮在这一页改由容器承担（svg 自己不再漂，见下一条）：受光罩挂在容器的 ::after 上，
+   必须和铁皮一起起伏——否则铁皮浮起 8px、光罩不动，上沿就必然错开（这才是「没贴住」的主因）。
+   translate 与 rotate 是两项独立属性，两条动画叠加不互相覆盖。 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .taka-figure{box-shadow:none;border-radius:0;transform-origin:50% 72%;animation:portrait-greeting-tilt 2s cubic-bezier(.42,0,.3,1) 1,portrait-float 5s ease-in-out infinite}
+/* 容器已经接管漂浮，svg 自己再漂一次会叠加成 16px 并对光罩失同步 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .taka-figure svg{animation:none}
+/* 主光方向：不整体 sepia/提亮（那是「灰白滤色罩」的来源），只留铁皮本来的冷灰 + 一次右下
+   投影（暗示光在上方偏左）+ 一圈很紧的暖描边；暖色全部交给下面的定向受光罩。 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .taka-figure svg{filter:drop-shadow(10px 16px 24px rgba(0,8,18,.55)) drop-shadow(0 0 9px rgba(255,206,140,.26)) contrast(1.06) saturate(1.04)}
+/* 定向受光（mask 只铺铁壳：220×210 viewBox 的圆角矩形 x60 y45 100×102 r12）：
+   第一层 = 左上肩的暖主光（径向热区 + 顶部偏侧光带），第二层 = 右下方的冷暗部。
+   亮部与暗部一起才出体积；铁皮本体不整体染黄。只用 ::after，figure.css 的
+   ::before 留给塔卡自身的能量光晕。
+   mask 形状必须跟 #tk-shell 一样被 #tk-edge 扰动过（fractalNoise .045 / 3 octaves /
+   seed 13 / scale 3.6 / R,G），否则受光会盖在同一张 svg 的毛边描边外或缩进里，露出直边。
+   矩形按 stroke-width 3.5 的**外沿**取：x 60-1.75 y 45-1.75 w 100+3.5 h 102+3.5 r 12+1.75，
+   让受光抵到描边外缘、不在描边内留缝，也不外溢到描边外。 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .taka-figure::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:
+    radial-gradient(58% 46% at 27% 18%,rgba(255,228,178,.62) 0%,rgba(255,208,148,.3) 44%,rgba(255,198,128,0) 78%),
+    linear-gradient(172deg,rgba(255,216,156,.34) 0%,rgba(255,206,140,.12) 24%,rgba(255,200,130,0) 46%),
+    linear-gradient(124deg,rgba(3,16,26,0) 42%,rgba(3,16,26,.26) 72%,rgba(2,10,18,.46) 100%);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 210'%3E%3Cfilter id='e' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='13' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3.6' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='58.25' y='43.25' width='103.5' height='105.5' rx='13.75' fill='%23fff' filter='url(%23e)'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 210'%3E%3Cfilter id='e' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='13' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3.6' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='58.25' y='43.25' width='103.5' height='105.5' rx='13.75' fill='%23fff' filter='url(%23e)'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeGlow{filter:drop-shadow(0 0 10px rgba(255,190,70,.95)) drop-shadow(0 0 22px rgba(255,168,54,.4))}
+/* 眼睛快门：与歪头峰值同步（30%→42%），压扁再弹开一次（transform-box 已在 figure.css 定为 fill-box）
+   玻璃月牙与 eyeGlow/eyeHi 使用同一动画；月牙与眼灯同心，高光点另指定眼灯中心，闭眼时一起压扁。 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeCrescent{opacity:.56;transition:opacity .35s ease,filter .35s ease}
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeGlow,
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeHi,
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeCrescent{transform-origin:center;animation:portrait-greeting-blink 2s cubic-bezier(.36,0,.24,1) 1}
+/* 白色高光在眼灯左上方（105,83），须绕眼灯中心（110,88）收合；绕 viewBox 中心或
+   高光自身中心缩放都会让闭眼时的光点跑到眼外。仅 greeting 覆盖，不影响其他灯光状态。 */
+body.portrait-reader:not(.book-mode) .portrait-art.greeting .eyeHi{transform-box:view-box;transform-origin:110px 88px}
+/* 一次歪头：0.6s 柔着压到 -6° → 停住到 0.92s → 自然回正（1.8s 落定）。不再来回摆。 */
+@keyframes portrait-greeting-tilt{
+    0%,8%{rotate:0deg;animation-timing-function:cubic-bezier(.34,.02,.3,1)}
+    30%{rotate:-6deg;animation-timing-function:linear}
+    46%{rotate:-6deg;animation-timing-function:cubic-bezier(.36,0,.28,1)}
+    78%{rotate:-1.2deg}
+    90%,100%{rotate:0deg}}
+@keyframes portrait-greeting-blink{0%,30%{scale:1 1}34%{scale:1 .07}38%{scale:1.05 1}42%,100%{scale:1 1}}
+
+/* 页面演出态（presentation.portrait 的 effect）：睡眠收光 / 清理动作 */
+body.portrait-reader .sleeping .taka-figure svg{animation:none!important;filter:brightness(.65)!important}
+/* 清理目标在底部前景。利用 SVG 留白下移可见机体，外层仍遵守角色安全区；
+   transform 与清理动画的 translate/rotate 独立，小屏减少下移量以保留完整轮廓。 */
+body.portrait-reader .cleaning .taka-figure svg{transform:none;animation:portrait-clean 2.8s ease-in-out infinite!important}
+@keyframes portrait-float{50%{translate:0 -8px}}
+@keyframes portrait-clean{50%{translate:8px 4px;rotate:4deg}}
+@media(prefers-reduced-motion:reduce){.portrait-art *{animation:none!important;transition:none!important}body.portrait-reader .portrait-art .portrait-dust{display:none}}
+
+/* 选项朗读联动高亮：竖屏纸标签用本页强调色混进文字色，描边不透明且更深。 */
+body.portrait-reader:not(.book-mode) #choices .choice-btn.is-spoken {
+    border-color: color-mix(in srgb, var(--radio-accent, var(--gold, var(--gold-500))) 72%, var(--radio-ink, #2c2523));
+    outline-color: color-mix(in srgb, var(--radio-accent, var(--gold, var(--gold-500))) 72%, var(--radio-ink, #2c2523));
 }

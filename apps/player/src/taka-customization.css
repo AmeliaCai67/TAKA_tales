@@ -1,0 +1,345 @@
+.taka-customization {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: max(18px, env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom));
+    overflow: auto;
+    color: #f4f0df;
+    background: #071624;
+}
+.taka-customization[hidden] { display: none !important; }
+.taka-custom-undersea {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 42%, rgb(110 220 205 / 15%) 0%, rgb(110 220 205 / 0%) 50%),
+        linear-gradient(180deg, #153E58 0%, #0D273B 50%, #071624 100%);
+}
+.taka-custom-beam {
+    position: absolute;
+    top: -10%;
+    width: 16%;
+    height: 90%;
+    background: linear-gradient(180deg, rgb(235 250 255 / 95%) 0%, rgb(200 245 255 / 0%) 85%);
+    transform-origin: top center;
+    opacity: 0.06;
+    animation: taka-beam-breathe 7s ease-in-out infinite;
+}
+@keyframes taka-beam-breathe {
+    0%, 100% { opacity: 0.05; }
+    50% { opacity: 0.08; }
+}
+.taka-custom-bubble {
+    position: absolute;
+    bottom: -20px;
+    width: 8px;
+    height: 8px;
+    animation: taka-bubble-float 14s linear infinite;
+}
+.taka-custom-bubble svg { display: block; width: 100%; height: 100%; }
+@keyframes taka-bubble-float {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: 0.7; }
+    20% { transform: translate(-5px, -24vh); }
+    40% { transform: translate(5px, -48vh); }
+    60% { transform: translate(-5px, -72vh); }
+    80% { transform: translate(5px, -96vh); }
+    92% { opacity: 0.7; }
+    100% { transform: translate(0, -120vh); opacity: 0; }
+}
+.taka-custom-plankton {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgb(255 232 168 / 45%);
+    box-shadow: 0 0 0 1px rgb(255 232 168 / 15%);
+    animation: taka-plankton-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes taka-plankton-twinkle {
+    0%, 100% { opacity: 0.18; transform: translate(0, 0); }
+    50% { opacity: 0.55; transform: translate(2px, -3px); }
+}
+.taka-custom-sr-only,
+.taka-custom-preview,
+.taka-custom-tool-row,
+.taka-custom-actions { position: relative; z-index: 1; }
+.taka-custom-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+.taka-custom-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(72vw, 320px);
+    min-height: 220px;
+}
+.taka-customization .taka-custom-preview #taka-figure {
+    position: relative !important;
+    inset: auto !important;
+    width: min(72vw, 300px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+.taka-customization .taka-custom-preview #taka-figure svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 40vh;
+    overflow: visible;
+    touch-action: none;
+    cursor: crosshair;
+}
+.taka-custom-preview .taka-wait-shadow,
+.taka-custom-preview .wait-bubbles,
+.taka-custom-preview .wait-words-bubble { display: none !important; }
+.taka-custom-tool-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    padding: 8px 16px;
+    border: 1px solid rgb(226 238 233 / 20%);
+    border-radius: 26px;
+    background: linear-gradient(0deg, rgb(3 19 29 / 35%), rgb(255 255 255 / 7%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 12%), 0 8px 18px rgb(0 10 18 / 20%);
+}
+.taka-custom-bucket,
+.taka-custom-crayon,
+.taka-custom-reset,
+.taka-custom-start {
+    display: grid;
+    place-items: center;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.taka-custom-bucket {
+    width: 64px;
+    height: 64px;
+    padding: 2px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 5%);
+    transition: transform .18s ease, background-color .18s ease;
+}
+.taka-custom-bucket svg { width: 60px; height: 60px; overflow: visible; }
+.taka-custom-bucket:hover { transform: translateY(-3px); background: rgb(255 255 255 / 12%); }
+.taka-custom-bucket[aria-pressed="true"] {
+    background: rgb(255 248 207 / 20%);
+    box-shadow: inset 0 0 0 3px #fff7cf;
+}
+.taka-custom-bucket svg.is-tapped { animation: taka-bucket-tap .44s ease-in-out; }
+@keyframes taka-bucket-tap {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-12deg) translateY(-2px); }
+    60% { transform: rotate(8deg) translateY(-1px); }
+}
+.taka-custom-crayons { align-items: flex-end; min-height: 88px; padding-top: 14px; }
+.taka-custom-crayon {
+    width: 56px;
+    height: 76px;
+    padding: 2px;
+    border-radius: 14px;
+    background: transparent;
+    transition: transform .18s ease, background-color .18s ease;
+}
+.taka-custom-crayon svg { width: 48px; height: 70px; overflow: visible; }
+.taka-custom-crayon:hover { background: rgb(255 255 255 / 9%); }
+.taka-custom-crayon[aria-pressed="true"] {
+    transform: translateY(-12px);
+    background: rgb(255 248 207 / 14%);
+    box-shadow: inset 0 0 0 2px #fff7cf;
+}
+.taka-custom-bucket:focus-visible,
+.taka-custom-crayon:focus-visible,
+.taka-custom-reset:focus-visible,
+.taka-custom-start:focus-visible { outline: 3px solid #fff7cf; outline-offset: 4px; }
+.taka-custom-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    min-height: 76px;
+}
+.taka-custom-reset,
+.taka-custom-start {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    border-radius: 22px;
+    transition: transform .16s ease, opacity .16s ease;
+}
+.taka-custom-reset {
+    color: #f4f0df;
+    background: linear-gradient(145deg, #f4f1df, #b8c9cb);
+    box-shadow: inset 0 2px rgb(255 255 255 / 65%), 0 5px 0 #637b82, 0 9px 16px rgb(0 8 14 / 28%);
+}
+.taka-custom-reset svg { width: 50px; height: 50px; }
+.taka-custom-reset:disabled {
+    opacity: .38;
+    cursor: default;
+    box-shadow: inset 0 2px rgb(255 255 255 / 35%), 0 3px 0 #637b82;
+}
+.taka-custom-reset:not(:disabled):active { transform: translateY(3px); }
+.taka-custom-start {
+    width: 72px;
+    height: 72px;
+    color: #17382d;
+    background: linear-gradient(145deg, #fff7b0, #ffc85c);
+    box-shadow: inset 0 3px rgb(255 255 255 / 60%), 0 6px 0 #c38a36, 0 10px 18px rgb(0 8 14 / 25%);
+}
+.taka-custom-start svg { width: 46px; height: 46px; }
+.taka-custom-start:active { transform: translateY(3px); }
+.taka-custom-start.has-edits { animation: taka-confirm-ready 1.8s ease-in-out infinite; }
+@keyframes taka-confirm-ready {
+    0%, 100% { box-shadow: inset 0 3px rgb(255 255 255 / 60%), 0 6px 0 #c38a36, 0 0 0 0 rgb(255 232 122 / 0%); }
+    50% { box-shadow: inset 0 3px rgb(255 255 255 / 60%), 0 6px 0 #c38a36, 0 0 22px 8px rgb(255 232 122 / 32%); }
+}
+.taka-paint-marks { pointer-events: none; }
+.taka-custom-voices {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    min-height: 76px;
+    padding: 8px 14px;
+    border: 1px solid rgb(226 238 233 / 20%);
+    border-radius: 26px;
+    background: linear-gradient(0deg, rgb(3 19 29 / 35%), rgb(255 255 255 / 7%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 12%), 0 8px 18px rgb(0 10 18 / 20%);
+}
+.taka-custom-voices[hidden] { display: none !important; }
+.taka-custom-voice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 84px;
+    height: 64px;
+    padding: 4px;
+    border: 0;
+    border-radius: 16px;
+    color: #f4f0df;
+    background: rgb(255 255 255 / 5%);
+    cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.taka-custom-voice:hover { transform: translateY(-2px); background: rgb(255 255 255 / 11%); }
+.taka-custom-voice:focus-visible { outline: 3px solid #fff7cf; outline-offset: 3px; }
+.taka-custom-voice[aria-pressed="true"] {
+    background: rgb(255 248 207 / 16%);
+    box-shadow: inset 0 0 0 2px #fff7cf, 0 0 12px rgb(255 248 207 / 18%);
+}
+.taka-custom-voice-icon { display: grid; place-items: center; }
+.taka-custom-voice-icon svg { width: 28px; height: 28px; overflow: visible; }
+.taka-custom-voice-label { font-size: 11px; line-height: 1; opacity: .92; }
+#taka-figure.taka-voice-preview-pulse .eyeGlow {
+    animation: taka-voice-preview-pulse 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 200, 90, .85));
+}
+@keyframes taka-voice-preview-pulse {
+    0%, 100% { opacity: .85; }
+    50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 210, 100, .95)); }
+}
+@media (max-width: 359px), (max-height: 620px) {
+    .taka-customization { justify-content: flex-start; gap: 8px; }
+    .taka-custom-preview { min-height: 170px; }
+    .taka-customization .taka-custom-preview #taka-figure { width: 210px !important; }
+    .taka-custom-tool-row { gap: 9px; padding-inline: 10px; }
+}
+@media (orientation: portrait) {
+    .taka-customization {
+        gap: clamp(8px, 1.4svh, 14px);
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    .taka-custom-preview {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: 40svh;
+        width: min(78vw, 320px);
+    }
+    .taka-customization .taka-custom-preview #taka-figure {
+        width: min(78vw, 36svh, 300px) !important;
+    }
+    .taka-customization .taka-custom-preview #taka-figure svg { max-height: none; }
+    .taka-custom-tool-row,
+    .taka-custom-actions { flex: none; }
+}
+@media (orientation: portrait) and (max-height: 620px) {
+    .taka-customization {
+        justify-content: flex-start;
+        gap: 6px;
+        padding-inline: 10px;
+    }
+    .taka-custom-preview { max-height: 32svh; width: min(74vw, 260px); }
+    .taka-customization .taka-custom-preview #taka-figure {
+        width: min(62vw, 30svh, 210px) !important;
+    }
+    .taka-custom-tool-row { min-height: 64px; padding-block: 4px; }
+    .taka-custom-crayons { min-height: 76px; }
+    .taka-custom-actions { min-height: 68px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+    .taka-customization {
+        justify-content: flex-start;
+        gap: 4px;
+        padding-block: 8px;
+        padding-inline: 12px;
+    }
+    .taka-custom-preview { min-height: 100px; }
+    .taka-customization .taka-custom-preview #taka-figure { width: 120px !important; }
+    .taka-custom-tool-row { min-height: 56px; padding: 4px 10px; gap: 8px; }
+    .taka-custom-bucket,
+    .taka-custom-crayon { width: 52px; height: 52px; }
+    .taka-custom-bucket svg { width: 48px; height: 48px; }
+    .taka-custom-crayon svg { width: 44px; height: 44px; }
+    .taka-custom-crayons { min-height: 60px; padding-top: 4px; }
+    .taka-custom-crayon[aria-pressed="true"] { transform: translateY(-6px); }
+    .taka-custom-voices { min-height: 52px; padding: 4px 10px; }
+    .taka-custom-voice { width: 76px; height: 48px; }
+    .taka-custom-voice-icon svg { width: 22px; height: 22px; }
+    .taka-custom-actions { min-height: 56px; }
+    .taka-custom-reset,
+    .taka-custom-start { width: 52px; height: 52px; }
+    .taka-custom-reset svg { width: 38px; height: 38px; }
+    .taka-custom-start svg { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .taka-custom-bucket,
+    .taka-custom-crayon,
+    .taka-custom-reset,
+    .taka-custom-start,
+    .taka-custom-voice { animation: none !important; transition: none !important; }
+    .taka-custom-bucket svg.is-tapped { animation: none !important; }
+    .taka-custom-start.has-edits { box-shadow: inset 0 3px rgb(255 255 255 / 60%), 0 6px 0 #c38a36, 0 0 16px 5px rgb(255 232 122 / 28%); }
+    .taka-custom-undersea,
+    .taka-custom-undersea * { animation: none !important; }
+    .taka-custom-bubble { bottom: auto; top: var(--bubble-top); opacity: 0.55; }
+    .taka-custom-plankton { opacity: 0.35; }
+    #taka-figure.taka-voice-preview-pulse .eyeGlow {
+        animation: none !important;
+        opacity: 1;
+        filter: drop-shadow(0 0 10px rgba(255, 200, 90, .9));
+    }
+}

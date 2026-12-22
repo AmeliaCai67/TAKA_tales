@@ -6,6 +6,8 @@ interface LocalProgress {
     sceneKey: string;
     battery: number;
     path: string[];
+    pageId?: string;
+    pageVersion?: number;
     lastEnding?: string; // 已完成结局；有值表示「已读完」
 }
 

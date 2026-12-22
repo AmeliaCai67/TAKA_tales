@@ -1,0 +1,183 @@
+/* Street pop skin. Colors stay inside .poster--street and never leak into site tokens. */
+.comic-poster.poster--street {
+    --poster-cobalt: #1740D8;
+    --poster-pink: #FF4081;
+    --poster-green: #2EBD32;
+    --poster-ink: #111111;
+    --poster-paper: #FFFFFF;
+    color: var(--poster-paper);
+    background: var(--poster-cobalt);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "STHeiti", "Microsoft YaHei", sans-serif;
+}
+
+.comic-poster.poster--street .cp-plate {
+    background:
+        radial-gradient(color-mix(in srgb, var(--poster-paper) 16%, transparent) 0.7px, transparent 0.8px) 0 0 / 4px 4px,
+        var(--poster-cobalt);
+}
+
+.comic-poster.poster--street .cp-head {
+    gap: 8px;
+    padding: 22px 22px 14px;
+    padding-right: 132px;
+}
+
+.comic-poster.poster--street .cp-kicker {
+    color: var(--poster-paper);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.comic-poster.poster--street .cp-title {
+    color: var(--poster-paper);
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-shadow: 3px 3px 0 var(--poster-ink);
+}
+
+.comic-poster.poster--street[data-ratio="9:16"] .cp-head {
+    padding-right: 124px;
+}
+
+.comic-poster.poster--street[data-ratio="9:16"] .cp-title {
+    font-size: 28px;
+}
+
+.comic-poster.poster--street .cp-hero,
+.comic-poster.poster--street .cp-hero-comic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 16px;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.comic-poster.poster--street .cp-hero {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+}
+
+.comic-poster.poster--street .cp-hero-comic img,
+.comic-poster.poster--street .cp-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.comic-poster.poster--street .cp-stamp {
+    top: 18px;
+    right: 14px;
+    min-width: 108px;
+    padding: 7px 8px 6px;
+    color: var(--poster-ink);
+    background: var(--poster-paper);
+    outline: none;
+    border: 3px solid var(--poster-ink);
+    box-shadow: 3px 3px 0 var(--poster-green);
+    opacity: 1;
+    transform: rotate(-6deg);
+}
+
+.comic-poster.poster--street .cp-stamp-words,
+.comic-poster.poster--street .cp-stamp-codex {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.comic-poster.poster--street .cp-traces {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 12px 16px 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.comic-poster.poster--street .cp-lines {
+    gap: 8px;
+}
+
+.comic-poster.poster--street .cp-line-kicker {
+    display: none;
+}
+
+.comic-poster.poster--street .cp-line {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 10px;
+    color: var(--poster-ink);
+    background: var(--poster-paper);
+    border: 3px solid var(--poster-ink);
+    box-shadow: 3px 3px 0 var(--poster-ink);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.comic-poster.poster--street .cp-taka-slot[data-filled="false"] {
+    display: none;
+}
+
+.comic-poster.poster--street .cp-taka-slot[data-filled="true"] {
+    justify-self: end;
+    min-height: 0;
+}
+
+.comic-poster.poster--street .cp-foot {
+    gap: 10px;
+    padding: 12px 16px 16px;
+}
+
+.comic-poster.poster--street .cp-note {
+    display: inline-block;
+    padding: 7px 10px;
+    color: var(--poster-paper);
+    background: var(--poster-pink);
+    border: 3px solid var(--poster-ink);
+    box-shadow: 3px 3px 0 var(--poster-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+
+.comic-poster.poster--street .cp-qr {
+    padding: 5px;
+    background: var(--poster-paper);
+    border: 3px solid var(--poster-ink);
+    box-shadow: 3px 3px 0 var(--poster-ink);
+}
+
+.comic-poster.poster--street .cp-qr img {
+    width: 48px;
+    height: 48px;
+    mix-blend-mode: normal;
+    opacity: 1;
+    background: var(--poster-paper);
+}
+
+/* 护眼主题：保留街头海报骨架，只把高饱和撞色收成更柔和的绿/玫瑰色。 */
+:is([data-theme="eyecare"], [data-theme="forest-light"]) .comic-poster.poster--street {
+    --poster-cobalt: #2f6a48;
+    --poster-pink: #c45b78;
+    --poster-green: #3d8f62;
+    --poster-ink: #24352c;
+    --poster-paper: #f6faf3;
+}

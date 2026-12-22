@@ -46,15 +46,64 @@
 .jd-text { flex: 1; line-height: 1.5; }
 .jd-empty { opacity: .5; font-size: 13px; padding: var(--space-20) 0; text-align: center; }
 
-/* ===== 记忆库（2026-08-25 spec）：关键词高亮 + 词条卡 + 记忆库面板 ===== */
-/* 故事文本里的可点关键词：暖黄 + 虚下划线；未解锁时呼吸闪烁邀请点击 */
+/* ===== 记忆库（2026-08-25 spec）：关键词按钮 + 词条卡 + 记忆库面板 ===== */
 .codex-link {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .18em;
+    margin: 0;
+    padding: .02em .32em;
+    border: 1px solid rgba(255,183,3,.65);
+    border-radius: .55em;
+    background: rgba(255,183,3,.12);
     color: var(--accent-warm);
-    border-bottom: 1px dashed rgba(255,183,3,.55);
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
     cursor: pointer;
 }
-.codex-link.locked { animation: codex-breathe 2.2s ease-in-out infinite; }
+.codex-link::after { content: ""; position: absolute; inset: -8px -6px; }
+.codex-link-mark { font: .65em/1 var(--font-shell); }
+.codex-link-mark::before { content: "?"; }
+.codex-link:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+.codex-link.locked.codex-link-intro { animation: codex-breathe 2.2s ease-in-out 3; }
 @keyframes codex-breathe { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+    .codex-link.locked.codex-link-intro { animation: none; }
+}
+
+.codex-guide {
+    position: fixed;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: max-content;
+    max-width: min(340px, calc(100vw - 24px));
+    padding: var(--space-12);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--paper-ink);
+    box-shadow: var(--panel-shadow);
+    font: 14px/1.6 var(--font-reader);
+}
+.codex-guide-text { margin: 0; }
+.codex-guide-dismiss {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-10);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--paper-ink);
+    cursor: pointer;
+}
+.codex-guide-dismiss:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+body.reader-held .codex-guide { visibility: hidden; }
 
 .codex-overlay {
     position: fixed; inset: 0; z-index: 96;

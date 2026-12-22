@@ -3,23 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- 2026-11-29 热修：http 落地页自动升 https。
+         背景：http://takatales.com 直接 200 不跳转，访客若从 http 链接进来，页面就落在
+         非安全上下文——Chromium 连 navigator.mediaDevices 都不暴露，语音入口被判
+         unsupported 直接不渲染（一加微信实测）。非 https 下录音、剪贴板、permissions
+         同样是坏的。这里在最早时机跳走，不等 JS 模块加载。
+         本地开发（localhost / 私网 / *.local）不跳，避免打断真机联调。 -->
+    <script>
+    (function () {
+      try {
+        if (location.protocol !== 'http:') return;
+        var h = location.hostname;
+        var local = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)
+          || h === '::1' || h === '[::1]' || /\.local$/.test(h) || /\.lan$/.test(h);
+        if (local) return;
+        location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+      } catch (e) { /* 极老内核：交给主流程的 isSecureContext 判断 */ }
+    })();
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="./favicon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./favicon-192.png">
     <title data-i18n="misc.doc_title">塔卡 (TAKA)</title>
     <style>
-        /* First paint: real preload progress is carried by a dim eye and rising bubbles. */
-        #boot-splash{position:fixed;inset:0;z-index:200;background:#050d14;color:#b3c3bb;font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;opacity:1;visibility:visible;transition:opacity .28s,visibility 0s;--boot-progress:0}
-        #boot-splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 18%,#38687810,transparent 65%);pointer-events:none}
-        #boot-splash.bs-out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility 0s linear .28s}
-        .bs-eye{position:absolute;left:50%;top:52%;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6d2,#f0c16a 35%,#b5781b);opacity:calc(.35 + var(--boot-progress)*.65);box-shadow:0 0 calc(5px + var(--boot-progress)*14px) #f4c36c50;animation:bs-breathe 3.8s ease-in-out infinite}
-        @keyframes bs-breathe{50%{filter:brightness(.78)}}
-        .bs-status{position:absolute;top:calc(52% + 110px);left:24px;right:24px;text-align:center;font-size:12px;letter-spacing:.15em;line-height:1.8;opacity:.66}
-        .bs-bubbles{position:absolute;left:50%;top:17%;bottom:48%;width:120px;transform:translateX(-50%);pointer-events:none}
-        .bs-bubbles i{position:absolute;left:var(--bx);bottom:0;width:var(--size,5px);height:var(--size,5px);border:1px solid #b5d3d467;border-radius:49%;opacity:0;box-shadow:inset 0 1px #e1e9db30;animation:bs-rise var(--time,2.7s) var(--delay,0s) linear infinite}
-        @keyframes bs-rise{0%{opacity:0;transform:translate(0,0) scale(.7)}15%{opacity:calc(.2 + var(--boot-progress)*.35)}85%{opacity:.3}100%{opacity:0;transform:translate(var(--drift,6px),min(-29svh,-80px)) scale(1.15)}}
-        @media(max-height:500px) and (orientation:landscape){.bs-eye{top:47%}.bs-bubbles{bottom:53%;top:10%}.bs-status{top:calc(47% + 75px);font-size:11px}}
-        @media(prefers-reduced-motion:reduce){.bs-eye,.bs-bubbles i{animation:none}.bs-bubbles i{opacity:.2;bottom:calc(var(--boot-progress)*75%)}#boot-splash.bs-out{transition:none}}
+        /* First paint: unified deep-sea Taka silhouette, dim breathing glass lamp, and gentle rising bubbles. */
+        #boot-splash{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse 68% 54% at 50% 48%,rgba(16,46,66,.52) 0%,rgba(6,18,32,.92) 58%,#030b18 100%);background-color:#030b18;color:#c9d6d0;font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s;--boot-progress:0}
+        #boot-splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(104,174,188,.11),transparent 58%);pointer-events:none}
+        #boot-splash.bs-out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
+        .bs-stage{position:absolute;left:50%;top:52%;width:260px;transform:translate(-50%,-42%);pointer-events:none}
+        .bs-taka-wrap{position:relative;width:100%;animation:bs-float 6s ease-in-out infinite}
+        .bs-taka-svg{display:block;width:100%;height:auto;opacity:calc(.18 + var(--boot-progress)*.1);transition:opacity .45s ease}
+        .bs-lamp{position:absolute;left:50%;top:41.9%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%)}
+        .bs-lamp-ambient{position:absolute;left:50%;top:50%;width:420%;height:420%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(245,176,65,.22) 0%,rgba(245,158,11,.09) 34%,transparent 68%);opacity:calc(.45 + var(--boot-progress)*.35);animation:bs-ambient-breathe 3.8s ease-in-out infinite}
+        .bs-lamp-bezel{position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#4c565c 0%,#262f35 50%,#141a1e 100%);box-shadow:0 2px 8px rgba(0,0,0,.65),inset 0 1px 1px rgba(214,176,118,.28),inset 0 -1.5px 2px rgba(0,0,0,.75);border:1px solid rgba(168,128,74,.26)}
+        .bs-lamp-core{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fffaf0 0%,#ffd780 34%,#e69312 72%,#8a4c06 100%);opacity:calc(.48 + var(--boot-progress)*.32);box-shadow:0 0 10px rgba(255,209,102,.42),0 0 26px rgba(245,158,11,.24),0 0 56px rgba(245,158,11,.12),inset 0 -3px 6px rgba(105,52,4,.55);animation:bs-breathe 3.8s ease-in-out infinite}
+        .bs-lamp-glass{position:absolute;inset:22%;border-radius:50%;border-top:1.6px solid rgba(255,253,242,.62);border-left:1px solid rgba(255,253,242,.22);border-right:1px solid transparent;border-bottom:1px solid transparent;transform:rotate(-28deg);opacity:.72}
+        .bs-status{position:absolute;top:80%;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:13px;letter-spacing:.14em;line-height:1.7;color:rgba(226,214,190,.82);text-shadow:0 1px 10px rgba(3,11,24,.85);animation:bs-text-breathe 3.6s ease-in-out infinite}
+        .bs-bubbles{position:absolute;left:50%;top:16%;bottom:44%;width:180px;transform:translateX(-50%);pointer-events:none}
+        .bs-bubbles i{position:absolute;left:var(--bx);bottom:0;width:var(--size,5px);height:var(--size,5px);border:1px solid rgba(186,218,220,.38);border-radius:49%;opacity:0;box-shadow:inset 0 1px rgba(225,235,222,.22);animation:bs-rise var(--time,4.6s) var(--delay,0s) linear infinite}
+        @keyframes bs-breathe{0%,100%{filter:brightness(.82);transform:scale(.97)}50%{filter:brightness(1.06);transform:scale(1.02)}}
+        @keyframes bs-ambient-breathe{0%,100%{opacity:calc(.36 + var(--boot-progress)*.28);transform:translate(-50%,-50%) scale(.94)}50%{opacity:calc(.62 + var(--boot-progress)*.32);transform:translate(-50%,-50%) scale(1.06)}}
+        @keyframes bs-text-breathe{0%,100%{opacity:.52}50%{opacity:.92}}
+        @keyframes bs-float{50%{transform:translateY(-2px)}}
+        @keyframes bs-rise{0%{opacity:0;transform:translate(0,0) scale(.75)}18%{opacity:.34}82%{opacity:.22}100%{opacity:0;transform:translate(var(--drift,6px),min(-30svh,-90px)) scale(1.15)}}
+        @media(max-width:600px){.bs-stage{width:230px;top:52%}.bs-status{font-size:12px}}
+        @media(max-height:500px) and (orientation:landscape){.bs-stage{width:min(170px,40svh);top:47%}.bs-bubbles{bottom:50%;top:10%}.bs-status{top:82%;font-size:11px}}
+        @media(prefers-reduced-motion:reduce){.bs-taka-wrap,.bs-lamp-ambient,.bs-lamp-core,.bs-status,.bs-bubbles i{animation:none}.bs-bubbles i{opacity:.2;bottom:calc(var(--boot-progress)*75%)}#boot-splash.bs-out{transition:none}}
+        /* 玻璃折射月牙：仅竖屏 greeting 页点亮（portrait-reader.css），其余场景保持不可见；
+           与 styles/figure.css 的 pingyin 规则等价，双份声明幂等。bbox 与 eyeGlow 同心，快门缩放天然同步。 */
+        .eyeCrescent { transform-box: fill-box; transform-origin: center; opacity: 0; pointer-events: none; }
     </style>
 </head>
 <body>
@@ -31,15 +63,44 @@
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13" result="ui-paper-noise"/>
             <feDisplacementMap in="SourceGraphic" in2="ui-paper-noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
+        <filter id="taka-prefab-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="taka-prefab-edge-noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="taka-prefab-edge-noise" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="taka-prefab-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="taka-prefab-grain-noise"/>
+            <feColorMatrix in="taka-prefab-grain-noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="taka-prefab-grain-tint"/>
+            <feComposite in="taka-prefab-grain-tint" in2="SourceGraphic" operator="in" result="taka-prefab-grain-texture"/>
+            <feBlend in="SourceGraphic" in2="taka-prefab-grain-texture" mode="multiply"/>
+        </filter>
     </defs>
 </svg>
 
 <!-- 启动闪屏：boot 期间盖全屏（z-index 高于启动门），加载进度由 main.ts 驱动；
      进故事（异包）时复用为「故事加载」模式。完成后加 .bs-out 淡出。 -->
-<div id="boot-splash" role="progressbar" aria-label="塔卡正在醒来" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <div class="bs-eye" aria-hidden="true"></div>
-    <div class="bs-bubbles" aria-hidden="true"><i style="--bx:44%;--delay:-.1s"></i><i style="--bx:61%;--size:7px;--delay:-1.3s;--time:3.1s;--drift:-8px"></i><i style="--bx:34%;--size:3px;--delay:-.7s"></i><i style="--bx:53%;--size:5px;--delay:-1.9s;--time:3.4s"></i><i style="--bx:72%;--size:4px;--delay:-2.2s;--drift:-12px"></i></div>
-    <div class="bs-status" id="bs-status" data-i18n="boot.charging">在水底，攒一点光。</div>
+<div id="boot-splash" role="progressbar" aria-label="正在加载…" data-i18n-label="boot.loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="bs-bubbles" aria-hidden="true"><i style="--bx:32%;--size:4px;--delay:-.6s;--time:5.2s;--drift:6px"></i><i style="--bx:64%;--size:6px;--delay:-2.1s;--time:5.8s;--drift:-7px"></i><i style="--bx:46%;--size:3px;--delay:-3.4s;--time:4.6s;--drift:4px"></i><i style="--bx:56%;--size:5px;--delay:-1.2s;--time:5.4s;--drift:-5px"></i></div>
+    <div class="bs-stage" aria-hidden="true">
+        <div class="bs-taka-wrap">
+            <svg class="bs-taka-svg" viewBox="0 0 220 210" fill="none">
+                <path d="M58 112 C46 118 36 130 33 144 M162 112 C174 118 184 130 187 144" stroke="#536b78" stroke-width="6" stroke-linecap="round"/>
+                <rect x="78" y="145" width="14" height="9" rx="2" fill="#3a4e5a"/>
+                <ellipse cx="85" cy="155" rx="11" ry="3" fill="#273640"/>
+                <rect x="128" y="145" width="14" height="9" rx="2" fill="#3a4e5a"/>
+                <ellipse cx="135" cy="155" rx="11" ry="3" fill="#273640"/>
+                <rect x="60" y="45" width="100" height="102" rx="12" fill="#2c414e" stroke="#4d6775" stroke-width="2.5"/>
+                <circle cx="110" cy="88" r="29" fill="#101d24" stroke="#435a66" stroke-width="2.2"/>
+                <rect x="88" y="132" width="44" height="9" rx="3" fill="#122129" stroke="#394d57" stroke-width="1"/>
+            </svg>
+            <div class="bs-lamp">
+                <span class="bs-lamp-ambient"></span>
+                <span class="bs-lamp-bezel"></span>
+                <span class="bs-lamp-core"></span>
+                <span class="bs-lamp-glass"></span>
+            </div>
+        </div>
+        <div class="bs-status" id="bs-status" data-i18n="boot.bubbles">有几串气泡，先去看看……</div>
+    </div>
 </div>
 
 <div class="bg-layer" id="bg-a"></div>
@@ -50,14 +111,14 @@
     <button id="reader-back" class="reader-back"><span aria-hidden="true">←</span><span data-i18n="engine.back_shelf">回到书架</span></button>
     <div class="hud">
         <button class="lang-toggle" id="lang-toggle" title="中文 / English">中 / EN</button>
-        <div class="core-ico" id="core-ico" data-i18n-title="misc.energy_title" title="塔卡的能源核心">
-            <svg viewBox="0 0 32 32">
+        <div class="core-ico" id="core-ico" role="img" data-i18n-title="misc.energy_title" title="塔卡的能源核心">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
                 <circle class="core-ring" cx="16" cy="16" r="12.5"/>
                 <circle class="core-arc" id="core-arc" cx="16" cy="16" r="12.5"/>
                 <path class="core-bolt" d="M17.4 9.6 L13.4 16.5 H16.1 L15 22.4 L19.8 15.3 H16.9 Z"/>
             </svg>
         </div>
-        <span id="battery-text">100%</span>
+        <span id="battery-text" aria-hidden="true">100%</span>
     </div>
 
     <button class="log-btn" id="log-btn" data-i18n-title="log.btn_title" title="旅程日志"></button>
@@ -71,164 +132,144 @@
             <div id="parent-body"></div>
         </div>
     </div>
+    <div class="age-band-overlay" id="age-band-overlay" hidden>
+        <div class="ach-modal age-band-modal" role="dialog" aria-modal="true" aria-labelledby="age-band-title">
+            <div class="am-title" id="age-band-title" data-i18n="age_band_picker.title">选择年龄段</div>
+            <p class="ab-note" data-i18n="age_band_picker.note">为孩子选择最合适的阅读方式</p>
+            <div class="ab-options">
+                <button class="ab-band" data-band="3-4" type="button">
+                    <span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 16v8l6 6"/></svg></span>
+                    <span class="ab-label" data-i18n="reader.age_seg_3_4">3-4 岁</span>
+                    <span class="ab-desc" data-i18n="age_band_picker.band_3_4">图多字少，家长陪读</span>
+                </button>
+                <button class="ab-band" data-band="4-5" type="button">
+                    <span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M18 22l6 6 10-10"/></svg></span>
+                    <span class="ab-label" data-i18n="reader.age_seg_4_5">4-5 岁</span>
+                    <span class="ab-desc" data-i18n="age_band_picker.band_4_5">图文搭配，慢慢自己选</span>
+                </button>
+                <button class="ab-band" data-band="5-6" type="button">
+                    <span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M16 24h16M24 16v16"/></svg></span>
+                    <span class="ab-label" data-i18n="reader.age_band_5_6">5-6 岁</span>
+                    <span class="ab-desc" data-i18n="age_band_picker.band_5_6">文字为主，自由探索</span>
+                </button>
+            </div>
+            <button class="ab-skip" type="button" data-i18n="age_band_picker.skip">跳过，使用 5-6 岁默认设置</button>
+        </div>
+    </div>
     <div class="settings-overlay" id="settings-overlay" hidden>
     <aside class="settings-panel reading-drawer" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1" hidden>
-        <header class="rd-heading"><div><span class="rd-eyebrow">TAKA TALES</span><h2 id="settings-title" data-i18n="reader.settings">阅读设置</h2></div><button id="settings-close" data-i18n-title="settings.close" data-i18n-label="settings.close">×</button></header>
-        <section class="rd-section"><h3 data-i18n="reader.paper_text">纸面与文字</h3><div id="rd-theme"></div><div class="rd-row"><span data-i18n="reader.language">语言</span><div id="rd-language"></div></div></section>
-        <section class="rd-section"><h3 data-i18n="reader.sound">声音</h3><div class="rd-row"><span data-i18n="reader.voice">语音朗读</span><div id="rd-speech"></div></div><div class="rd-row"><span id="sfx-label" data-i18n="reader.sfx">音效</span><button id="sfx-btn" type="button" aria-pressed="true" aria-labelledby="sfx-label"></button></div><label class="rd-volume" for="sp-volume"><span data-i18n="reader.volume">音量</span><output id="sp-volume-value">100%</output></label><input type="range" id="sp-volume" min="0" max="100" value="100" data-i18n-title="reader.volume"></section>
-        <section class="rd-section"><h3 data-i18n="reader.energy">塔卡的能量</h3><span id="sp-energy-value">100%</span></section>
-        <section class="rd-section rd-library"><h3 data-i18n="reader.collections">故事与收藏</h3><div class="rd-row"><span data-i18n="log.btn_title">旅程日志</span><div id="rd-log"></div></div><button id="rd-books" data-act="books" data-i18n="shelf.books">如我所书</button><button id="rd-codex" data-act="codex" data-i18n="shelf.codex">记忆库</button><div class="rd-row"><span data-i18n="ach.btn_title">成就</span><div id="rd-ach"></div></div><div class="rd-row" id="rd-parent-row"><span data-i18n="gate.parent">家长入口</span><div id="rd-parent"></div></div></section>
-        <details class="rd-section rd-advanced"><summary data-i18n="reader.more">更多设置</summary>
-        <label class="sp-toggle"><input type="checkbox" id="sp-enabled"> <span data-i18n="settings.allow_free">允许孩子自由发挥（需登录）</span></label>
-        <label class="sp-toggle"><input type="checkbox" id="sp-readchoices"> <span data-i18n="settings.read_choices">朗读选项（家长代读 / 大孩子可关）</span></label>
-        <label><span data-i18n="settings.rate">语速</span> <span id="sp-rate-val">0.95x</span>
-            <input type="range" id="sp-rate" min="0.5" max="1.5" step="0.05" value="0.95">
-        </label>
-        <label><span data-i18n="settings.layout">页面布局</span>
-            <select id="sp-layout">
-                <option value="auto" data-i18n="settings.layout_auto">自动</option>
-                <option value="book" data-i18n="settings.layout_book">翻页书</option>
-                <option value="vn" data-i18n="settings.layout_vn">小说</option>
-            </select>
-        </label>
+        <header class="rd-heading">
+            <div class="rd-title-group">
+                <h2 id="settings-title" data-i18n="reader.settings">阅读设置</h2>
+                <span class="rd-energy-badge"><span data-i18n="reader.energy_badge">塔卡能量</span> <strong id="sp-energy-value">100%</strong></span>
+            </div>
+            <button id="settings-close" data-i18n-title="settings.close" data-i18n-label="settings.close" aria-label="关闭">×</button>
+        </header>
 
-        <div class="sp-note" data-i18n="settings.note"></div></details>
+        <div class="rd-group">
+            <h3 class="rd-group-title" data-i18n="reader.core_reading">核心阅读</h3>
+            <section class="rd-card">
+                <div class="rd-row">
+                    <span class="rd-label" data-i18n="reader.language">语言</span>
+                    <div class="rd-ctrl" id="rd-language">
+                        <div class="rd-seg" id="rd-lang-seg" role="radiogroup" aria-label="语言">
+                            <button type="button" class="rd-seg-btn" role="radio" data-lang-seg="zh" aria-checked="true">中文</button>
+                            <button type="button" class="rd-seg-btn" role="radio" data-lang-seg="en" aria-checked="false">EN</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="rd-row">
+                    <span class="rd-label" data-i18n="reader.age_band">年龄段</span>
+                    <div class="rd-ctrl">
+                        <div class="rd-seg" id="rd-age-seg" role="radiogroup" aria-label="年龄段">
+                            <button type="button" class="rd-seg-btn" role="radio" data-age-seg="3-4" aria-checked="false" data-i18n="reader.age_seg_3_4">3-4 岁</button>
+                            <button type="button" class="rd-seg-btn" role="radio" data-age-seg="4-5" aria-checked="false" data-i18n="reader.age_seg_4_5">4-5 岁</button>
+                            <button type="button" class="rd-seg-btn" role="radio" data-age-seg="5-6" aria-checked="true" data-i18n="reader.age_seg_5_6">5-6 岁</button>
+                        </div>
+                        <select id="sp-age-band" data-no-picker="1" hidden>
+                            <option value="3-4" data-i18n="reader.age_seg_3_4">3-4 岁</option>
+                            <option value="4-5" data-i18n="reader.age_seg_4_5">4-5 岁</option>
+                            <option value="5-6" data-i18n="reader.age_band_5_6" selected>5-6 岁</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="rd-theme"></div>
+            </section>
+        </div>
+
+        <div class="rd-group">
+            <h3 class="rd-group-title" data-i18n="reader.sound">声音</h3>
+            <section class="rd-card">
+                <div class="rd-row">
+                    <span class="rd-label" data-i18n="reader.voice">语音朗读</span>
+                    <div class="rd-ctrl" id="rd-speech"></div>
+                </div>
+                <div class="rd-row">
+                    <span class="rd-label" id="sfx-label" data-i18n="reader.sfx">音效</span>
+                    <div class="rd-ctrl"><button id="sfx-btn" type="button" aria-pressed="true" aria-labelledby="sfx-label"></button></div>
+                </div>
+                <div class="rd-row rd-slider-row">
+                    <label class="rd-label" for="sp-volume" data-i18n="reader.volume">音量</label>
+                    <div class="rd-slider-ctrl">
+                        <input type="range" id="sp-volume" min="0" max="100" value="100" data-i18n-title="reader.volume">
+                        <output id="sp-volume-value">100%</output>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <details class="rd-accordion">
+            <summary class="rd-accordion-sum"><span data-i18n="reader.more_display_taka">塔卡外观与更多</span><svg class="rd-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="rd-accordion-body">
+                <div class="rd-group">
+                    <h4 class="rd-group-title" data-i18n="customization.title">给塔卡一点颜色</h4>
+                    <section class="rd-card">
+                        <div class="rd-row" id="sp-taka-look-edit-row"><span class="rd-label" data-i18n="customization.edit">重新上色</span><button id="sp-taka-look-edit" class="rd-pill-btn" type="button" data-i18n="customization.edit_btn" data-i18n-label="customization.edit_aria">重开</button></div>
+                        <div class="rd-row"><span class="rd-label" data-i18n="customization.reset">恢复原样</span><button id="sp-taka-look-reset" class="rd-pill-btn" type="button" data-i18n-label="customization.reset_aria" aria-label="清除颜色和喷涂">清除</button></div>
+                        <div class="rd-row" id="sp-taka-voice-row"><span class="rd-label" data-i18n="reader.taka_voice">塔卡声线</span><button id="sp-taka-voice" class="rd-pill-btn" type="button" aria-haspopup="dialog" data-i18n-title="reader.taka_voice_change"></button></div>
+                    </section>
+                </div>
+
+                <div class="rd-group">
+                    <h4 class="rd-group-title" data-i18n="reader.collections">故事与收藏</h4>
+                    <section class="rd-card rd-library">
+                        <div class="rd-row rd-nav-row"><span class="rd-label" data-i18n="log.btn_title">旅程日志</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg><div id="rd-log"></div></div>
+                        <button id="rd-books" class="rd-nav-btn" type="button" data-act="books"><span data-i18n="shelf.books">如我所书</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg></button>
+                        <button id="rd-codex" class="rd-nav-btn" type="button" data-act="codex"><span data-i18n="shelf.codex">记忆库</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg></button>
+                        <div class="rd-row rd-nav-row"><span class="rd-label" data-i18n="ach.btn_title">成就</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg><div id="rd-ach"></div></div>
+                    </section>
+                </div>
+
+                <div class="rd-group">
+                    <h4 class="rd-group-title" data-i18n="reader.more">更多设置</h4>
+                    <section class="rd-card rd-advanced">
+                        <label class="sp-toggle"><input type="checkbox" id="sp-enabled"> <span data-i18n="settings.allow_free">允许自由发挥</span></label>
+                        <label class="sp-toggle"><input type="checkbox" id="sp-pinyin"> <span data-i18n="settings.show_pinyin">显示拼音</span></label>
+                        <label class="sp-toggle"><input type="checkbox" id="sp-readchoices"> <span data-i18n="settings.read_choices">朗读选项</span></label>
+                        <div class="rd-row rd-slider-row">
+                            <label class="rd-label" for="sp-rate" data-i18n="settings.rate">语速</label>
+                            <div class="rd-slider-ctrl">
+                                <input type="range" id="sp-rate" min="0.5" max="2" step="0.05" value="0.95">
+                                <span id="sp-rate-val">0.95x</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </details>
+
+        <section class="rd-card rd-parent-card">
+            <div class="rd-row rd-nav-row" id="rd-parent-row"><span class="rd-label" data-i18n="reader.parent_account">登录与孩子档案</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg><div id="rd-parent"></div></div>
+            <div class="rd-row rd-nav-row" id="rd-dash-row"><span class="rd-label" data-i18n="reader.parent_dashboard">家长后台</span><svg class="rd-chev" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg><div id="rd-dash"></div></div>
+        </section>
+
         <div class="sp-nav"><button id="sp-toshelf"><span class="sp-shelf-ico"></span><span data-i18n="settings.to_shelf">保存并返回书架</span></button><button id="sp-logout" hidden data-i18n="auth.logout">退出登录</button></div>
     </aside></div>
     <div class="ai-status" id="ai-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="toast" id="toast"></div>
 
 <svg class="shell-defs" aria-hidden="true"><defs><filter id="title-water-edge" x="-15%" y="-25%" width="130%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".022 .08" numOctaves="2" seed="7" result="water"/><feDisplacementMap in="SourceGraphic" in2="water" scale=".85" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="paper-edge" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter></defs></svg>
-<section id="start-gate" class="start-gate" hidden><div class="depth-world" aria-hidden="true"></div><div class="depth-rays" aria-hidden="true"></div><div class="depth-front" aria-hidden="true"><svg class="depth-weed left" viewBox="0 0 100 220" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M40 220 C75 150 10 110 45 38 M58 220 C30 150 83 85 68 10 M24 220 C43 176 15 142 28 110"/></svg><svg class="depth-weed right" viewBox="0 0 100 220" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M40 220 C75 150 10 110 45 38 M58 220 C30 150 83 85 68 10"/></svg><div class="depth-motes"></div></div><div class="torch-overlay" id="torchOverlay" aria-hidden="true"></div><span class="torch-clue one" data-clue="one" aria-hidden="true">光在动。</span><span class="torch-clue two" data-clue="two" aria-hidden="true">我想知道。</span><header class="cover-header"><span class="brand-small">TAKA TALES</span><button class="quiet" id="gate-parent"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/></svg><span data-i18n="gate.parent">家长入口</span></button></header><div class="cover-title"><h1><span class="opening-title-label" data-i18n="gate.title">塔卡</span></h1><span class="title-mark" aria-hidden="true">TAKA · TALES FROM THE SEA</span><p >海底很亮。有很多光。</p></div><button id="gate-btn" class="wake" aria-label="轻触呼吸灯，唤醒塔卡" disabled><div class="wake-art"><div class="wake-arc" aria-hidden="true"></div><svg viewBox="0 0 220 210" aria-label="塔卡">
-    <defs>
-        <linearGradient id="tk-tkBlueMetal-cover" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#90a4ae" />
-            <stop offset="55%" stop-color="#607d8b" />
-            <stop offset="100%" stop-color="#455a64" />
-        </linearGradient>
-        <linearGradient id="tk-hoseMetal-cover" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#78909c" />
-            <stop offset="50%" stop-color="#cfd8dc" />
-            <stop offset="100%" stop-color="#546e7a" />
-        </linearGradient>
-        <radialGradient id="tk-glassConvex-cover" cx="0.35" cy="0.3" r="0.75">
-            <stop offset="0%" stop-color="#263238" />
-            <stop offset="70%" stop-color="#102027" />
-            <stop offset="100%" stop-color="#050b0e" />
-        </radialGradient>
-        <radialGradient id="tk-tkEye-cover" cx="0.5" cy="0.45" r="0.6">
-            <stop offset="0%" stop-color="#fff8df" />
-            <stop offset="55%" stop-color="#ffb703" />
-            <stop offset="100%" stop-color="#916700" />
-        </radialGradient>
-        <g id="tk-screwTight-cover">
-            <circle r="3.2" fill="#455a64" stroke="#1c313a" stroke-width="1" />
-            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#263238" />
-        </g>
-        <g id="tk-screwLoose-cover" class="tk-loose-screw">
-            <circle cx="0.8" cy="1" r="3.5" fill="#102027" opacity="0.5" />
-            <circle r="3.4" fill="#607d8b" stroke="#37474f" stroke-width="1.2" />
-            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#1c313a" />
-            <line x1="-2" y1="2.2" x2="2" y2="2.2" stroke="#ffb703" stroke-width="0.8" opacity="0.8" />
-        </g>
-        <g id="tk-screwMissing-cover">
-            <circle r="3.4" fill="#0d1518" stroke="#1c313a" stroke-width="1" />
-            <circle r="2" fill="#05080a" />
-            <path d="M -2.8 -1 C -3.5 0.5, -2 2.8, 0 3 C 1.5 3.1, 2.8 1.8, 2.5 0" fill="none" stroke="#2e7d32" stroke-width="1" opacity="0.85" />
-        </g>
-        <g id="tk-hoseRing-cover">
-            <ellipse cx="0" cy="0" rx="4.5" ry="2" fill="url(#tk-hoseMetal-cover)" stroke="#263238" stroke-width="1" />
-        </g>
-        <filter id="tk-edge-cover" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="tk-grain-cover" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="13" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.18 0" result="tint" />
-            <feComposite in="tint" in2="SourceGraphic" operator="in" result="texture" />
-            <feBlend in="SourceGraphic" in2="texture" mode="multiply" />
-        </filter>
-        <g id="tk-arms-cover">
-            <g id="tk-armLeft-cover">
-                <circle cx="58" cy="112" r="5.5" fill="#546e7a" stroke="#1c313a" stroke-width="1.5" />
-                <use href="#tk-hoseRing-cover" x="52" y="115" transform="rotate(-15 52 115)" />
-                <use href="#tk-hoseRing-cover" x="46" y="120" transform="rotate(-25 46 120)" />
-                <use href="#tk-hoseRing-cover" x="41" y="126" transform="rotate(-35 41 126)" />
-                <use href="#tk-hoseRing-cover" x="37" y="133" transform="rotate(-40 37 133)" />
-                <use href="#tk-hoseRing-cover" x="34" y="140" transform="rotate(-30 34 140)" />
-                <rect x="27" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-                <path d="M 27 148 C 22 148 18 153 21 159 C 23 155 26 151 29 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-                <path d="M 34 148 C 39 148 43 153 40 159 C 38 155 35 151 32 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-            </g>
-            <g id="tk-armRight-cover">
-                <circle cx="162" cy="112" r="5.5" fill="#546e7a" stroke="#1c313a" stroke-width="1.5" />
-                <use href="#tk-hoseRing-cover" x="168" y="115" transform="rotate(15 168 115)" />
-                <use href="#tk-hoseRing-cover" x="174" y="120" transform="rotate(25 174 120)" />
-                <use href="#tk-hoseRing-cover" x="179" y="126" transform="rotate(35 179 126)" />
-                <use href="#tk-hoseRing-cover" x="183" y="133" transform="rotate(40 183 133)" />
-                <use href="#tk-hoseRing-cover" x="186" y="140" transform="rotate(30 186 140)" />
-                <rect x="184" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-                <path d="M 184 148 C 179 148 175 153 178 159 C 180 155 183 151 186 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-                <path d="M 191 148 C 196 148 200 153 197 159 C 195 155 192 151 189 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-            </g>
-        </g>
-        <g id="tk-legs-cover">
-            <rect x="78" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <line x1="78" y1="150" x2="92" y2="150" stroke="#263238" stroke-width="1" />
-            <rect x="81" y="158" width="8" height="12" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-            <ellipse cx="85" cy="172" rx="13" ry="4" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-            <rect x="128" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <line x1="128" y1="150" x2="142" y2="150" stroke="#263238" stroke-width="1" />
-            <rect x="131" y="158" width="8" height="12" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-            <ellipse cx="135" cy="172" rx="13" ry="4" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-        </g>
-        <g id="tk-legs-stub-cover">
-            <rect x="78" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <ellipse cx="85" cy="154" rx="11" ry="3" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-            <rect x="128" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <ellipse cx="135" cy="154" rx="11" ry="3" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-        </g>
-        <g id="tk-shell-cover">
-            <rect x="60" y="45" width="100" height="102" rx="12" fill="url(#tk-tkBlueMetal-cover)" stroke="#1c313a" stroke-width="3.5" stroke-linejoin="round" style="filter: url(#tk-grain-cover);" />
-            <circle cx="110" cy="88" r="30" fill="url(#tk-glassConvex-cover)" stroke="#1c313a" stroke-width="3" />
-            <path d="M 88 78 A 24 24 0 0 1 128 72" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3" stroke-linecap="round" />
-            <use href="#tk-screwTight-cover" x="110" y="53" />
-            <use href="#tk-screwMissing-cover" x="110" y="123" />
-            <use href="#tk-screwTight-cover" x="68" y="56" />
-            <use href="#tk-screwTight-cover" x="68" y="78" />
-            <use href="#tk-screwTight-cover" x="68" y="100" />
-            <use href="#tk-screwTight-cover" x="68" y="122" />
-            <use href="#tk-screwTight-cover" x="152" y="56" />
-            <use href="#tk-screwTight-cover" x="152" y="78" />
-            <use href="#tk-screwTight-cover" x="152" y="100" />
-            <use href="#tk-screwLoose-cover" x="152" y="122" />
-            <rect x="88" y="132" width="44" height="9" rx="3" fill="#102027" stroke="#1c313a" stroke-width="1.2" />
-            <circle cx="95" cy="136.5" r="2.5" fill="#00e676" class="tk-status-dot" />
-            <circle cx="110" cy="136.5" r="2.5" fill="#37474f" />
-            <circle cx="125" cy="136.5" r="2.5" fill="#37474f" />
-        </g>
-        <g id="takaBody-cover">
-            <use href="#tk-arms-cover" />
-            <use href="#tk-legs-cover" />
-            <use href="#tk-shell-cover" />
-            <ellipse cx="110" cy="192" rx="50" ry="6" fill="#000" opacity=".3" />
-        </g>
-        <g id="takaBodySwim-cover">
-            <use href="#tk-arms-cover" />
-            <use href="#tk-legs-stub-cover" />
-            <use href="#tk-shell-cover" />
-            <ellipse cx="110" cy="178" rx="36" ry="6" fill="#000" opacity=".18" />
-        </g>
-    </defs>
-    <g class="tk-art" filter="url(#tk-edge-cover)">
-        <g class="takaBody">
-            <use href="#takaBodySwim-cover" />
-        </g>
-        <circle class="eyeGlow" cx="110" cy="88" r="14" fill="url(#tk-tkEye-cover)" />
-        <circle class="eyeHi" cx="105" cy="83" r="3" fill="#ffffff" opacity="0.9" />
-    </g>
-</svg></div><span class="wake-note" data-t="wake">叫醒塔卡，翻开故事</span></button><div class="wake-ambient" aria-hidden="true"><svg class="wake-fish one" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 15 Q29 -3 52 12 l12 -8 v22 l-12 -9 Q29 32 8 15Z"/><circle cx="21" cy="12" r="1"/></svg><svg class="wake-fish two" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 15 Q29 -3 52 12 l12 -8 v22 l-12 -9 Q29 32 8 15Z"/></svg></div><div class="wake-ripple" aria-hidden="true"></div><div class="sea-dots"><i></i><i></i><i></i></div><p class="cover-line" data-t="tagline">一只旧机器人。和你一起，听听上面的风声。</p></section>
+<section id="start-gate" class="start-gate" hidden><div class="depth-world" aria-hidden="true"></div><div class="depth-rays" aria-hidden="true"></div><div class="depth-front" aria-hidden="true"><svg class="depth-weed left" viewBox="0 0 100 220" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M40 220 C75 150 10 110 45 38 M58 220 C30 150 83 85 68 10 M24 220 C43 176 15 142 28 110"/></svg><svg class="depth-weed right" viewBox="0 0 100 220" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M40 220 C75 150 10 110 45 38 M58 220 C30 150 83 85 68 10"/></svg><div class="depth-motes"></div></div><div class="torch-overlay" id="torchOverlay" aria-hidden="true"></div><span class="torch-clue one" data-clue="one" aria-hidden="true">光在动。</span><span class="torch-clue two" data-clue="two" aria-hidden="true">我想知道。</span><header class="cover-header"><span class="brand-small">TAKA TALES</span><button class="quiet" id="gate-parent"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/></svg><span data-i18n="gate.parent">家长入口</span></button></header><div class="cover-title"><h1><span class="opening-title-label" data-i18n="gate.title">塔卡</span></h1><span class="title-mark" aria-hidden="true">TAKA · TALES FROM THE SEA</span><p data-i18n="gate.subtitle">海底很亮。有很多光。</p></div><button id="gate-btn" class="wake" aria-label="轻触呼吸灯，唤醒塔卡" data-i18n-label="shell.wake" disabled><div class="wake-art" data-taka-asset="cover"><div class="wake-arc" aria-hidden="true"></div></div><span class="wake-note">叫醒塔卡，翻开故事</span></button><div class="wake-ambient" aria-hidden="true"><svg class="wake-fish one" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 15 Q29 -3 52 12 l12 -8 v22 l-12 -9 Q29 32 8 15Z"/><circle cx="21" cy="12" r="1"/></svg><svg class="wake-fish two" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 15 Q29 -3 52 12 l12 -8 v22 l-12 -9 Q29 32 8 15Z"/></svg></div><div class="wake-ripple" aria-hidden="true"></div><div class="sea-dots"><i></i><i></i><i></i></div><p class="cover-line" data-i18n="gate.tagline">一只旧机器人。和你一起，听听上面的风声。</p></section>
 
     <main class="shelf-screen" id="shelf-screen" hidden></main>
 
@@ -247,147 +288,21 @@
         </div>
     </div>
 
-    <div class="taka-figure st-standby" id="taka-figure">
-        <!-- 思考演出（st-pondering 时浮现）：思想泡泡，三圆点依次跳动 -->
-        <div class="thought-bubble" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="taka-figure st-standby" id="taka-figure" data-taka-asset="main">
+        <!-- 等待演出（body[data-voice-wait]）：脚下淡影 + 头顶水泡 + 头边视觉气泡；读屏文案在 #ai-status -->
+        <div class="taka-wait-shadow" aria-hidden="true"></div>
+        <div class="taka-contact-shadow" aria-hidden="true"></div>
+        <div class="wait-bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wait-words-bubble" aria-hidden="true" hidden></div>
         <!-- Gemini 1013 手绘金属机体；保留 takaBody 双模式与 eyeGlow / eyeHi 状态接口。 -->
-        <svg viewBox="0 0 220 210" aria-label="塔卡">
-    <defs>
-        <linearGradient id="tk-tkBlueMetal" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#90a4ae" />
-            <stop offset="55%" stop-color="#607d8b" />
-            <stop offset="100%" stop-color="#455a64" />
-        </linearGradient>
-        <linearGradient id="tk-hoseMetal" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#78909c" />
-            <stop offset="50%" stop-color="#cfd8dc" />
-            <stop offset="100%" stop-color="#546e7a" />
-        </linearGradient>
-        <radialGradient id="tk-glassConvex" cx="0.35" cy="0.3" r="0.75">
-            <stop offset="0%" stop-color="#263238" />
-            <stop offset="70%" stop-color="#102027" />
-            <stop offset="100%" stop-color="#050b0e" />
-        </radialGradient>
-        <radialGradient id="tk-tkEye" cx="0.5" cy="0.45" r="0.6">
-            <stop offset="0%" stop-color="#fff8df" />
-            <stop offset="55%" stop-color="#ffb703" />
-            <stop offset="100%" stop-color="#916700" />
-        </radialGradient>
-        <g id="tk-screwTight">
-            <circle r="3.2" fill="#455a64" stroke="#1c313a" stroke-width="1" />
-            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#263238" />
-        </g>
-        <g id="tk-screwLoose" class="tk-loose-screw">
-            <circle cx="0.8" cy="1" r="3.5" fill="#102027" opacity="0.5" />
-            <circle r="3.4" fill="#607d8b" stroke="#37474f" stroke-width="1.2" />
-            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#1c313a" />
-            <line x1="-2" y1="2.2" x2="2" y2="2.2" stroke="#ffb703" stroke-width="0.8" opacity="0.8" />
-        </g>
-        <g id="tk-screwMissing">
-            <circle r="3.4" fill="#0d1518" stroke="#1c313a" stroke-width="1" />
-            <circle r="2" fill="#05080a" />
-            <path d="M -2.8 -1 C -3.5 0.5, -2 2.8, 0 3 C 1.5 3.1, 2.8 1.8, 2.5 0" fill="none" stroke="#2e7d32" stroke-width="1" opacity="0.85" />
-        </g>
-        <g id="tk-hoseRing">
-            <ellipse cx="0" cy="0" rx="4.5" ry="2" fill="url(#tk-hoseMetal)" stroke="#263238" stroke-width="1" />
-        </g>
-        <filter id="tk-edge" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="tk-grain" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="13" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.18 0" result="tint" />
-            <feComposite in="tint" in2="SourceGraphic" operator="in" result="texture" />
-            <feBlend in="SourceGraphic" in2="texture" mode="multiply" />
-        </filter>
-        <g id="tk-arms">
-            <g id="tk-armLeft">
-                <circle cx="58" cy="112" r="5.5" fill="#546e7a" stroke="#1c313a" stroke-width="1.5" />
-                <use href="#tk-hoseRing" x="52" y="115" transform="rotate(-15 52 115)" />
-                <use href="#tk-hoseRing" x="46" y="120" transform="rotate(-25 46 120)" />
-                <use href="#tk-hoseRing" x="41" y="126" transform="rotate(-35 41 126)" />
-                <use href="#tk-hoseRing" x="37" y="133" transform="rotate(-40 37 133)" />
-                <use href="#tk-hoseRing" x="34" y="140" transform="rotate(-30 34 140)" />
-                <rect x="27" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-                <path d="M 27 148 C 22 148 18 153 21 159 C 23 155 26 151 29 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-                <path d="M 34 148 C 39 148 43 153 40 159 C 38 155 35 151 32 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-            </g>
-            <g id="tk-armRight">
-                <circle cx="162" cy="112" r="5.5" fill="#546e7a" stroke="#1c313a" stroke-width="1.5" />
-                <use href="#tk-hoseRing" x="168" y="115" transform="rotate(15 168 115)" />
-                <use href="#tk-hoseRing" x="174" y="120" transform="rotate(25 174 120)" />
-                <use href="#tk-hoseRing" x="179" y="126" transform="rotate(35 179 126)" />
-                <use href="#tk-hoseRing" x="183" y="133" transform="rotate(40 183 133)" />
-                <use href="#tk-hoseRing" x="186" y="140" transform="rotate(30 186 140)" />
-                <rect x="184" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-                <path d="M 184 148 C 179 148 175 153 178 159 C 180 155 183 151 186 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-                <path d="M 191 148 C 196 148 200 153 197 159 C 195 155 192 151 189 149 Z" fill="#263238" stroke="#1c313a" stroke-width="1" />
-            </g>
-        </g>
-        <g id="tk-legs">
-            <rect x="78" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <line x1="78" y1="150" x2="92" y2="150" stroke="#263238" stroke-width="1" />
-            <rect x="81" y="158" width="8" height="12" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-            <ellipse cx="85" cy="172" rx="13" ry="4" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-            <rect x="128" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <line x1="128" y1="150" x2="142" y2="150" stroke="#263238" stroke-width="1" />
-            <rect x="131" y="158" width="8" height="12" fill="#37474f" stroke="#1c313a" stroke-width="1.2" />
-            <ellipse cx="135" cy="172" rx="13" ry="4" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-        </g>
-        <g id="tk-legs-stub">
-            <rect x="78" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <ellipse cx="85" cy="154" rx="11" ry="3" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-            <rect x="128" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#1c313a" stroke-width="1.5" />
-            <ellipse cx="135" cy="154" rx="11" ry="3" fill="#263238" stroke="#1c313a" stroke-width="1.5" />
-        </g>
-        <g id="tk-shell">
-            <rect x="60" y="45" width="100" height="102" rx="12" fill="url(#tk-tkBlueMetal)" stroke="#1c313a" stroke-width="3.5" stroke-linejoin="round" style="filter: url(#tk-grain);" />
-            <circle cx="110" cy="88" r="30" fill="url(#tk-glassConvex)" stroke="#1c313a" stroke-width="3" />
-            <path d="M 88 78 A 24 24 0 0 1 128 72" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3" stroke-linecap="round" />
-            <use href="#tk-screwTight" x="110" y="53" />
-            <use href="#tk-screwMissing" x="110" y="123" />
-            <use href="#tk-screwTight" x="68" y="56" />
-            <use href="#tk-screwTight" x="68" y="78" />
-            <use href="#tk-screwTight" x="68" y="100" />
-            <use href="#tk-screwTight" x="68" y="122" />
-            <use href="#tk-screwTight" x="152" y="56" />
-            <use href="#tk-screwTight" x="152" y="78" />
-            <use href="#tk-screwTight" x="152" y="100" />
-            <use href="#tk-screwLoose" x="152" y="122" />
-            <rect x="88" y="132" width="44" height="9" rx="3" fill="#102027" stroke="#1c313a" stroke-width="1.2" />
-            <circle cx="95" cy="136.5" r="2.5" fill="#00e676" class="tk-status-dot" />
-            <circle cx="110" cy="136.5" r="2.5" fill="#37474f" />
-            <circle cx="125" cy="136.5" r="2.5" fill="#37474f" />
-        </g>
-        <g id="takaBody">
-            <use href="#tk-arms" />
-            <use href="#tk-legs" />
-            <use href="#tk-shell" />
-            <ellipse cx="110" cy="192" rx="50" ry="6" fill="#000" opacity=".3" />
-        </g>
-        <g id="takaBodySwim">
-            <use href="#tk-arms" />
-            <use href="#tk-legs-stub" />
-            <use href="#tk-shell" />
-            <ellipse cx="110" cy="178" rx="36" ry="6" fill="#000" opacity=".18" />
-        </g>
-    </defs>
-    <g class="tk-art" filter="url(#tk-edge)">
-        <g class="takaBody">
-            <use href="#takaBody" />
-        </g>
-        <circle class="eyeGlow" cx="110" cy="88" r="14" fill="url(#tk-tkEye)" />
-        <circle class="eyeHi" cx="105" cy="83" r="3" fill="#ffffff" opacity="0.9" />
-    </g>
-</svg>
+
     </div>
 
     <div class="dialog" id="dialog">
         <div class="speaker" id="speaker-label">塔 卡</div>
         <div class="story-text" id="story-text"></div>
         <div class="listen-bar" id="listen-bar">
-            <span data-i18n="engine.listen_bar">风声。呼呼。正在收听...</span>
+            <span data-i18n="engine.listen_bar">轻点文字框继续</span>
             <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
         <div class="choices" id="choices"></div>
@@ -399,6 +314,10 @@
     <!-- 横屏绘本舞台：book-mode 时由 book.ts 填充 spread 双页（显隐由 CSS 管，不用 hidden） -->
     <div id="book-stage"></div>
 </div>
+
+<!-- P0-1（spec §4.2）全局常驻退出：必须留在 #stage 与 game-content 之外，
+     任何抽屉/模态的 inert 作用域都盖不到它；层级见 reader-stage.css。 -->
+<button id="exit-to-shelf" data-i18n-label="engine.exit_go_back"><span aria-hidden="true">←</span><span data-i18n="engine.exit_go_back"></span></button>
 
 <!-- 窄屏进故事的横屏提示（可勾不再提示） -->
 <div class="rotate-hint" id="rotate-hint" hidden>

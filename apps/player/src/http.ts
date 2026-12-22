@@ -4,7 +4,7 @@ import { errorMessage } from './errors';
 export class ApiError extends Error {
     constructor(public readonly status: number, message: string) { super(message); }
 }
-export interface RequestOptions { method?: string; body?: unknown; headers?: Record<string, string> }
+export interface RequestOptions { method?: string; body?: unknown; headers?: Record<string, string>; signal?: AbortSignal }
 
 function responseMessage(data: unknown, status: number): string {
     if (typeof data === 'object' && data !== null && 'detail' in data && data.detail) {
@@ -40,6 +40,11 @@ export async function requestJson<T>(url: string, opts: RequestOptions, token: s
     for (let attempt = 0; attempt < 2; attempt++) {
         if (attempt) await new Promise(resolve => setTimeout(resolve, 400));
         const controller = new AbortController();
+        // 调用方取消（如关闭 AI 抽屉）与内部超时共用同一路径：abort → fetch 抛错 → 408，不重试不回退 XHR。
+        if (opts.signal) {
+            if (opts.signal.aborted) controller.abort();
+            else opts.signal.addEventListener('abort', () => controller.abort(), { once: true });
+        }
         // Generation can take two LLM attempts plus classification on a small server.
         const timeout = setTimeout(() => controller.abort(), 120000);
         try {

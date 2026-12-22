@@ -17,6 +17,17 @@ export function selectedChild(): ChildInfo | undefined {
     return session.children.find(c => c.id === session.childId);
 }
 
+/** 能用去服务端校验/记账的孩子档案 id（2026-11-18）。
+ *  - 档案在 /api/auth/me 列表里 → 用它
+ *  - 列表已拉取但没有它（被彻底删除 / 在回收站 / 换了账号的残留）→ null，调用方改走游客通道
+ *  - 列表还没拉取（冷启动第一拍）→ 沿用 localStorage 值，保持旧行为
+ *  localStorage 的 taka_child_id 不能直接当授权凭据用：它只是上一位玩家的选择。 */
+export function generationChildId(): number | null {
+    if (!session.token) return null;
+    if (session.children.length === 0) return session.childId;
+    return session.children.some(c => c.id === session.childId) ? session.childId : null;
+}
+
 export function setToken(token: string): void {
     session.token = token;
     localStorage.setItem("taka_token", token);

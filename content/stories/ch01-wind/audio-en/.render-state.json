@@ -1,1802 +1,1976 @@
 {
- "ask_wind/01_taka.mp3": {
-  "hash": "8dabc96035a1e0726fe96709c0ae2bc0c22e0bde",
-  "who": "taka",
-  "text": "Where do you come from?",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c4d7d79967fe1a952e7ffd18fdd5f62f401037af1f284944c07acbcd307fca3d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/02_narrator.mp3": {
-  "hash": "4d88878b76d16fe21b7054d495c600f07ca2bfef",
-  "who": "narrator",
-  "text": "asks Taka.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7ac46614046e42929211dc0bfafc17e3a79cb6ad501d79c3192b299f0b2ca134",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/03_seagull.mp3": {
-  "hash": "3bff00a1d079cf3fd857771050a49753c59a3011",
-  "who": "seagull",
-  "text": "I come from where the clouds live,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongcally_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "707a98565fc4159bb4d636cd7ef4fc24e2b7de23acfcd402ba55c0b20dfdc2dd",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/04_narrator.mp3": {
-  "hash": "ea29a5f87c037820ef7a93c0a0200f0a5d9cb3a2",
-  "who": "narrator",
-  "text": "says the seagull.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "35c17404e3879ffb68d22b26cd7b3a18ebca27b778a61fb975c01bd1a5d6e0d8",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/05_taka.mp3": {
-  "hash": "7eba479b2466bb3a922882c45a05756f554e0769",
-  "who": "taka",
-  "text": "What are clouds?",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "dbec1c6702a12dd6bcd9b8ee4a36f73be3b4cef408b8ed864f6ecf95273ba7f4",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/06_seagull.mp3": {
-  "hash": "228b3524ce9dd924145feae97328f5815ea7c406",
-  "who": "seagull",
-  "text": "Clouds are the sea in the sky. You cannot hold them.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongcally_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "59f03db4aa1ea9e83e650948960627cf315efbafaa691a8bbc97ef566d565d84",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/07_narrator.mp3": {
-  "hash": "832ec0fd631438cf841221024c3a13c938a7f483",
-  "who": "narrator",
-  "text": "The Sun rises, slow and warm.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6422e1f55251cd33132488e21d18039d3231a179348aecf97585780cb92775c5",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/choices.mp3": {
-  "hash": "0caf9ecaf9f5f4a22fd18bcce83786ccd6457939",
-  "who": "narrator",
-  "text": "Continue.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "731c532857d754b2f9d7f73e82a7be85c62b0121cb664791ad9ec9264ce3d16b",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/01_narrator.mp3": {
-  "hash": "46511c222bb3b590a15cb5d97b396bc7e8edb956",
-  "who": "narrator",
-  "text": "Taka stays.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "38394b6d0f0857a65895af40a1b4eb4d124cbc72bd3743abe8e7b750af1a0e78",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/02_narrator.mp3": {
-  "hash": "bdbc787e493747fff64bada86dfad61f314f43bd",
-  "who": "narrator",
-  "text": "Taka cleans the coral.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "d2dc83e0c3890360c391580abcad0832287541c604feb75259ffc5a55d1d5c5d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/03_narrator.mp3": {
-  "hash": "af6609cf4e82115bac8c8f0acfb7b4c721ef9ac6",
-  "who": "narrator",
-  "text": "At night, Taka's light stays on.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "06e75105561b7dfd783b9df1716b04fd94a1ae8275b98827f63d37bd58e49828",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/04_narrator.mp3": {
-  "hash": "f79203f92214c41127aadf9be02c986e37e88c62",
-  "who": "narrator",
-  "text": "Taka cannot sleep.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "93a810a6402ac5b6dfb734519e069240edd74b427ab6e7a58261f944f016886b",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/05_narrator.mp3": {
-  "hash": "020aaceea648c48be90dc850f1a1524560398dc7",
-  "who": "narrator",
-  "text": "Ooo... ooo...",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "60e848534fd4d7b7b8893df65812f3fff4b5a2d269d200c4ca53bf02f3aae80d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/06_narrator.mp3": {
-  "hash": "020aaceea648c48be90dc850f1a1524560398dc7",
-  "who": "narrator",
-  "text": "Ooo... ooo...",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "60e848534fd4d7b7b8893df65812f3fff4b5a2d269d200c4ca53bf02f3aae80d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/04_narrator.mp3": {
-  "hash": "020aaceea648c48be90dc850f1a1524560398dc7",
-  "who": "narrator",
-  "text": "Ooo... ooo...",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "60e848534fd4d7b7b8893df65812f3fff4b5a2d269d200c4ca53bf02f3aae80d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/04_narrator.mp3": {
-  "hash": "020aaceea648c48be90dc850f1a1524560398dc7",
-  "who": "narrator",
-  "text": "Ooo... ooo...",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "60e848534fd4d7b7b8893df65812f3fff4b5a2d269d200c4ca53bf02f3aae80d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/06_narrator.mp3": {
-  "hash": "020aaceea648c48be90dc850f1a1524560398dc7",
-  "who": "narrator",
-  "text": "Ooo... ooo...",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "60e848534fd4d7b7b8893df65812f3fff4b5a2d269d200c4ca53bf02f3aae80d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/06_narrator.mp3": {
-  "hash": "6a7f050f3f4ddbd01b4caa73dd8b6e9d4b0bf59d",
-  "who": "narrator",
-  "text": "The sound is still there.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "f9be04507c20732a5adfb40b0df4c3d3e78b83a439bf9286084e6e08931a44ba",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/choices.mp3": {
-  "hash": "b02d69615ce35f7d9137fd969a44a8719c03ca73",
-  "who": "narrator",
-  "text": "A. Close your eyes and sleep. Or tell me your own idea.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "87b937fdcc0be4477c25fa66d220013f1d1848b087dbdf693c3fe3bb4229d951",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/01_narrator.mp3": {
-  "hash": "22d7a816ce03a02a3111ae662ef02aea1f235cb8",
-  "who": "narrator",
-  "text": "The Sun rises. It shines on Taka. It shines on the seagull.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "34d0ed121f1e167646900cdf8506c2e09c8f9fe77231cba4e1bcc29e20d6653f",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/02_narrator.mp3": {
-  "hash": "1b8923fb410eab021bf5ae9171f19a76b5a20808",
-  "who": "narrator",
-  "text": "Taka's battery is low.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "f80f6c892561f6ea2a244cd0a1a4cef6e0c49bdc815f9a0b996c121df3ea862a",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/03_narrator.mp3": {
-  "hash": "b99f6f3aa8403a9bcacfd0f21e6dca2634c25bbf",
-  "who": "narrator",
-  "text": "The Old Machine calls, weak and far.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bf64efdc63422f7a60a2e7d4e2cb50523aaa7a9a9f9c68b755d170c4cb23cf86",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/04_oldmachine.mp3": {
-  "hash": "127e8965a8e2479ccbfc910023f540148843fdb2",
-  "who": "oldmachine",
-  "text": "Come back.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongdavid_v3",
-   "rate": 0.9,
-   "pitch": 0.95,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "b148219aa3dbc2e3052a0056e2222ff940a43f2abf9f799220d94d81c43bd6db",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/05_narrator.mp3": {
-  "hash": "2b7c36f654ea68b1afbd17b6d0ad2629be303bc4",
-  "who": "narrator",
-  "text": "Taka looks at the surface. The wind is still here.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9b37cfe4830b5ddf78e30c1f28045bc8a0fa1da6fa8c588193cd90707a562b9f",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/06_narrator.mp3": {
-  "hash": "2cc818b4ce6a415eeb87ec1723ce44c15773592b",
-  "who": "narrator",
-  "text": "The seagull says,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "f5afc8bc896100d6401261c4cd6065d33d621e0fad911fc7ed2a622e61503102",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/07_seagull.mp3": {
-  "hash": "3b4b9643c803545b4f7d03982d3c30215f2eacf0",
-  "who": "seagull",
-  "text": "You choose. I will not choose for you.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongcally_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "99623b62fa8b2ee500546d53b1a8005a1b14a1914ce07ef4e19bc87c530f0de7",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/08_narrator.mp3": {
-  "hash": "37fc2a29e01261ce737f5da66cf32be583125ee0",
-  "who": "narrator",
-  "text": "Taka's light blinks. One. Two. Three.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "713c1a02d05e68c94b299dfee7ab44a14f0dc66a0f0124f57f3677e3682591ba",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/choices.mp3": {
-  "hash": "ff84c5fa223b949b409b96e5460ee42581bb540c",
-  "who": "narrator",
-  "text": "You choose. A. Dive back to recharge. B. Listen one more minute.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a717436010a395d77b92c98832b81f63691a480d352f698ce6af8e7c73d9e282",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/coral.science.mp3": {
-  "hash": "0b266bcae17acc5e249e02714bfcf8038869515d",
-  "who": "narrator",
-  "text": "Coral looks like stone, but it is actually a huge family of tiny animals.Each tiny animal is called a coral polyp, only the size of a sesame seed.Generation after generation, polyps live together and build hard little houses.A coral reef is home to so many sea animals.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "d22899f78d318cc0a04f9bc0119d2836cc1c2415f6c08fde155786d46a1ac51a",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/coral.taka.mp3": {
-  "hash": "5e4f3afffbe86d36d41ce8a401004c43cab9918e",
-  "who": "taka",
-  "text": "Coral is not stone. It is a house built by many little bugs. What I clean every day is their home.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "01c3dec48ae289bfafb4bb459381e1aa86ffadee73843b2b801b7afd4dc6a25d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/seagull.science.mp3": {
-  "hash": "6cccdc7a5fa4258096fd7cb72dcfb7c66f469145",
-  "who": "narrator",
-  "text": "A seagull is a bird that loves living by the sea.It has big wings and can ride the wind for a long, long time.Seagulls are not picky eaters. Fish, little shrimp, shells . they eat them all.Its call is very loud, 'ah.ah.', like saying hello.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "44311dc0cbde23e2c4d1c1defe151fc25a7dd1c2bd5d7f78065ce30dad58ea78",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/seagull.taka.mp3": {
-  "hash": "156aecdbfa78607951eeeee69f52860813c4a5f1",
-  "who": "taka",
-  "text": "The seagull has wings. I do not. But I have a propeller.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "85f3ac6ed3a68149a72f4f5c987182a6728fe0691e876ff5fe59c98641a5dc18",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/01_narrator.mp3": {
-  "hash": "300a3b3b1fe9220102d8e7ffca311662822babbd",
-  "who": "narrator",
-  "text": "Taka falls asleep.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "755339e17a18998e8d993cb1413d4bac00a60ef0effd046dc581238f1c21dfe1",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/02_narrator.mp3": {
-  "hash": "a552647b085721cabdb56bca6c0f2970c505011f",
-  "who": "narrator",
-  "text": "Taka dreams of light.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9af5d8ee2cdc2d04b4e794c59b94cfb5aa4d719d73004fbec68f3fea277d5c41",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/03_narrator.mp3": {
-  "hash": "2c195e3f2b50dee74e123f5aa4185b8a167e86c1",
-  "who": "narrator",
-  "text": "Very, very bright.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ac7528d0ee0d28f8874fb121d07a52ae082ec5d88418c5b43141c41eccc39682",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/04_narrator.mp3": {
-  "hash": "7761fe78d379a3271aa860dae4f1b45ced4aa2e9",
-  "who": "narrator",
-  "text": "Taka dreams of wind.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "855e7b6eb84a99c1305f46cf6b68fd470d544095605f44a6dde463a863bf16d1",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/05_narrator.mp3": {
-  "hash": "144d9b053d85a27ed2c3139b3d205c1c6a958917",
-  "who": "narrator",
-  "text": "Like waves.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6943f417f7755a7f664c1300589449f9f44ffe86b09adcf9b22de4c3edb0c948",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/07_narrator.mp3": {
-  "hash": "e94fdfdd62a22456468aa6518b6f6bbc6607bddd",
-  "who": "narrator",
-  "text": "Taka dreams of coral.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2576b53d6665b750f54d5227ff99bd541f8eb29159e5bedc0c82f211f59a8f0f",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/08_narrator.mp3": {
-  "hash": "7bff1536680c1a23ad2fc21ff5532e451ea64374",
-  "who": "narrator",
-  "text": "So big. Not shiny.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6ff3edc4fa768c92b9ca50c6a8163d8625075db577c7000d6b173c76a95f5aa0",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/09_narrator.mp3": {
-  "hash": "4f3208c6735e912be3540d08f3252c85121d605a",
-  "who": "narrator",
-  "text": "The Old Machine pokes Taka.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ef229108aadab9884c77be068c91f45c0598a38aa13fb68670f306745970a43b",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/10_oldmachine.mp3": {
-  "hash": "dc5c634e259e4d00073bf48a8271f0cb9e7af00a",
-  "who": "oldmachine",
-  "text": "Time to work.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongdavid_v3",
-   "rate": 0.9,
-   "pitch": 0.95,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7f5606f72bcb7516e2fa4b33ea9fbc3caf306198c3acce91e00a223ea0257fee",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/11_narrator.mp3": {
-  "hash": "e644ec2c2f81e95bee02f3ed6702adc6aa24528a",
-  "who": "narrator",
-  "text": "Taka looks at the coral.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "0a4082518b587445e6f49a312410ff4813f076b717a85eca3bb61c00b69b6777",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/12_narrator.mp3": {
-  "hash": "6fa539bc4e5967d69b4cd334bda42e1bacf95ffd",
-  "who": "narrator",
-  "text": "Taka looks up.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6432677f999eb1b95a291ee5c7606b4c56e558e1da7df476328fd7bace415868",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/choices.mp3": {
-  "hash": "55e78fc730a0608799cd51466e75c8c9a99d598c",
-  "who": "narrator",
-  "text": "Go up and see. Or tell me your own idea.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4b07b9c22f349eb2ec02dafa4d7175591b73e5a19fa2357ba3e9dd8ecf79664a",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/01_narrator.mp3": {
-  "hash": "4762222634b8156875418c262f6ecdf7e15f2004",
-  "who": "narrator",
-  "text": "Taka dives back down.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "8e1e14470a992cf2488ef5c1f63fb2d6385633805f57e07c2c213b33ea2bd708",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/02_narrator.mp3": {
-  "hash": "d5d50347eb8013eb4bad4afebc734674266f350a",
-  "who": "narrator",
-  "text": "Taka plugs in.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7d67334b8e505f7756622c57d3ee10ac3c9d2dd0a47a7762689502fc8d93c167",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/03_narrator.mp3": {
-  "hash": "04816d9844ebd9d75a34fbb7060c9f13f22caf85",
-  "who": "narrator",
-  "text": "Taka saves the wind song in the Memory Bank.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "b2a9956f307280a0b28e79f8fce8ba121b08bf13e5d2842462d3cc19e9ab2df6",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/04_narrator.mp3": {
-  "hash": "133bbdd54584135c2f3cba6c6044a97af1a6d4dd",
-  "who": "narrator",
-  "text": "The next day, Taka is full of power.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6dc81eb3397b77dce95f9f5b40bf73c4b53b290f35066b78bbe36d357264cbbe",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/05_narrator.mp3": {
-  "hash": "61fb038a9c91222a7c0d2ed793427958b113291f",
-  "who": "narrator",
-  "text": "Taka plays the song for the Old Machine.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "62d6abc09e3ba794a629c30eb654b7d8b30121dc38dd401efb94ebf8428385af",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/06_narrator.mp3": {
-  "hash": "b2fb601522a93edbc3de47e10cb625dbf23de96f",
-  "who": "narrator",
-  "text": "For the first time, the Old Machine's light blinks.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2abc09667655792de8a5d51bdba7e7621e62b9e75c711d5967fe9cfb0d9ccdb0",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/07_oldmachine.mp3": {
-  "hash": "2bcf1ac63b97bcedf06983bd1ad8e82cd8e6ad3a",
-  "who": "oldmachine",
-  "text": "Sounds good,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongdavid_v3",
-   "rate": 0.9,
-   "pitch": 0.95,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c584e34320b5480cb16c16dfcf203f30cbf2505768ec50b278bbb873fea20df9",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/08_narrator.mp3": {
-  "hash": "91c1db81d7b41815f948aadb62f227b17623b7bb",
-  "who": "narrator",
-  "text": "says the Old Machine.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "f53c705d37fd954b64fbaf54d8411bad73d977eef8a7bcc9655fe93e1bc561ea",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/choices.mp3": {
-  "hash": "5e74b890547b7ffc5c4e0d4400e1f149b4ef47f9",
-  "who": "narrator",
-  "text": "Restart the story.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "dd0473aa3a4acfbcab9ee2d7c9f6947f53ddbe9bf1db67ee7097b805b8e49c9d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/choices.mp3": {
-  "hash": "5e74b890547b7ffc5c4e0d4400e1f149b4ef47f9",
-  "who": "narrator",
-  "text": "Restart the story.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "dd0473aa3a4acfbcab9ee2d7c9f6947f53ddbe9bf1db67ee7097b805b8e49c9d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/01_narrator.mp3": {
-  "hash": "5ae38fa8800f1e457ccb189b62444114c859cf08",
-  "who": "narrator",
-  "text": "Taka does not move.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "8c56f97c4acc8af46f8fb250c43a5285b64ff4b7bdf15e6dd15f2dfe1c9719a2",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/02_narrator.mp3": {
-  "hash": "683e92f80643e926f5e8e257b59fc9925f7c5071",
-  "who": "narrator",
-  "text": "One minute. Two minutes.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2106d00d2168be6a26959ce1e0acc475c30f017b2b9e584e9accc6e5b75c61bb",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/03_narrator.mp3": {
-  "hash": "0f91d1240b822595995ea213356f03b872021b74",
-  "who": "narrator",
-  "text": "Taka hears the whole song.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "8bc9a4816d2a125fe2df31202e1a99bc897d54a7beb206d43201eaecaa7b21d7",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/04_narrator.mp3": {
-  "hash": "e3f15a6e6f6d38a8ec0f99982363601bcc5f799f",
-  "who": "narrator",
-  "text": "Click.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "678f07bfcb5a1c58a425219353763d93cd9c9e06f98d1bc4ca417c87d103e4a3",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/05_narrator.mp3": {
-  "hash": "dfaf7d0dad4347a2bfad3352ae5968dc761573b1",
-  "who": "narrator",
-  "text": "Taka's power goes out.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "536bf4e856e8ab01fae5df24635c2f9236851f76a4c5dcbc3daf6e0ab183d948",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/06_narrator.mp3": {
-  "hash": "2493751ca768e6d92d9c265b58e5168b62210863",
-  "who": "narrator",
-  "text": "Little by little, the seagull pushes Taka back down to the sea with big wings.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "278471a97dfb876c8213b0bdcc451a9544c0edcc77afc2ce2d496b60033a3c89",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/07_narrator.mp3": {
-  "hash": "69e0b1cd9477195ed24925152e341bc36981e366",
-  "who": "narrator",
-  "text": "Taka wakes up at sunset.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "07274309778b20e77e269465ef30cbe319f9775150d2231dcebead24f1e2c2f6",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/08_narrator.mp3": {
-  "hash": "09ce8635cd6de532a7aab0de4cab739199557f45",
-  "who": "narrator",
-  "text": "Battery: 0%.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "72e413168ec36d723344e8063d50970ea4746d09803cd75e98a2fb2739f00453",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/09_narrator.mp3": {
-  "hash": "d806ee2a4ff62985e2794241a6f29a057d732758",
-  "who": "narrator",
-  "text": "But in Taka's Memory Bank, there is one finished wind song.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7b3fe83cb8d8bd12af6f2e25faadb9a183d93d4eacf39a818ba3c23c665a84f5",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/10_taka.mp3": {
-  "hash": "7e5d2fce3f62ef4fbc661c8e670c012e4b78c8db",
-  "who": "taka",
-  "text": "Worth it,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "543691f1a756cdcd0aab55131019e1fe19c7095e291e099d21ae484064bd27bc",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/11_narrator.mp3": {
-  "hash": "32850caffd048765b757685a8a123f53bdeca63b",
-  "who": "narrator",
-  "text": "says Taka.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "739be982f32e7968397df3a4d6d8df57d0aa00799218b7a7d77d452fd36010c4",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/12_narrator.mp3": {
-  "hash": "5dfcb31ca982838aec315c17619314c502db4964",
-  "who": "narrator",
-  "text": "The seagull sits close by.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ca33b0c1d45e8c3e23379041e2967d2a126aa1abe45d3432b2a3888a5eac2c95",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/01_narrator.mp3": {
-  "hash": "be8d6130fe693c6f678d7c93536b8ca6f66fb897",
-  "who": "narrator",
-  "text": "Taka stays still.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a339f40accb4bf8c729690c78062474a5fae1d9edbc59866b197ae3dcb7f2c4e",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/02_narrator.mp3": {
-  "hash": "213fdffbe20f2e5696eb71077cf06b6541bf168a",
-  "who": "narrator",
-  "text": "Taka's light glows brighter.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "384073ca97fc6cf8a7a087ecca2f8519249ff06807abd596940e9ad8efd465af",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/03_narrator.mp3": {
-  "hash": "bd6b8837cd38c0b0ab1fd7b59cced49ec7bb730d",
-  "who": "narrator",
-  "text": "The wind is so clear now.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a4d8775177ec7496ab88967070626b8eb98264e7c7dd26a67f6d08dff6b98d8e",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/choices.mp3": {
-  "hash": "b031f4411e173d8438cf2d60203629ffa828e059",
-  "who": "narrator",
-  "text": "Taka opens its eyes. The sun is up, big and round.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9fb49d657fda2ad48319d86a8b8a392f10e7e5e0548110673ac62567f8f057ad",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "onboarding/voice-guide.mp3": {
-  "hash": "3bc7be0ef1e00965c7dc7b7ffab647840f1f9197",
-  "who": "taka",
-  "text": "I'm listening. Tap the microphone, or press and hold it. Talk to me.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9ea592ab2700fdf455994eb53726e5d975b32937e3546863c8de49a18d8256f5",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/01_narrator.mp3": {
-  "hash": "76d9c577b671e13995fe978ff9c4f6fc2796ab93",
-  "who": "narrator",
-  "text": "This is Taka.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "127ad53f8498d4ad7f4b1db4c83b56df40f0381d1370b7cbd6f888466d90cac0",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/02_narrator.mp3": {
-  "hash": "bbb7238cd009092f27e14fb6d232f5da1fe3f7a3",
-  "who": "narrator",
-  "text": "Taka lives at the bottom of the sea.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2799ea442f333fec943aff6f81c2d520e2c01896896f1c9841fcc045a6cf3e7d",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/03_narrator.mp3": {
-  "hash": "1ed8cece8800a2af58f68f38552e43c665de88ae",
-  "who": "narrator",
-  "text": "Every day, Taka cleans the coral.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "72fdf59e801f8161794dd75f6d109825cd3f8cc6c8b6c52ec18c8721c5705cdb",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/04_narrator.mp3": {
-  "hash": "f73776cd633e93ad4e376ed463d4f164394f1fa3",
-  "who": "narrator",
-  "text": "Every day, Taka listens to the Old Machine tell stories.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3539415ddd23f50f4c8bfc99caa53b02ddda3e6166eb1d598bf3c0197ab836c9",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/05_narrator.mp3": {
-  "hash": "27b8c897fc21aef2981cc5f735a921cf3fb6cddf",
-  "who": "narrator",
-  "text": "Taka is old.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4b88b6df834b6ab5f04c1d6879ace468855189ee8d4a764f659a0dc09fbe2564",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/06_narrator.mp3": {
-  "hash": "eced639fe991d1d9a77d90672ead85d16a396d88",
-  "who": "narrator",
-  "text": "Taka is made of iron.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "cb181ef1917d98be7f7215fcc0e813987cc41522a363012597db6c4f987d351f",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/07_narrator.mp3": {
-  "hash": "ecb73c419937edf202a4107d23d55429c48e3a10",
-  "who": "narrator",
-  "text": "Taka is calm and quiet.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7d39e697d5959a34747341d9bb95fef470900f904fedf0ff50c01cd09723616c",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/08_narrator.mp3": {
-  "hash": "b4bd16dac132ff8acc8a85cd95b1c2a5a39b560e",
-  "who": "narrator",
-  "text": "But today, Taka wants to go up.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ccee3aa6b8d5cd7da46d1d90fbb988e4d2d917e97967bb8a4d8f0139ecdadefa",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/choices.mp3": {
-  "hash": "527662bb9753bcf49a971bf4fa014d2a57d32182",
-  "who": "narrator",
-  "text": "Start the story.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "23698ced15fba096180e6901ab22085cf26165b93c0fe673f6a426f4de30dece",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/01_narrator.mp3": {
-  "hash": "af5cff9d46207dcd7e7c9116fcbd34fa1de96002",
-  "who": "narrator",
-  "text": "The sea bottom is full of lights.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "902bac1a7113ccc5269535e8e2ab916669749aa3cee8d25dbf954088aca0b7c1",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/02_narrator.mp3": {
-  "hash": "0645e5cf50314b3d5e88af60a2115db15f01748e",
-  "who": "narrator",
-  "text": "Taka cleans the coral in the shiny lights.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7cd28007881c5d81331a3baf8c0346a0c97752a748cde02e1b69b6c97bf1c067",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/03_narrator.mp3": {
-  "hash": "30a2285196d642588c38a3cbfa856cac889395c4",
-  "who": "narrator",
-  "text": "Taka hears a sound.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "71278e187e71d1380cac334a97d10d90c0f268810c399490f78da42dc0972c03",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/05_narrator.mp3": {
-  "hash": "f46b567c001333b31023cbbfb3e58a90eb060f78",
-  "who": "narrator",
-  "text": "It comes from up there.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "625dd061546730bc66166d529d7cdc357d7420cd15aec299125a3aa8f6d4063e",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/06_narrator.mp3": {
-  "hash": "0ac8ea828b9bdcc6b8729296b1a109046c083382",
-  "who": "narrator",
-  "text": "The Old Machine says,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "240bfc1ba81b69aadfdcbed28980be8cd3b2442319bd0897ce2c16418d71a0b0",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/07_oldmachine.mp3": {
-  "hash": "8e72f586d7ed338ce87716270d4aa09e15caf6d5",
-  "who": "oldmachine",
-  "text": "Do not go. There is no water up there.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongdavid_v3",
-   "rate": 0.9,
-   "pitch": 0.95,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "077fbb1684362b4e1a2d77aa004b56655797962137a9a047bd9f004bbc389e27",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/choices.mp3": {
-  "hash": "5c4579ba11d66901725c7c3b89087370b9ddb97e",
-  "who": "narrator",
-  "text": "You choose. A. Swim up and see. B. Keep cleaning the coral. Or tell me your own idea.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4900c0a8400dc15877560263f3b0ab349fceaf00560e8f8d520c94db7b02ca69",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/01_narrator.mp3": {
-  "hash": "d80307734ff3176c0cd4aabf1f34d57601e578bd",
-  "who": "narrator",
-  "text": "Taka floats up.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "79b544f7413f19085668ed896adbef9fedb6f2ef6ff8d53ce86224ec91eccd7a",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/02_narrator.mp3": {
-  "hash": "432a971b7abecc8dded1d9537c10610ad1db9393",
-  "who": "narrator",
-  "text": "No water.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a840258c646ed9e62f5551fa9a4c45b56b062c8c99f11c0143f2c5629e7bf53a",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/03_narrator.mp3": {
-  "hash": "163f774f121b1dc6ad80ac949ef9ed759eb8cae9",
-  "who": "narrator",
-  "text": "Ouch.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "b8e53d1bb858377e3da852102769bfbc89e15733f55f7c8ecdc9db87e368d04e",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/04_narrator.mp3": {
-  "hash": "bcff68c9e6985367f9390c6da99181e2c8ad2ca9",
-  "who": "narrator",
-  "text": "But Taka hears the sound clearly now.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "848860836269cc949d3e6c886a3ff42db577bf6551dab5055a22cb75d8dd0fe5",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/05_narrator.mp3": {
-  "hash": "f86ce39537cfbd04adc119d76a92a36960dab6cc",
-  "who": "narrator",
-  "text": "Wind.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "54d5009feb1f290806e02e3e41556f4099c3fc50f2e4ae500e1ea9d90dc89a60",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/07_narrator.mp3": {
-  "hash": "9a33837708fd64e4083259235778a06afd5463c0",
-  "who": "narrator",
-  "text": "A seagull flies over.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "399885715e63a7e1c201eea0b3efdf384cf2cbfa60dc661e9b6c18b37b1a49c6",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/08_seagull.mp3": {
-  "hash": "2b4703f44bd1bbf6ba00cfa9c32156da3f49d3e3",
-  "who": "seagull",
-  "text": "You will fall!",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongcally_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "b81563096dfb4af470b066d277c10d5dc7954d396c89a850fa1f26f58269624f",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/09_narrator.mp3": {
-  "hash": "a886377de8cd025cc1005dec20e8152a4ea90b0a",
-  "who": "narrator",
-  "text": "Taka says,",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a7ca762e5d04d2160d663ef368e4e722a862ad5ee68881e8d6e5d72b64d53c86",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/10_taka.mp3": {
-  "hash": "ba39fd27cbcd5887a6ae49a7ca9e4933d18b6340",
-  "who": "taka",
-  "text": "I am listening.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "090bc6baf38df86181c4c7c5a6fabbaf5dddeb8ff6c6af47616a4862cc6a78df",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/11_seagull.mp3": {
-  "hash": "7b9319e79e8a92189a8a9d6d85ebd73cc8b40147",
-  "who": "seagull",
-  "text": "To what?",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongcally_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "1d42781616e3eb76373fb16b5747a5c6a16c7c3650da2167aed3d68264a95998",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/12_narrator.mp3": {
-  "hash": "1854e113d91fbd0ad40776d7eadca3a57f7a7f7b",
-  "who": "narrator",
-  "text": "asks the seagull.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "805676ce139f800b22d27a4c2fbdbfa31cbb1e557f7c034f84f102aa60ce3e1b",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/13_taka.mp3": {
-  "hash": "c0dd24bf8db73e5493e841e958222149403a160a",
-  "who": "taka",
-  "text": "I do not know. But I want to hear it all.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongannie_v3",
-   "rate": 1.0,
-   "pitch": 0.8,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e1de4d7f0341c68863fed036e3caf0ec8fc8b0f2de2e7aa9deb3d189da2a2e23",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/choices.mp3": {
-  "hash": "db1bb1f608c3e81feb64971181c1273acc5090a7",
-  "who": "narrator",
-  "text": "You choose. A. Ask the wind: Where do you come from?. B. Just listen. Or tell me your own idea.",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "loongbeth_v3",
-   "rate": 1.0,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": null,
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "abc84f7caf0dde6c1d22b985d3039c5938ca508465c2586afbc78a21053456b9",
-  "hash_schema": "provider-aware-aliyun-import-v1"
- }
+  "ask_wind/01_taka.mp3": {
+    "hash": "8dabc96035a1e0726fe96709c0ae2bc0c22e0bde",
+    "who": "taka",
+    "text": "Where do you come from?",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "c4d7d79967fe1a952e7ffd18fdd5f62f401037af1f284944c07acbcd307fca3d",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/02_narrator.mp3": {
+    "hash": "f81f85d83931f5354589efa771d45e740101652d",
+    "who": "narrator",
+    "text": "asks Taka.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "c40aa97797b9647ece62534f54309d12b8d5286ac741f98ad7e6cc81bc976c45",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/03_seagull.mp3": {
+    "hash": "3bff00a1d079cf3fd857771050a49753c59a3011",
+    "who": "seagull",
+    "text": "I come from where the clouds live,",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "707a98565fc4159bb4d636cd7ef4fc24e2b7de23acfcd402ba55c0b20dfdc2dd",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/04_narrator.mp3": {
+    "hash": "7baf7b7b52047e808bfd04e167f6acd67a1ce0ee",
+    "who": "narrator",
+    "text": "says the seagull.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "2a820a0d52c966e89639618ef61ebfc9ac6e21061f04a83813fefc5ec08c5101",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/05_taka.mp3": {
+    "hash": "7eba479b2466bb3a922882c45a05756f554e0769",
+    "who": "taka",
+    "text": "What are clouds?",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "dbec1c6702a12dd6bcd9b8ee4a36f73be3b4cef408b8ed864f6ecf95273ba7f4",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/06_seagull.mp3": {
+    "hash": "228b3524ce9dd924145feae97328f5815ea7c406",
+    "who": "seagull",
+    "text": "Clouds are the sea in the sky. You cannot hold them.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "59f03db4aa1ea9e83e650948960627cf315efbafaa691a8bbc97ef566d565d84",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/07_narrator.mp3": {
+    "hash": "b01101327aa967156a267229a94f9ac3f0279ff6",
+    "who": "narrator",
+    "text": "The Sun rises, slow and warm.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "925225c7bc84eec3226d453461fe132f98e8a6efdaf82da10fc5d853b93c42af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/choices.mp3": {
+    "hash": "16e471e4ef18e26cbd7dd7d257799b40b38a5e5d",
+    "who": "narrator",
+    "text": "Continue.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "f12702fbcacbac57a58d857ce478f4741fd078dc98f56eaec74190ca53bb51aa",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/01_narrator.mp3": {
+    "hash": "6362dfadeb45fea198e56323caecd2c3b2a4a239",
+    "who": "narrator",
+    "text": "Taka stays.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "bfe3a0aca0cd6bac525092ac79dcbc7784fe7d7e20de4db5f665d2b951150520",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/02_narrator.mp3": {
+    "hash": "cd9864b031385cea639c7fc9d5f61048b0c14e49",
+    "who": "narrator",
+    "text": "Taka cleans the coral.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "17b20e2376c5fd576b8996becd8b5fa027b0e0a8ebf63023ded4d9b097ce30b7",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/03_narrator.mp3": {
+    "hash": "7b63996936a5eb19cb2b49c9c7b10e73785aa6be",
+    "who": "narrator",
+    "text": "At night, Taka's light stays on.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "35deed4b31c367685ebd7d9bcd29398b0d077211bfd9cd12a6158cfa5c007ddf",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/04_narrator.mp3": {
+    "hash": "75d6080ce7961f39d27a2df588e27180a728caac",
+    "who": "narrator",
+    "text": "Taka cannot sleep.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "41aed62dbc85d2bee7a7b7cf5322f1f1a735444ce14a83a1746e915b9c6dbda4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/05_narrator.mp3": {
+    "hash": "af89ff72f40055a6584275c7b1e8e8b2ebe5d38b",
+    "who": "narrator",
+    "text": "Whoosh... whoosh...",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "344e9338ab6978da5841b7a37757b181dce88e9916af303247d990ef8d847927",
+    "selection": "english-two-lines-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/06_narrator.mp3": {
+    "hash": "af89ff72f40055a6584275c7b1e8e8b2ebe5d38b",
+    "who": "narrator",
+    "text": "Whoosh... whoosh...",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "344e9338ab6978da5841b7a37757b181dce88e9916af303247d990ef8d847927",
+    "selection": "english-two-lines-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/04_narrator.mp3": {
+    "hash": "af89ff72f40055a6584275c7b1e8e8b2ebe5d38b",
+    "who": "narrator",
+    "text": "Whoosh... whoosh...",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "344e9338ab6978da5841b7a37757b181dce88e9916af303247d990ef8d847927",
+    "selection": "english-two-lines-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/04_narrator.mp3": {
+    "hash": "af89ff72f40055a6584275c7b1e8e8b2ebe5d38b",
+    "who": "narrator",
+    "text": "Whoosh... whoosh...",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "344e9338ab6978da5841b7a37757b181dce88e9916af303247d990ef8d847927",
+    "selection": "english-two-lines-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/06_narrator.mp3": {
+    "hash": "af89ff72f40055a6584275c7b1e8e8b2ebe5d38b",
+    "who": "narrator",
+    "text": "Whoosh... whoosh...",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "344e9338ab6978da5841b7a37757b181dce88e9916af303247d990ef8d847927",
+    "selection": "english-two-lines-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/06_narrator.mp3": {
+    "hash": "0442310d5d1f7ffad0083bd0fabdd8bf37746ea3",
+    "who": "narrator",
+    "text": "The sound is still there.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "00b0f71a15cd3d60d7cd1fdb6c4805ced578214de02b51e0427b1de85248737c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/choices.mp3": {
+    "hash": "49263bc53ae08653badf58dfdff8fd42c941f01f",
+    "who": "narrator",
+    "text": "Close your eyes and sleep. Or tell me your own idea.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "8f9678a6439ebb467280e3b6f165c28cab356542c00e76810f092ddae27f9520",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/01_narrator.mp3": {
+    "hash": "92e3349b3a44d64d434de8a01256474545e99e13",
+    "who": "narrator",
+    "text": "The Sun rises. It shines on Taka. It shines on the seagull.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "638315db3ab95fe2c8071733e46a32ee27af5906b1f242cfb832755a4cbf56c1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/02_narrator.mp3": {
+    "hash": "fb4dc0a4767de2e49ab01f2e48b171ad56c43aa8",
+    "who": "narrator",
+    "text": "Taka's battery is low.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "94008a101afedf29bc0c35f6ef7eb74f894623ede8896955fc7cbaa1571b57ec",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/03_narrator.mp3": {
+    "hash": "882dfd0d1b68489c92368512e04402f4b197dc31",
+    "who": "narrator",
+    "text": "The Old Machine calls, weak and far.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "20da062d94a797e45fd879c5b8f8ad8c8401dd86124c44310d4136ef94dd3f9c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/04_oldmachine.mp3": {
+    "hash": "127e8965a8e2479ccbfc910023f540148843fdb2",
+    "who": "oldmachine",
+    "text": "Come back.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "b148219aa3dbc2e3052a0056e2222ff940a43f2abf9f799220d94d81c43bd6db",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "climax/05_narrator.mp3": {
+    "hash": "bcddc4e928e60352edf7ff56fc2918781ffc695d",
+    "who": "narrator",
+    "text": "Taka looks at the surface. The wind is still here.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "adc1db76e3daff100d802229c6cace991e2619bf6356a5e4dc76cf3d83992b94",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/06_narrator.mp3": {
+    "hash": "409ad141e41d51164b3c9e320900f43e63560dfe",
+    "who": "narrator",
+    "text": "The seagull says,",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "0b12d46134a7d51092e6baabb751584cb78334c9dab8e7a0e9c5d27d25cd811a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/07_seagull.mp3": {
+    "hash": "3b4b9643c803545b4f7d03982d3c30215f2eacf0",
+    "who": "seagull",
+    "text": "You choose. I will not choose for you.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "99623b62fa8b2ee500546d53b1a8005a1b14a1914ce07ef4e19bc87c530f0de7",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "climax/08_narrator.mp3": {
+    "hash": "ae670284925c81ca1d131b00eb78f1c0ed1d7d8f",
+    "who": "narrator",
+    "text": "Taka's light blinks. One. Two. Three.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "c927c16c4cccd10510eabf8329033cfe7a8929bd8bc489d98122a6d02fcbde11",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/choices.mp3": {
+    "hash": "0b7f228e824b2e5204a931ebf1ffb5ccd67fd41a",
+    "who": "narrator",
+    "text": "You choose. Dive back to recharge. Listen one more minute. ",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "8e3db5ab51ca65d1fd0a1842b41863ce9b271d6ce560caf2ebf0731fc757ada6",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/coral.science.mp3": {
+    "hash": "91fe2337d3c7448f6fc6e652a33988c81628a400",
+    "who": "narrator",
+    "text": "Coral looks like stone, but it is actually a huge family of tiny animals.Each tiny animal is called a coral polyp, only the size of a sesame seed.Generation after generation, polyps live together and build hard little houses.A coral reef is home to so many sea animals.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "17c05eee40890b232e89abaec8b2d8ffff1d416e193caaf7476a79e3ef3adff3",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/coral.taka.mp3": {
+    "hash": "5e4f3afffbe86d36d41ce8a401004c43cab9918e",
+    "who": "taka",
+    "text": "Coral is not stone. It is a house built by many little bugs. What I clean every day is their home.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "01c3dec48ae289bfafb4bb459381e1aa86ffadee73843b2b801b7afd4dc6a25d",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "codex/seagull.science.mp3": {
+    "hash": "d9c88a917b63f7399c54adda1d2665b6ad14737b",
+    "who": "narrator",
+    "text": "A seagull is a bird that loves living by the sea.It has big wings and can ride the wind for a long, long time.Seagulls are not picky eaters. Fish, little shrimp, shells . they eat them all.Its call is very loud, 'ah.ah.', like saying hello.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "27c857db294605d13c15598b1f521288dc9755db4ae80a0a1e3c6c23d81ce74c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/seagull.taka.mp3": {
+    "hash": "156aecdbfa78607951eeeee69f52860813c4a5f1",
+    "who": "taka",
+    "text": "The seagull has wings. I do not. But I have a propeller.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "85f3ac6ed3a68149a72f4f5c987182a6728fe0691e876ff5fe59c98641a5dc18",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "dream/01_narrator.mp3": {
+    "hash": "b07467c16d48ec75d2bd85f62212cf9abeef1cce",
+    "who": "narrator",
+    "text": "Taka falls asleep.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "aec16871e1f8e0a75f891a922a484b1bee6b796421ec5ebeadefe061e9382f92",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/02_narrator.mp3": {
+    "hash": "e46f348be42470daab792e7917f73fa419b35173",
+    "who": "narrator",
+    "text": "Taka dreams of light.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "7802854e539bba1954dd177d37b5fbb092245c8cf177359974edeef1a32d7953",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/03_narrator.mp3": {
+    "hash": "141e23f2d5a96b53d60001efb6d387f8516bc436",
+    "who": "narrator",
+    "text": "Very, very bright.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "5651ef5a07d46133173a98b8ccf596cdaa5034aeaca6f36cdc5eb9ae33938ff6",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/04_narrator.mp3": {
+    "hash": "5a42cfd3a535abef33610544e53ac47fb44cda8f",
+    "who": "narrator",
+    "text": "Taka dreams of wind.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "cc7d672815afe2261749ad6914cdecaa68d168461bd683d1ff337e71c3b75322",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/05_narrator.mp3": {
+    "hash": "58b509083cada1f41ffc8b5df29c331e62b2179b",
+    "who": "narrator",
+    "text": "Like waves.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "afc5d16fbb419896e0f184427212a4754caacaddc3b6f7e51c1e9d3e5882c8e7",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/07_narrator.mp3": {
+    "hash": "ce27592b34d3b93df5d328c38931d1c9bce4f9f7",
+    "who": "narrator",
+    "text": "Taka dreams of coral.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "bf4fd9d9c3f036405ca55140eff328e3b886e6f9fb14139007e3602365eaae58",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/08_narrator.mp3": {
+    "hash": "06c960a16e17f9373c6c4f5a4b9e90ff56f0dcc4",
+    "who": "narrator",
+    "text": "So big. Not shiny.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "7e72b67452cce9adee7e3b869024b1d1035b341bd0424bcfcac3812700e2d0b2",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/09_narrator.mp3": {
+    "hash": "69fea4bb71d6c3ede5c6c8007ba4112587c83dd6",
+    "who": "narrator",
+    "text": "The Old Machine pokes Taka.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "b92f0da0202f13852911adfd4c520d5ef974f3af1b1f2760494fbdecf4b0ac59",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/10_oldmachine.mp3": {
+    "hash": "dc5c634e259e4d00073bf48a8271f0cb9e7af00a",
+    "who": "oldmachine",
+    "text": "Time to work.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "7f5606f72bcb7516e2fa4b33ea9fbc3caf306198c3acce91e00a223ea0257fee",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "dream/11_narrator.mp3": {
+    "hash": "7eab7c26719a1fb767105b6c552bb50bd7df58d9",
+    "who": "narrator",
+    "text": "Taka looks at the coral.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "ccba81ff90e176e3a174938c69ecfb80973dd3f6fe82b602dda185d1d7412c8d",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/12_narrator.mp3": {
+    "hash": "d99c74a533b4ead86725c1a6426e7c9b70a09b96",
+    "who": "narrator",
+    "text": "Taka looks up.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "e7d719f05441321f5e9b21df9e43a5fd1b4faa78257bf934c12bad003c6de5fe",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/choices.mp3": {
+    "hash": "fbfe64921d9448ffc776dbb7b227f078cf766e79",
+    "who": "narrator",
+    "text": "Go up and see. Or tell me your own idea.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "851534b0909a420052a90215e20c20f9770f9fa8710fb6cef7a66f32eb90e035",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/01_narrator.mp3": {
+    "hash": "fa3e326e72f03a692b2f00701e756c5a437d1c08",
+    "who": "narrator",
+    "text": "Taka dives back down.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "4e46a9051a067553bb05a54a4c61f5f3fa1aad0f135a83089393c4105e5385b3",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/02_narrator.mp3": {
+    "hash": "df4cdf10e71c0bd918e07775f68d39c756b82cc2",
+    "who": "narrator",
+    "text": "Taka plugs in.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "3ba67cf1034726e4ce287f0c9189a57138071c293c6dbc1c1312ab424a632d78",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/03_narrator.mp3": {
+    "hash": "f47603a84394d0f024509479f8e295b57adac04f",
+    "who": "narrator",
+    "text": "Taka saves the wind song in the Memory Bank.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "f3cd464a547923ae4f592b1e8de96f3c56961a7722335b3a18f9485e953335b2",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/04_narrator.mp3": {
+    "hash": "422e729e3a2bf06d1d6fbe5f07531400792b8880",
+    "who": "narrator",
+    "text": "The next day, Taka is full of power.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "26536f752cf0b068735e70470acb45d45638ef26d4509854e3a3eaedced24a5d",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/05_narrator.mp3": {
+    "hash": "98a4b644e45bc85a768e57931aede832d4f2aeaa",
+    "who": "narrator",
+    "text": "Taka plays the song for the Old Machine.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "c2b815ed22e91cd8d0cc4dd29d4300301593733a2808d4cc8c0c0f862e8cff62",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/06_narrator.mp3": {
+    "hash": "5faed1d21ecf18993fe02332de92fb32dcb5cd83",
+    "who": "narrator",
+    "text": "For the first time, the Old Machine's light blinks.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "f8018267c8898d513ba32cd61f04897b615a1ee944c9cd7ecabc021c157e1c3a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/07_oldmachine.mp3": {
+    "hash": "2bcf1ac63b97bcedf06983bd1ad8e82cd8e6ad3a",
+    "who": "oldmachine",
+    "text": "Sounds good,",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "c584e34320b5480cb16c16dfcf203f30cbf2505768ec50b278bbb873fea20df9",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ending_a/08_narrator.mp3": {
+    "hash": "809f453bffc2c018cc5fd713b51605e0093c2809",
+    "who": "narrator",
+    "text": "says the Old Machine.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "483eb602dd64e6d2a6d2ee73991998c665e0b6c2eaf1a810982fb8226ecbe2d2",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/choices.mp3": {
+    "hash": "399ea68aa11226023a0bb4145cb825136be4e256",
+    "who": "narrator",
+    "text": "Restart the story.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "ea0240a48f8da90e8e45f35645b2324cadab487344fe448200e7d2b90e80c7c1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/choices.mp3": {
+    "hash": "399ea68aa11226023a0bb4145cb825136be4e256",
+    "who": "narrator",
+    "text": "Restart the story.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "ea0240a48f8da90e8e45f35645b2324cadab487344fe448200e7d2b90e80c7c1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/01_narrator.mp3": {
+    "hash": "a1b3768e18d1ea84392cde49fe65bdff014c61e3",
+    "who": "narrator",
+    "text": "Taka does not move.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "81d9385ca18697979a24c32e9e8530acd28341eedefdc2701a2782650ddeb80e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/02_narrator.mp3": {
+    "hash": "c6d274f4ba886cea3a13d1083a89b40cdc756eee",
+    "who": "narrator",
+    "text": "One minute. Two minutes.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "dc1e2f8c736462b9e3a15c0f47cc4ee8130795188d026b7491e0cb043461c81f",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/03_narrator.mp3": {
+    "hash": "1853dfdabc246fb275784c918dfccab56b56455b",
+    "who": "narrator",
+    "text": "Taka hears the whole song.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "a736854b40cfbce9ee735011d7cd8a74441d5694670ecf9373a809d7c8e24f65",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/04_narrator.mp3": {
+    "hash": "aa866b52012742a1a1ba5e20cc94586fe037c1b1",
+    "who": "narrator",
+    "text": "Click.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "225507bebb9d8977f04a8bea139b90647a5af3ddb50ba2880f8c33ffd259e1db",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/05_narrator.mp3": {
+    "hash": "0ef647e7fab9577f269d27132d65b9684102e0cd",
+    "who": "narrator",
+    "text": "Taka's power goes out.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "5e1caede27f700cc17de89ef1c210360a2d7c69f783bd02e9a7782b881c5e3ad",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/06_narrator.mp3": {
+    "hash": "8280fe6c6446963ad842059780326a5214b725a4",
+    "who": "narrator",
+    "text": "Little by little, the seagull pushes Taka back down to the sea with big wings.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "53d2d58dce6a0bfbfa06cf6fe868e63df9721bea0b02fe4247674afd7e68a5ff",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/07_narrator.mp3": {
+    "hash": "389ffb8f19ef24e55e97264e0ed27c59b5e58aa2",
+    "who": "narrator",
+    "text": "Taka wakes up at sunset.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "825146ae87129ce0525a2c8eb2882a8788019b963c46d57187cdc080bcd3d6d4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/08_narrator.mp3": {
+    "hash": "63a08a33ce5cf143258133195830e53eab6463dd",
+    "who": "narrator",
+    "text": "Battery: 0%.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "4ce62a196875bbbfae5cb1b7eb82548cef5cd474f16990c41169e2c5a6f97273",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/09_narrator.mp3": {
+    "hash": "351b0ea70b434330c671ea785c886f783bd0a1d9",
+    "who": "narrator",
+    "text": "But in Taka's Memory Bank, there is one finished wind song.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "b21270146037b4678f5c41ed3f36ad8621119e4d003426e8614aa85df958ec43",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/10_taka.mp3": {
+    "hash": "7e5d2fce3f62ef4fbc661c8e670c012e4b78c8db",
+    "who": "taka",
+    "text": "Worth it,",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "543691f1a756cdcd0aab55131019e1fe19c7095e291e099d21ae484064bd27bc",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ending_b/11_narrator.mp3": {
+    "hash": "e3cc37ae63b648f6614ad2870638bc80e013dd5f",
+    "who": "narrator",
+    "text": "says Taka.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "250c253a2a86e2f3380978785efd0387d9a2dbed924a307bf9c1fab6029a564b",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/12_narrator.mp3": {
+    "hash": "f4eeb473b8ded2b2e7992a9e888ece63102e2cbb",
+    "who": "narrator",
+    "text": "The seagull sits close by.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "61b16745ece4a28e0c2b80bb9a2a8a381c92f57ba785444156bc54f35c06f1cc",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/01_narrator.mp3": {
+    "hash": "c679d09f7fa1e963b618a11d8aa8b1454ce64395",
+    "who": "narrator",
+    "text": "Taka stays still.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "1d404297e23445cbbb5962597ec0fd660d48bc893d5db65ba927806a06c6c080",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/02_narrator.mp3": {
+    "hash": "c2f56ffb77516712c41315e855cfcca0484f829d",
+    "who": "narrator",
+    "text": "Taka's light glows brighter.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "4950f24627befaebb695f6db301f81f6ad791ae6ba4dc9a37d96ea0d28285598",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/03_narrator.mp3": {
+    "hash": "fd662a4220193208ee088bd8cfd606467ac95e32",
+    "who": "narrator",
+    "text": "The wind is so clear now.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "0a3e0d156d57127f52fa031f1384f75c710644932d91caceae951ce5ce6feca8",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/choices.mp3": {
+    "hash": "68d40e755f4c0dd9ff5f4bb1856f031bb48d116c",
+    "who": "narrator",
+    "text": "Taka opens its eyes. The sun is up, big and round.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "315a98cf0caa51a4240bd34d7e83cdc9d48a3948065f4dfad3d8289a77fdf75f",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/01_narrator.mp3": {
+    "hash": "ee58552e1aad30ec25d4b774ea54012f07427918",
+    "who": "narrator",
+    "text": "This is Taka.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "777ca93dd388edbf45265fb2aa1db9ca80dc49ce647b16b552b548b9e038386c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/02_narrator.mp3": {
+    "hash": "2f8b0454f94d156119a3902f191745869e16f6c9",
+    "who": "narrator",
+    "text": "Taka lives at the bottom of the sea.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "0635be2b58a2f7c3ac4350430f273dff48d39b6eac44b4dc986bac10b26b9c40",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/03_narrator.mp3": {
+    "hash": "065b319453051a3be7f685ff1fbd47b294b4b7b1",
+    "who": "narrator",
+    "text": "Every day, Taka cleans the coral.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "07a7bf0270d2713278e94909c7c1e3c16dc20f0d125c3708b3795af7c08fab83",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/04_narrator.mp3": {
+    "hash": "3e20cf3743e157aacc0046b324717c2c54d9377d",
+    "who": "narrator",
+    "text": "Every day, Taka listens to the Old Machine tell stories.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "9293ef418d21dd658209db5a71d52dbcd21e0c9bd6d5065c1b7190bc30d13488",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/05_narrator.mp3": {
+    "hash": "ac735ec1baf2b17700bc9fe3cd0459de5100b5c7",
+    "who": "narrator",
+    "text": "Taka is old.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "788e30ace1f04028e525896b2bf0ac896712cc368fda325f1d9548efc8a3fa89",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/06_narrator.mp3": {
+    "hash": "2d8026b64b01692b0457699eb101314a35dbdd39",
+    "who": "narrator",
+    "text": "Taka is made of iron.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "3d2c3acba2f722ac604fb3ccd10c996da68887ab6a4b8bcdb00e51b275807719",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/07_narrator.mp3": {
+    "hash": "4f460fc27feac257860b9702e38a3a0711b38c07",
+    "who": "narrator",
+    "text": "Taka is calm and quiet.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "6f621b468152dfa7f98501a652f33d34593cfa84b83aa22425f07268367e404a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/08_narrator.mp3": {
+    "hash": "c7cca0e453a264eb7fc26bd80711ed25404203f1",
+    "who": "narrator",
+    "text": "But today, Taka wants to go up.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "72b256ebc3e1f85b5134a4bdbbc588e95bfe08e8f25c2d51e5366b60c2c8b033",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/choices.mp3": {
+    "hash": "1d45a6572e923862f80522e504b43862a80df8f2",
+    "who": "narrator",
+    "text": "Start the story.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "7e98a246b5ca251669bc08047098facd55d0817b41dfbeeb2eb42d89bedd9b75",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/01_narrator.mp3": {
+    "hash": "57eb6b15087dd2df792c13ba13ac1d349dad2845",
+    "who": "narrator",
+    "text": "The sea bottom is full of lights.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "a26d36ddc55b13be9dbc00bce01ded0766111bce3dd34c12e798aacf7f487553",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/02_narrator.mp3": {
+    "hash": "3dbd1c51dcdbebf747601c592b95fe72ffd9566e",
+    "who": "narrator",
+    "text": "Taka cleans the coral in the shiny lights.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "b6cd11016a03044155a0a7d22faa71c1a38cbe389588354ad2ec57f1f4dc172b",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/03_narrator.mp3": {
+    "hash": "89aaca09ee1c7dc89848454f87ecb4921552be1c",
+    "who": "narrator",
+    "text": "Taka hears a sound.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "7020daa4f0020d8a56931c3de477abbc0045fc2b9ecd5b5f982db739b2892f44",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/05_narrator.mp3": {
+    "hash": "59e98f1c47a4a93476b8aed94f730e3c232ad1c9",
+    "who": "narrator",
+    "text": "It comes from up there.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "ca3e0c638405f9ca98194b5a73574a4f39ef60f29954993dac9c481feb7ab418",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/06_narrator.mp3": {
+    "hash": "c3d07194ac11119a5aac46fac19b43c04efa6c47",
+    "who": "narrator",
+    "text": "The Old Machine says,",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "60450c20803af4442dbd23e70ee391e727f10adb4d4eafc8a25a0451dbcd9be8",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/07_oldmachine.mp3": {
+    "hash": "8e72f586d7ed338ce87716270d4aa09e15caf6d5",
+    "who": "oldmachine",
+    "text": "Do not go. There is no water up there.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "077fbb1684362b4e1a2d77aa004b56655797962137a9a047bd9f004bbc389e27",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "start/choices.mp3": {
+    "hash": "7902f65f71fb99308d6c301fc1a2a281b8d9d26c",
+    "who": "narrator",
+    "text": "You choose. Swim up and see. Keep cleaning the coral. Or tell me your own idea.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "517fd09ac169964fc7195117841a8a9143e4783f2d94efe37a42c10a41cc6477",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/01_narrator.mp3": {
+    "hash": "a7b6bcd4794c56d93330d6c65d350b731aa2bd3d",
+    "who": "narrator",
+    "text": "Taka floats up.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "4c2f2df9a5cfe4b9effc29abc87fc70a01b49c2360139bda8c985a644108c0a6",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/02_narrator.mp3": {
+    "hash": "19cbfea0f1ba3798179f6089e9b9a315c46e839e",
+    "who": "narrator",
+    "text": "No water.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "3677e8bb3e1fe36b77a8ad02622a2c727577a8915fc32b8766880eafd0d9060a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/03_narrator.mp3": {
+    "hash": "e683f512665cf8e6cc0320006a4bf3c51499f4d1",
+    "who": "narrator",
+    "text": "Ouch.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "2e1d188f48b01f3de3c655eff326e7edefe7171f7ed0a6b86a6b65683b8ce5b0",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/04_narrator.mp3": {
+    "hash": "154b35049bcf02fb1745a7d15ea3805da9cd6758",
+    "who": "narrator",
+    "text": "But Taka hears the sound clearly now.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "59eec3c55ec235bf757bc4fb81efd8fb2a1e611135c9276536ae036df32b1246",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/05_narrator.mp3": {
+    "hash": "6b28a3eff82d7bfbda2ba97f0e4a18ad6d7711bc",
+    "who": "narrator",
+    "text": "Wind.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "a4767f8df6c397d3f54151002c461f9aac3015c4f5c0a41a77f0ad56e92f8d2f",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/07_narrator.mp3": {
+    "hash": "73fd38c264237f8fee7a3fdd606160bac8620f31",
+    "who": "narrator",
+    "text": "A seagull flies over.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "e23e0e5c12d5508b6ab0de7e67ed1aa923305c60d1477afe95604b7aeddb4a0e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/08_seagull.mp3": {
+    "hash": "2b4703f44bd1bbf6ba00cfa9c32156da3f49d3e3",
+    "who": "seagull",
+    "text": "You will fall!",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "b81563096dfb4af470b066d277c10d5dc7954d396c89a850fa1f26f58269624f",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/09_narrator.mp3": {
+    "hash": "f683363aae71bb077c6fd5e21d6f97205b94ef07",
+    "who": "narrator",
+    "text": "Taka says,",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "51550375676bc9e705d3f6e394385c859703c8a255454ddb6190b55e8f527093",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/10_taka.mp3": {
+    "hash": "ba39fd27cbcd5887a6ae49a7ca9e4933d18b6340",
+    "who": "taka",
+    "text": "I am listening.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "090bc6baf38df86181c4c7c5a6fabbaf5dddeb8ff6c6af47616a4862cc6a78df",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/11_seagull.mp3": {
+    "hash": "7b9319e79e8a92189a8a9d6d85ebd73cc8b40147",
+    "who": "seagull",
+    "text": "To what?",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "1d42781616e3eb76373fb16b5747a5c6a16c7c3650da2167aed3d68264a95998",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/12_narrator.mp3": {
+    "hash": "ffa533694ffb1878071e2716eb7e4bca3c78aa4a",
+    "who": "narrator",
+    "text": "asks the seagull.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "95aaf97f2e29e6ec151a21303b2697045846111a8e8f8f85ec4ee300276af8d3",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/13_taka.mp3": {
+    "hash": "c0dd24bf8db73e5493e841e958222149403a160a",
+    "who": "taka",
+    "text": "I do not know. But I want to hear it all.",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8,
+      "fx": null,
+      "fx_ar": null,
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "e1de4d7f0341c68863fed036e3caf0ec8fc8b0f2de2e7aa9deb3d189da2a2e23",
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/choices.mp3": {
+    "hash": "e2c0944df542dbf6b86114f4062916cf660460e5",
+    "who": "narrator",
+    "text": "You choose. Ask the wind: Where do you come from?. Just listen. Or tell me your own idea.",
+    "provider": "edge",
+    "model": "readaloud-v2-chunks-v1",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "audio_sha256": "9fbe6e3cc0c46f18ea3577e282591ba4ce65d82075bd3310a6703d83ff8e715b",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/oldmachine-d5330f054255.mp3": {
+    "hash": "962af3949679dd00287a00592579928ea5bb77d0",
+    "who": "oldmachine",
+    "text": "There is no water up there.",
+    "audio_sha256": "a75e3fa40d050cdaceaba69143b55b9cfb7a3cc65aef50f7ab01b701b86a56db",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95
+    }
+  },
+  "stream/oldmachine-74a56cb6a2c7.mp3": {
+    "hash": "4b197aedbdc9ae470af2d3926dea523cbaff3588",
+    "who": "oldmachine",
+    "text": "Do not go.",
+    "audio_sha256": "7da2800fd03933d2ae25917614b08b57669f0e4fbff96677bd2a673e83bcb287",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongdavid_v3",
+      "rate": 0.9,
+      "pitch": 0.95
+    }
+  },
+  "stream/narrator-0f76ce0fac03.mp3": {
+    "hash": "098851c8128ebf1039bb6f7916152987ebc48873",
+    "who": "narrator",
+    "text": "So big.",
+    "audio_sha256": "7d15050253803b8c50cf5b1c067b496f7e47c7b18f055d45a330a9d6a25f4b5e",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-8c17114bb251.mp3": {
+    "hash": "6499fe7c8dae62ab97991436f8859c7aab2a4881",
+    "who": "narrator",
+    "text": "Not shiny.",
+    "audio_sha256": "c8d24cc3ecbfc917cec6687201ee7f96e228d3a65e7a518dee1f1c1f2138ff25",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/taka-c3d21734500e.mp3": {
+    "hash": "856d036ee467b5d268fd583500d07bc8a20c5bce",
+    "who": "taka",
+    "text": "But I want to hear it all.",
+    "audio_sha256": "1c8f34a625fd3e94e287147e92c5f90fc0fde10d610bac8ba9dca03ca27e39d8",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8
+    }
+  },
+  "stream/taka-48fab205a82c.mp3": {
+    "hash": "18334cb58179389f07b7a8f83457172c9bd35d95",
+    "who": "taka",
+    "text": "I do not know.",
+    "audio_sha256": "024d19cf5350934c7789caf6b2c369115c1bd4a4daf747f6bb46aa97fda96917",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongannie_v3",
+      "rate": 1.0,
+      "pitch": 0.8
+    }
+  },
+  "stream/seagull-3246d98d07cc.mp3": {
+    "hash": "f01e9fb23dff2fe6c873b499f00c553c6efcc292",
+    "who": "seagull",
+    "text": "Clouds are the sea in the sky.",
+    "audio_sha256": "a4d7ba796620aab0cc7e082b21aae4f25a596e04097413362b98bc3e534ec4fb",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0
+    }
+  },
+  "stream/seagull-7381c9283f95.mp3": {
+    "hash": "ff5f802654554e577b17d60ecb65f8f8250c8c37",
+    "who": "seagull",
+    "text": "You cannot hold them.",
+    "audio_sha256": "0c4049cd6b10ff51ec379b77b4430ecc5db35b89269fa1e45296bfb6dcca6b1d",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0
+    }
+  },
+  "stream/narrator-a2290513aae6.mp3": {
+    "hash": "fe1df35569ee29182439408b1499529c2204af33",
+    "who": "narrator",
+    "text": "The Sun rises.",
+    "audio_sha256": "20518542c80af3211d0feaef46877573aa6ad4cadf3f5799f542a0704524f719",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-9f85256fb2f4.mp3": {
+    "hash": "b83f9f736c6bd133dfc9581da587fef0efb51857",
+    "who": "narrator",
+    "text": "It shines on Taka.",
+    "audio_sha256": "db6c8d9668d0e01c3c45bce651994b5d1ff6bd5c0f9a760d351ef80188706bb7",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-c1be31d1da1a.mp3": {
+    "hash": "5727ed4c84c28b9bf57477b001eb38c67c3dd8ab",
+    "who": "narrator",
+    "text": "It shines on the seagull.",
+    "audio_sha256": "0eed636b8a3d39d5b5ff0f4d64324c2d8aa8ee90d942a6f794c9f98d6bcc2ace",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-b34777ce9b5b.mp3": {
+    "hash": "29f99601a7fdad04a60d171915b5ea3babbe0b1b",
+    "who": "narrator",
+    "text": "Taka looks at the surface.",
+    "audio_sha256": "b526d314ceb7447f024e65f5ddcae7298b05920925d7923a79627fe80998a918",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-28c6d9456ae1.mp3": {
+    "hash": "36e2b35f554a184cf06ea830362b510728cf642a",
+    "who": "narrator",
+    "text": "The wind is still here.",
+    "audio_sha256": "3bdddced7c0878b9b887b9efbe18432e58680f4eb82f6c387748ea5aa406583c",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/seagull-20906a4c8720.mp3": {
+    "hash": "392ced5e4367992bf3966499dbc8e6f55b0f172c",
+    "who": "seagull",
+    "text": "You choose.",
+    "audio_sha256": "6c605acd9f3d3d02fac28aa028b340f339854e9320694dae9205586caadc829f",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0
+    }
+  },
+  "stream/seagull-ca47be7a2f68.mp3": {
+    "hash": "99d161c1ee283a276b3b77d5c011e63657218845",
+    "who": "seagull",
+    "text": "I will not choose for you.",
+    "audio_sha256": "209093d1ec8dc5f2c2abd4af79dcba69729dc7fdd5870ad10b99162a0a1c5535",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "voice": "loongcally_v3",
+      "rate": 1.0,
+      "pitch": 1.0
+    }
+  },
+  "stream/narrator-c7dfa99492f8.mp3": {
+    "hash": "ed2e9ddc94ace851f77483f364dd4335e421a9cc",
+    "who": "narrator",
+    "text": "One.",
+    "audio_sha256": "bfffa68eca3291f27afe720d36501326952623fcdf5afb4bb72c77bd9124016e",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-707068d3c1eb.mp3": {
+    "hash": "4e4388e67b3cf4feec05dbb5ed55ef6dc520c5da",
+    "who": "narrator",
+    "text": "Taka's light blinks.",
+    "audio_sha256": "9ab92307e7bf7ee919a13a6745cee83d3d68cffcf3d39d4cee3a77e38cb4426a",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-791f841cf8ce.mp3": {
+    "hash": "3fd8267184e972b248c585641b7b1075d57230f8",
+    "who": "narrator",
+    "text": "Two.",
+    "audio_sha256": "f48d5c23bb86b01c036dece9e333e191e87b9bb6951951184459eba58cc4b4d8",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-9593f9cec742.mp3": {
+    "hash": "12bef66aa06e0a1b9fde8be2b39879f18982c70c",
+    "who": "narrator",
+    "text": "Three.",
+    "audio_sha256": "26a5c2c5f34ab87aab0b70b3ad13741f961b7c036e957ae64003ebcfde6e4356",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-c30897fbf2eb.mp3": {
+    "hash": "b1bfc7d1812991720151958799cf96c5fd62c80c",
+    "who": "narrator",
+    "text": "Two minutes.",
+    "audio_sha256": "ec3f98be414f85cb0a196973410abf61457023748fbc9a660edd8a2c27084e56",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "stream/narrator-8cd3c3efdf77.mp3": {
+    "hash": "6fd64e7603a155ce486e49357d9a5836df2fd592",
+    "who": "narrator",
+    "text": "One minute.",
+    "audio_sha256": "f8c24d1c2e7e0b8c0a18f359182241684a79ac26cb73f1ef0849dcbb9f07c5b5",
+    "source": "english-sentence-stream",
+    "voice_config": {
+      "provider": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "codex/oldmachine.science.mp3": {
+    "hash": "06597be277983d6b85d77558d46823da394998b5",
+    "who": "narrator",
+    "text": "The Old Machine is an old, old machine.It has been here a long time. It remembers many things from before.It speaks slowly. It likes to remind Taka to be careful.The humans went far away. The Old Machine is still waiting for them to come back."
+  },
+  "codex/oldmachine.taka.mp3": {
+    "hash": "dfbc85e07a33a6107fcc1ff4c2a07b08be7e1fd6",
+    "who": "taka",
+    "text": "The Old Machine was here before me. It remembers things from before. It keeps saying there is no water up there. It tells me not to go. The humans went far away. The Old Machine says they will come back."
+  }
 }

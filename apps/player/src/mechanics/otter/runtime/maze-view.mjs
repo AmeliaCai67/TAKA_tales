@@ -5,8 +5,8 @@ export class MazeView {
     this.lang=lang;
     this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.maze = maze; this.config = config;
     this.layer = document.createElement('canvas'); this.ink = this.layer.getContext('2d');
-    this.taka = new Image(); this.taka.src = assetBase + 'taka.svg';
-    this.shell = new Image(); this.shell.src = assetBase + 'shell.svg';
+    this.taka = new Image(); this.taka.src = `${import.meta.env?.BASE_URL || '/'}characters/taka.svg`;
+    this.shell = new Image(); this.shell.src = `${import.meta.env?.BASE_URL || '/'}characters/shell.svg`;
     this.resize(); this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(canvas.parentElement);
   }
   resize() {
@@ -15,10 +15,13 @@ export class MazeView {
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.canvas.width = Math.round(this.width * this.dpr); this.canvas.height = Math.round(this.height * this.dpr);
     this.layer.width = this.canvas.width; this.layer.height = this.canvas.height;
-    const top=this.height<420?58:92,bottom=this.width<768?108:90;
-    this.cell = Math.min((this.width-32) / (this.maze.cols + .4), Math.max(120,this.height-top-bottom) / (this.maze.rows + .4));
+    // Geometry is derived from the frame itself: a small symmetric margin that shrinks with
+    // tiny frames, and a cell size that always keeps the whole maze inside the frame.
+    // The HUD lives outside the canvas (game shell reserve), so no extra room is kept here.
+    const padX = Math.min(40, Math.max(10, this.width * .03)), padY = Math.min(48, Math.max(10, this.height * .05));
+    this.cell = Math.min((this.width - padX * 2) / (this.maze.cols + .4), (this.height - padY * 2) / (this.maze.rows + .4));
     this.ox = (this.width - (this.maze.cols - 1) * this.cell) / 2;
-    this.oy = top+(this.height-top-bottom-(this.maze.rows-1)*this.cell)/2;
+    this.oy = (this.height - (this.maze.rows - 1) * this.cell) / 2;
     this.buildGlass();
   }
   buildGlass() {

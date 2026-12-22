@@ -68,7 +68,7 @@
    {
     "file": "start/04_narrator.mp3",
     "who": "narrator",
-    "text": "Ooo... ooo..."
+    "text": "Whoosh... whoosh..."
    },
    {
     "file": "start/05_narrator.mp3",
@@ -89,7 +89,7 @@
   "choices": {
    "file": "start/choices.mp3",
    "who": "narrator",
-   "text": "You choose. A. Swim up and see. B. Keep cleaning the coral. Or tell me your own idea."
+   "text": "You choose. Swim up and see. Keep cleaning the coral. Or tell me your own idea."
   }
  },
  "clean_branch": {
@@ -117,7 +117,7 @@
    {
     "file": "clean_branch/05_narrator.mp3",
     "who": "narrator",
-    "text": "Ooo... ooo..."
+    "text": "Whoosh... whoosh..."
    },
    {
     "file": "clean_branch/06_narrator.mp3",
@@ -128,7 +128,7 @@
   "choices": {
    "file": "clean_branch/choices.mp3",
    "who": "narrator",
-   "text": "A. Close your eyes and sleep. Or tell me your own idea."
+   "text": "Close your eyes and sleep. Or tell me your own idea."
   }
  },
  "dream": {
@@ -161,7 +161,7 @@
    {
     "file": "dream/06_narrator.mp3",
     "who": "narrator",
-    "text": "Ooo... ooo..."
+    "text": "Whoosh... whoosh..."
    },
    {
     "file": "dream/07_narrator.mp3",
@@ -230,7 +230,7 @@
    {
     "file": "surface/06_narrator.mp3",
     "who": "narrator",
-    "text": "Ooo... ooo..."
+    "text": "Whoosh... whoosh..."
    },
    {
     "file": "surface/07_narrator.mp3",
@@ -271,7 +271,7 @@
   "choices": {
    "file": "surface/choices.mp3",
    "who": "narrator",
-   "text": "You choose. A. Ask the wind: Where do you come from?. B. Just listen. Or tell me your own idea."
+   "text": "You choose. Ask the wind: Where do you come from?. Just listen. Or tell me your own idea."
   }
  },
  "ask_wind": {
@@ -338,7 +338,7 @@
    {
     "file": "just_listen/04_narrator.mp3",
     "who": "narrator",
-    "text": "Ooo... ooo..."
+    "text": "Whoosh... whoosh..."
    }
   ],
   "choices": {
@@ -393,7 +393,7 @@
   "choices": {
    "file": "climax/choices.mp3",
    "who": "narrator",
-   "text": "You choose. A. Dive back to recharge. B. Listen one more minute."
+   "text": "You choose. Dive back to recharge. Listen one more minute. "
   }
  },
  "ending_a": {

@@ -1,9 +1,17 @@
 /* Shared visual language: direct picture gestures and one primary continuation. */
 .has-touches{position:relative}
 .scene-touches{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.scene-touch{position:absolute;transform:translate(-50%,-50%);width:clamp(52px,14%,115px);height:auto;min-width:44px;min-height:44px;background:none;border:0;padding:4px;color:#c8d6d8;pointer-events:auto;cursor:pointer;touch-action:none;z-index:3;transition:left 1s ease-out,top 1s ease-out;filter:drop-shadow(0 3px 7px #00192344)}
-.scene-touch:active{transition:none}.scene-touch:focus-visible{outline:2px solid #cdbb8e;outline-offset:3px;border-radius:8px}
-.touch-art{display:block}.touch-art svg{width:100%;height:auto;max-height:100px;overflow:visible}.touch-label{display:block;font:11px/1.5 var(--font-shell,sans-serif);text-shadow:0 1px 5px #001923;white-space:nowrap;position:relative;left:50%;width:max-content;max-width:200px;transform:translateX(-50%);padding-top:4px}
+.scene-touch{position:absolute;transform:translate(-50%,-50%) rotate(var(--drag-tilt,0deg));width:clamp(52px,14%,115px);height:auto;min-width:44px;min-height:44px;background:none;border:0;padding:4px;color:#c8d6d8;pointer-events:auto;cursor:pointer;touch-action:none;z-index:3;transition:left 1s ease-out,top 1s ease-out;filter:drop-shadow(0 3px 7px #00192344)}
+.scene-touch:active{transition:none}.scene-touch:focus-visible{outline:2px solid var(--book-radio-focus,#cdbb8e);outline-offset:3px;border-radius:8px}
+.page-scene .scene-touch.touch-torch,.vn-touch-host .scene-touch.touch-torch{min-width:64px;min-height:64px}
+.touch-art{display:block;position:relative}.touch-art svg{width:100%;height:auto;max-height:100px;overflow:visible}.touch-label{display:block;font:var(--game-label-size,14px)/1.5 var(--font-shell,sans-serif);text-shadow:0 1px 5px #001923;white-space:nowrap;position:relative;left:50%;width:max-content;max-width:200px;transform:translateX(-50%);padding-top:4px}
+.touch-dust{position:absolute;inset:0;display:block;width:100%;height:100%;mask-size:100% 100%;mask-repeat:no-repeat;pointer-events:none;transition:opacity .35s}
+.touch-dust[hidden]{display:none}.touch-dust.wipe-complete{opacity:0}
+.touch-clean::before{display:none!important}
+.gesture-pressed .touch-art{scale:.97}
+.actor-touch{padding:0;filter:none;background:none;transition:none;border-radius:24px}
+.actor-touch[hidden]{display:none}
+.actor-touched svg{animation:touchBump .45s ease!important}
 .touch-feedback{position:absolute;bottom:12px;left:10px;right:10px;text-align:center;color:#d8dfd4;font:12px/1.7 var(--font-shell);text-shadow:0 1px 5px #001923;z-index:4}
 .touch-instruction{position:absolute;left:15px;top:15px;font:12px/1.7 var(--font-shell);color:#c3d5d7;text-shadow:0 2px 5px #001923;pointer-events:none}
 .touch-ripple{position:absolute;width:12px;height:6px;border:1px solid #b8d9d7;border-radius:50%;animation:touchRipple 1.8s ease-out forwards;pointer-events:none;z-index:4}
@@ -11,46 +19,124 @@
 .touch-water{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none;z-index:1}
 .touch-mist{cursor:grab}.touch-beam{position:absolute;inset:0;background:radial-gradient(circle at var(--touch-light-x,50%) var(--touch-light-y,50%),#c5d2ab18 0,transparent 32%,#00131d22 65%);pointer-events:none;z-index:1}
 .touch-room{width:11%;min-width:52px}.touch-lit .hotspot.touch-near .actor{filter:brightness(1.4) drop-shadow(0 0 8px #a8d8e0);opacity:1}
-.touch-target{position:absolute;width:45px;height:45px;transform:translate(-50%,-50%);border:1px dashed #a7c8c866;border-radius:50%;z-index:2}
+/* 落点圈（wire/seaweed 共用）：56px 暖珊瑚实线圈 + 外圈柔光，2.4s 呼吸脉冲；
+   色调与 ch02 伤口贴同系，蓝海和灰鲸身上都一眼可见（用户反馈「不知道敷在哪里」）。 */
+.touch-target{position:absolute;width:56px;height:56px;transform:translate(-50%,-50%);border:2px solid #d99a7bb0;border-radius:50%;z-index:2;box-shadow:0 0 0 5px #d99a7b24,0 0 14px #d99a7b40;animation:touchTargetPulse 2.4s ease-in-out infinite}
+@keyframes touchTargetPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.82}50%{transform:translate(-50%,-50%) scale(1.09);opacity:1}}
 .touch-done .touch-art{filter:brightness(1.12)}.touch-done.touch-wire .touch-art{filter:drop-shadow(0 0 5px #78b5a2)}.touch-done.touch-clean{filter:brightness(1.25)}
 .touch-react.touch-bell .touch-art{transform-origin:50% 0;animation:touchBell 1.2s ease-out}.touch-react:not(.touch-bell) .touch-art{animation:touchBump .5s ease-out}
 @keyframes touchBell{0%{transform:rotate(-20deg)}20%{transform:rotate(17deg)}45%{transform:rotate(-12deg)}70%{transform:rotate(7deg)}100%{transform:rotate(0)}}
 @keyframes touchBump{40%{transform:translateY(-4px)}100%{transform:none}}
 .touch-playing .touch-art{filter:drop-shadow(0 0 6px #d4c392)}
 .vn-touch-host{position:absolute!important;left:2%;right:2%;top:14%;height:36svh;z-index:6;pointer-events:none}
-body.journey-active #book-stage{display:flex!important}body.journey-active .dialog,body.journey-active #stage>#taka-figure{visibility:hidden}
-.spread.journey-mode{display:flex;min-height:450px;background:var(--paper,#102b3a)}
+/* book surface（16:9 spread）：整页布局 + 藏对话框/底座立绘；portrait surface 走下方 body.portrait-reader 规则。
+   全屏 Game Mode（body.game-active）下 journey 挂在 game-shell，book-stage 隐藏规则不适用（:not 守卫保留 fail-soft 直挂语义）。 */
+body.journey-active.journey-surface-book:not(.game-active) #book-stage{display:flex!important}
+body.journey-active.journey-surface-book:not(.game-active) .dialog,body.journey-active.journey-surface-book:not(.game-active) #stage>#taka-figure{visibility:hidden}
+.spread.journey-mode{display:flex;width:min(94vw,calc((96vh - 60px)*16/9));aspect-ratio:16/9;min-height:450px;background:var(--book-radio-paper,#102b3a)}
+/* ---- 全屏 Game Mode（spec §8.2）：world = image-space 画幅；面板进 HUD actions，无 58/42 右栏。 ---- */
+#game-shell .journey-canvas{width:100%;height:100%}
+/* game-canvas 在 .game-overlay（pointer-events:none）内，journey 水域必须恢复命中（collect 同款）。 */
+#game-shell.journey-mode .game-canvas{pointer-events:auto}
+#game-shell .game-actions .journey-panel{width:100%;padding:0;background:none;border:0}
+#game-shell .game-actions .journey-actions{margin:0;padding:0;border:0;display:flex}
+#game-shell .game-actions .journey-next{min-width:160px}
+/* background-size/position 必须留在这里：journey spread 也会在非 body.book-mode 下渲染
+   （VN 桌面关绘本模式进玩法场景），book.css 的 cover 规则那时不生效。 */
 .journey-mode .page-scene{position:relative;overflow:hidden;min-height:420px;background-size:cover;background-position:center}.journey-mode .page-scene::after{content:none}
-.journey-mode .journey-panel{display:flex;flex-direction:column;gap:20px;padding:28px;background:var(--paper,#102b3a)}
-.journey-panel h2{font:19px/1.7 var(--font-reader);color:var(--paper-ink,#d5dacc);margin:0}
-.journey-panel p{font:15px/1.9 var(--font-reader);color:var(--paper-ink,#c4d3d4);margin:0}
-.journey-actions{margin-top:auto;padding-top:20px;border-top:1px solid #8baca52b}
-.journey-panel button,.journey-circle{min-height:44px;padding:10px 16px;font:14px/1.6 var(--font-shell);border-radius:10px;border:1px solid #88a4ad;background:#1a3d4b;color:#d2dfe0;cursor:pointer}
-.journey-panel .journey-next{width:100%;background:#c7bb95;color:#12303b;border-color:#c7bb95}
+/* 面板 = 收音机右栏同款轻玻璃（2026-11-07 共料）：token 由 book.css 的共享书页层注入。
+   journey 面板底下没有场景画（画在左页），玻璃透出的是书页本体色，随主题同频。 */
+.journey-mode .journey-panel{display:flex;flex-direction:column;gap:20px;padding:28px;background:color-mix(in srgb,var(--book-radio-paper,#102b3a) calc(40% * var(--book-radio-ui-alpha,1)),transparent);backdrop-filter:blur(18px) saturate(.92);-webkit-backdrop-filter:blur(18px) saturate(.92)}
+.journey-panel h2{font:19px/1.7 var(--font-reader);color:var(--book-radio-ink,#d5dacc);margin:0}
+.journey-panel p{font:15px/1.9 var(--font-reader);color:var(--book-radio-ink,#c4d3d4);margin:0}
+.journey-actions{margin-top:auto;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--book-radio-window-line,#8baca5) 35%,transparent)}
+.journey-panel button,.journey-circle{min-height:44px;padding:10px 16px;font:14px/1.6 var(--font-shell);border-radius:10px;border:1px solid var(--book-radio-key-line,#88a4ad);background:var(--book-radio-key,#1a3d4b);color:var(--book-radio-key-ink,#d2dfe0);box-shadow:var(--book-radio-key-shadow);cursor:pointer}
+.journey-panel .journey-next{width:100%;background:var(--book-radio-key-main,#c7bb95);color:var(--book-radio-key-ink,#12303b);border-color:var(--book-radio-key-main-line,#c7bb95);box-shadow:var(--book-radio-key-main-shadow)}
 .journey-world{position:absolute;inset:0;touch-action:none;overflow:hidden;background:linear-gradient(#19384722,#06213180);z-index:3}
 .journey-surface-light{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#d5dfbd40,transparent 35%,#00132175);opacity:calc(1 - var(--journey-depth,0)*.8)}
-.journey-swimmer{position:absolute;left:50%;top:84%;width:24%;max-width:150px;transform:translate(-50%,-50%);border:0;background:none;cursor:grab;padding:0;touch-action:none;z-index:3}
-.journey-swimmer:focus-visible{outline:2px dashed #cdbb8e;border-radius:14px}.journey-swimmer svg{width:100%;height:auto;overflow:visible;display:block}
+.journey-swimmer{position:absolute;left:50%;top:84%;width:24%;max-width:150px;transform:translate(-50%,-50%) rotate(var(--drag-tilt,0deg));border:0;background:none;cursor:grab;padding:0;touch-action:none;z-index:3}
+.journey-swimmer:focus-visible{outline:2px dashed var(--book-radio-focus,#cdbb8e);border-radius:14px}.journey-swimmer svg{width:100%;height:auto;overflow:visible;display:block}
 .journey-whale{width:76%;max-width:none}.journey-whale-body{display:block}.journey-rider{position:absolute;width:15%;bottom:65%;pointer-events:none}.journey-taka{left:34%}.journey-757{left:55%;width:14%}
 .journey-circle{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:4}
 .journey-breach .journey-world{animation:journeySplash .85s ease-out forwards}
 @keyframes journeySplash{40%{background:#b8d7da88}100%{background:#c6d9d70a}}
-.collect-station{position:absolute;top:18px;left:22px;z-index:6;pointer-events:none;max-width:65%;font:15px/1.8 var(--font-shell);color:#d0dddb;text-shadow:0 2px 8px #001923}.collect-station small{display:block;font-size:11px;color:#afc4cb}
-@media(max-width:767px){
- /* Override the book's two-page widths even when book mode is forced on a phone. */
- body.journey-active .spread.journey-mode{position:relative;inset:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 92px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:100%;height:auto;max-height:none;aspect-ratio:auto}
- body.journey-active .journey-mode .page-scene{width:100%;height:350px;min-height:350px;flex:1 0 350px}
- body.journey-active .journey-mode .journey-panel{width:100%;padding:22px;min-height:245px;gap:15px}
- body.journey-active #book-stage{align-items:flex-start;padding:65px 12px 24px;overflow:auto}
- .journey-swimmer{width:25%}.touch-label{font-size:10px}.collect-station{font-size:12px;top:15px;left:15px;max-width:70%}
-}
-@media(prefers-reduced-motion:reduce){.scene-touch{transition:none}.touch-react .touch-art,.journey-turn *{animation:none!important}}
+.collect-station{position:absolute;top:18px;left:22px;z-index:6;pointer-events:none;max-width:55%;font:15px/1.8 var(--font-shell);color:#d0dddb;text-shadow:0 2px 8px #001923;white-space:normal;overflow-wrap:anywhere}.collect-station span{display:block;overflow-wrap:anywhere;word-break:break-all}.collect-station small{display:block;font-size:11px;color:#afc4cb}
+@media(max-width:767px){body.journey-surface-book .spread.journey-mode{position:relative;inset:auto;display:flex;flex-direction:column;min-height:0;width:100%;height:auto;max-height:none;aspect-ratio:auto}.spread.journey-mode>.journey-canvas{width:100%;height:350px;min-height:350px;flex:0 0 auto}.spread.journey-mode>.journey-panel{width:100%;padding:22px;min-height:245px;gap:15px}body.journey-active.journey-surface-book:not(.game-active) #book-stage{align-items:flex-start;padding:65px 12px 24px;overflow:auto}.journey-swimmer{width:25%}.collect-station{font-size:12px;top:15px;left:15px;max-width:70%}}
+@media(max-height:450px){.collect-station{font-size:11px;line-height:1.55;top:12px;left:15px;max-width:45%}.collect-station small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.scene-touch{transition:none}.touch-target{animation:none}.touch-react .touch-art,.journey-turn *{animation:none!important}}
 .journey-turn .journey-whale-body,.journey-turn .journey-rider{animation:journeyOrbit 2.4s ease-in-out}
 .journey-turn.journey-flip .journey-whale-body{animation:journeySomersault 2.4s ease-in-out}
 @keyframes journeyOrbit{25%{transform:translate(24px,-12px) rotate(-6deg)}50%{transform:translate(0,-26px)}75%{transform:translate(-24px,-12px) rotate(6deg)}100%{transform:none}}
 @keyframes journeySomersault{50%{transform:translateY(-20px) rotate(180deg)}100%{transform:rotate(360deg)}}
-.spread.collect-mode.station-mode .collect-count{display:none}
 .journey-bubbles{position:absolute;left:50%;bottom:0;pointer-events:none}.journey-bubbles i{position:absolute;width:5px;height:5px;border:1px solid #b7d5d5;border-radius:50%;animation:journeyBubble 1.6s ease-out infinite;opacity:0}.journey-bubbles i:nth-child(2){left:8px;animation-delay:.5s}.journey-bubbles i:nth-child(3){left:-8px;animation-delay:1s}@keyframes journeyBubble{20%{opacity:.6}100%{transform:translateY(55px);opacity:0}}
-.scene-touches:has(.touch-wire.touch-done) .touch-target{border-style:solid;background:#8bbba333;box-shadow:0 0 10px #8bbba34d}
+/* done 态：脉冲停下、圈体落实成青绿（wire=接好的灯；seaweed=敷好的海草，与伤口贴 healed 同源）。 */
+.scene-touches:has(.touch-wire.touch-done) .touch-target{border-color:#8bbba3b0;background:#8bbba333;box-shadow:0 0 10px #8bbba34d;animation:none}
+.scene-touches:has(.touch-seaweed.touch-done) .touch-target{border-color:#8bbba3b0;background:#8bbba333;box-shadow:0 0 10px #8bbba34d;animation:none}
+/* ch02 敷伤贴：与落点同坐标的旧伤斑——三块错位的陶土/珊瑚软斑（radial-gradient 柔边），
+   半透明压在鲸皮上像「长在身上」的锈痕；克制的暖色，不流血、不鲜艳、不滴落。 */
+.touch-wound{position:absolute;width:66px;height:66px;transform:translate(-50%,-50%);pointer-events:none;z-index:1;opacity:.55;transition:opacity .6s ease}
+.touch-wound::before,.touch-wound::after{content:'';position:absolute;inset:0;transition:opacity .6s ease}
+.touch-wound::before{background:radial-gradient(38% 34% at 41% 39%,#c08a6d 0,rgba(192,138,109,0) 72%),radial-gradient(47% 43% at 61% 61%,#a9745c 0,rgba(169,116,92,0) 74%),radial-gradient(29% 27% at 56% 28%,#d3a084 0,rgba(211,160,132,0) 70%)}
+/* 敷好后：海草的青绿从底下浮上来，珊瑚斑淡出——600ms 交叉渐变，暗示「伤在变好」。 */
+.touch-wound::after{opacity:0;background:radial-gradient(40% 36% at 45% 45%,#7ea187 0,rgba(126,161,135,0) 72%),radial-gradient(46% 44% at 62% 60%,#6d947c 0,rgba(109,148,124,0) 74%)}
+.touch-wound.healed{opacity:.22}
+.touch-wound.healed::before{opacity:0}
+.touch-wound.healed::after{opacity:.9}
 .spread.station-mode .collect-item::before{content:'';position:absolute;inset:-16px;border-radius:12px}
-.touch-clean::before{content:'';position:absolute;left:32%;top:24%;width:8px;height:5px;background:#626b5d;border-radius:50%;box-shadow:17px 15px #626b5d,-7px 22px #626b5d;transition:opacity .5s}.touch-clean.touch-done::before{opacity:0}
+/* 珊瑚叶上的积尘：三粒浅色沉积，擦净后淡出（清灰的「有变化」提示） */
+.touch-clean::before{content:'';position:absolute;left:30%;top:17%;width:8px;height:5px;background:#dfe6dd;opacity:.7;border-radius:50%;box-shadow:16px 13px #dfe6dd,-9px 21px #dfe6dd;transition:opacity .5s}.touch-clean.touch-done::before{opacity:0}
+/* ---- portrait surface（2026-10-30 竖屏段落阅读改造）：共享全屏舞台 ----
+   画布 = 舞台常驻 .portrait-art（全屏，不缩屏）；说明/继续 = 竖屏专属阅读浮层卡片
+   #reader-sheet（2026-10-31 取代 VN #dialog；无旧白色小卡片）。
+   阅读 → journey → 阅读只换内容与交互层；body.journey-surface-portrait 由组件挂载/清理。 */
+body.portrait-reader.journey-surface-portrait .journey-canvas{touch-action:none;cursor:grab}
+body.portrait-reader.journey-surface-portrait .journey-canvas:active{cursor:grabbing}
+body.portrait-reader.journey-active .portrait-art .taka-figure{visibility:hidden}
+/* 玩法说明共享乳白阅读面板，用深色正文和单独的拼音色；不继承暗色绘本的浅色墨水。 */
+body.portrait-reader.journey-surface-portrait:not(.book-mode) #reader-sheet.journey-mode{display:flex;flex-direction:column;padding-top:16px;padding-bottom:14px}
+body.portrait-reader.journey-surface-portrait #story-text:empty{padding:0}
+.journey-panel .journey-status:empty{display:none}
+body.portrait-reader .journey-panel{background:none;padding:0;border:0;gap:6px;min-height:0;flex:none;color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .journey-panel h2{font-size:20px;color:var(--radio-ink,var(--ui-text));text-align:center}
+body.portrait-reader .journey-panel p{font-size:18px;line-height:1.9;color:var(--radio-ink,var(--ui-text));text-align:center}
+body.portrait-reader .journey-panel .journey-status{font-size:15px;color:var(--radio-muted,var(--ui-muted))}
+body.portrait-reader .journey-actions{margin-top:0;padding-top:0;border-top:0}
+/* 继续键 = 同一台机器的模压主键（--radio-key-main + 双层包边投影），尺寸/命中不变。 */
+body.portrait-reader .journey-panel .journey-next{width:100%;min-height:56px;padding:8px 14px;color:var(--radio-ink,var(--ui-text));background:var(--radio-key-main,var(--ui-panel-strong));border:1px solid var(--radio-key-main-line,var(--ui-line));box-shadow:var(--radio-key-main-shadow,inset 0 1px 1px var(--ui-rim))}
+body.portrait-reader .journey-panel .journey-next:hover:not(:disabled){filter:brightness(1.05)}
+body.portrait-reader .journey-panel .journey-next:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px #5c564e42}
+body.portrait-reader .journey-panel .journey-next:disabled{color:var(--radio-muted,var(--ui-muted));background:var(--radio-key,var(--ui-panel));border-color:var(--radio-key-line,var(--ui-line));box-shadow:var(--radio-key-shadow,inset 0 1px 1px var(--ui-rim));opacity:.55;cursor:default}
+body.portrait-reader .journey-panel .journey-next:focus-visible{outline:2px solid var(--radio-focus,var(--ui-focus));outline-offset:3px}
+/* 画布上的「转一圈」是次要实体键；只换材质，不动它在水域里的坐标与命中。 */
+body.portrait-reader .journey-circle{background:var(--radio-key,var(--ui-panel-strong));border:1px solid var(--radio-key-line,var(--ui-line));box-shadow:var(--radio-key-shadow,inset 0 1px 1px var(--ui-rim));color:var(--radio-key-ink,var(--ui-text))}
+body.portrait-reader .journey-circle:hover{filter:brightness(1.05)}
+body.portrait-reader .journey-circle:active{translate:0 2px;box-shadow:inset 0 2px 4px #5c564e42}
+body.portrait-reader .journey-circle:focus-visible{outline:2px solid var(--radio-focus,var(--ui-focus));outline-offset:3px}
+body.portrait-reader .journey-swimmer{width:28%;max-width:180px}
+body.portrait-reader .journey-whale{width:82%}
+/* journey 定稿文案的注音：与段落页同规则（rt 跟字、pinyin-off 总开关一并静音） */
+.journey-panel ruby{ruby-position:over}
+.journey-panel rt{font-family:var(--font-shell,sans-serif);font-size:.5em;line-height:1;letter-spacing:0;color:var(--book-radio-muted,#8fa3a8);white-space:nowrap}
+
+body.portrait-reader .journey-panel rt{font-size:max(11px,.58em);color:var(--radio-muted,var(--ui-muted))}
+/* Journey already gives the panel its own space below the art. Reserve that
+   space once; subtracting the sheet height again pushes coral into the HUD. */
+body.portrait-reader.journey-surface-portrait .portrait-foreground .environment-coral{bottom:18px}
+
+#game-shell .hotspot > .label { opacity:0; transition:opacity .15s; }
+#game-shell .hotspot:is(:hover,:focus-visible,.touch-near) > .label { opacity:1; }
+#game-shell .touch-room .touch-label { display:none; }
+/* UX-09（P2-7）：torch/arms 命中区 ≥64×64 + 克制呼吸光圈（reduced-motion 只留静态轮廓） */
+#game-shell .game-canvas .scene-touch.touch-torch,#game-shell .game-canvas .scene-touch.touch-arms{min-width:64px;min-height:64px}
+#game-shell .touch-arms.actor-touch{width:64px;height:64px}
+#game-shell .scene-touch.touch-torch::after,#game-shell .scene-touch.touch-arms::after{content:'';position:absolute;inset:-7px;border-radius:inherit;border:2px solid var(--game-accent);opacity:.22;pointer-events:none;animation:touch-breath 2.6s ease-in-out infinite}
+#game-shell .scene-touch.touch-arms::after{inset:-4px}
+@keyframes touch-breath{0%,100%{opacity:.14;transform:scale(.97)}50%{opacity:.5;transform:scale(1.05)}}
+#game-shell .scene-touch.touch-press{background:color-mix(in srgb,var(--game-accent) 26%,transparent);box-shadow:0 0 0 3px var(--game-accent),0 0 16px var(--game-accent)}
+@media(prefers-reduced-motion:reduce){#game-shell .scene-touch.touch-torch::after,#game-shell .scene-touch.touch-arms::after{animation:none;opacity:.35}}
+#game-shell .touch-arms.actor-touch { background:transparent; border:2px solid var(--game-accent); border-radius:50%; width:48px; height:48px; padding:0; box-shadow:0 0 12px var(--game-accent); }
+#game-shell .touch-arms[data-arm-phase="contact"] { background:color-mix(in srgb,var(--game-accent) 25%,transparent); }
+#game-shell .journey-actions {display:flex;gap:8px;justify-content:center}
+#game-shell .journey-status {font:var(--game-label-size)/1.4 var(--font-shell);margin:0}
+#game-shell .journey-next {min-width:48px;min-height:48px;background:var(--game-key-main);color:var(--game-key-ink);border:1px solid var(--game-key-main-line);border-radius:12px;padding:8px 18px;box-shadow:var(--game-key-main-shadow)}
+@media(prefers-reduced-motion:reduce){#game-shell .touch-ripple{display:none}}

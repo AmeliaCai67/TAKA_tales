@@ -1,3 +1,4 @@
+import {buildOtterMesh} from './otter-model.mjs';
 // Small, dependency-free 3D meshes rendered into the activity's existing canvas.
 // Only each robot's front panel uses the approved artwork. Limbs, sides and backs
 // are volumes, so a quarter turn never squeezes the entire actor into a card.
@@ -73,31 +74,8 @@ function robot(name){
  for(const sign of [-1,1])for(let n=0;n<4;n++)box(m,[sign*(w+.25),-20+n*12,-2],[.6,1,14],'#344d58');
  return m;
 }
-function otter(){
- const m=[];
- ellipsoid(m,[18,69,-29],[18,9,39],'#766e61');
- ellipsoid(m,[0,24,0],[43,54,33],'#8b7865',24,14);
- ellipsoid(m,[0,29,27],[30,41,10],'#ae9e83',20,12);
- for(const sign of [-1,1]){
-  ellipsoid(m,[sign*28,77,8],[20,8,15],'#857864');
-  ellipsoid(m,[sign*35,-67,0],[14,14,10],'#91816d');
-  ellipsoid(m,[sign*35,-67,8],[8,8,4],'#c4b799',12,8);
- }
- ellipsoid(m,[0,-42,0],[47,39,35],'#a29178',28,16);
- // Front artwork comes from the approved smiling head; the surrounding head,
- // body, ears, paws and shell keep their depth throughout the turn.
- const headMask=Array.from({length:24},(_,i)=>{const a=i*TAU/24;return [48*Math.cos(a),-43+41*Math.sin(a),40];});
- m.push({mask:headMask,points:[[-48,-84,40],[48,-84,40],[48,-2,40],[-48,-2,40]],normal:[0,0,1],paint:color('#a29178'),texture:[0,0,1,1],textureImage:'otter-face'});
- for(const sign of [-1,1]){
-  ellipsoid(m,[sign*34,28,17],[12,25,14],'#8b7865');
- }
- // A shallow fan shell is held in front of the belly with real thickness.
- const fan=[[-20,17,36],[-18,8,35],[-9,4,36],[0,8,37],[9,4,36],[18,8,35],[20,17,36],[0,43,43]];
- surface(m,fan,'#cbdacf',[0,22,0]);
- surface(m,fan.map(([x,y,z])=>[x,y,z-3]),'#9db7b2',[0,22,70]);
- for(const x of [-12,0,12])rod(m,[x,12,38],[0,40,44],.65,'#8daead');
- return m;
-}
+function otter(){return buildOtterMesh({ellipsoid,rod,surface});}
+
 const models=new Map();
 function camera(v,angle){const q=projectYaw(...v,angle);return [q.x,q.y*.992-q.depth*.126,q.depth*.992+q.y*.126];}
 export function projectActorPoint(v,angle){const q=camera(v,angle),k=650/(650-q[2]);return {x:q[0]*k,y:q[1]*k,depth:q[2]};}
@@ -110,10 +88,12 @@ function triangle(c,img,src,dst){
 export function drawUprightActor(view,name,x,y,size,angle){
  if(!models.has(name))models.set(name,name==='otter'?otter():robot(name));
  const c=view.ctx,light=unit([-.5,-.65,.8]);
- const faces=models.get(name).map(face=>{
-  const points=face.points.map(p=>projectActorPoint(p,angle)),normal=camera(face.normal,angle);
-  return {...face,points,mask:face.mask?.map(p=>projectActorPoint(p,angle)),normal,depth:points.reduce((sum,p)=>sum+p.depth,0)/points.length};
- }).filter(f=>f.normal[2]>.005).sort((a,b)=>a.depth-b.depth);
+ const faces=models.get(name).flatMap(face=>{
+  const normal=camera(face.normal,angle);
+  if(normal[2]<=.005)return [];
+  const points=face.points.map(p=>projectActorPoint(p,angle));
+  return [{...face,points,mask:face.mask?.map(p=>projectActorPoint(p,angle)),normal,depth:points.reduce((sum,p)=>sum+p.depth,0)/points.length}];
+ }).sort((a,b)=>a.depth-b.depth);
  c.save();c.translate(x,y);c.scale(size/220,size/220);c.imageSmoothingEnabled=true;
  for(const face of faces){
   const img=view.images[face.textureImage||name];

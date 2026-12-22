@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="头铁徽章">
+  <defs>
+    <radialGradient id="deepInsistBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#FFF3CC"/>
+      <stop offset="50%" stop-color="#F2B84B"/>
+      <stop offset="100%" stop-color="#C4832B"/>
+    </radialGradient>
+    <linearGradient id="deepInsistGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="deepInsistHelmet" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#96A6B8"/>
+      <stop offset="100%" stop-color="#5C6B7D"/>
+    </linearGradient>
+    <filter id="deepInsistShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#7A4E12" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#deepInsistShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#deepInsistBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#FFF6DE" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#deepInsistGloss)" transform="rotate(-18 66 48)"/>
+
+    <ellipse cx="80" cy="117" rx="38" ry="5.5" fill="#8A5A14" opacity="0.28"/>
+
+    <path d="M100 113 L96 99 L103 83 L114 71 L126 75 L130 91 L126 107 L117 115 Z" fill="#A9B6C4" stroke="#283340" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M97.5 98 L104 84 L114 72.5 L118 84 L106 94 Z" fill="#D8E1E9" opacity="0.9"/>
+    <path d="M118 84 L126 75.5 L129 91 L125.5 106 L117 113.5 L113 101 Z" fill="#8E9DAE" opacity="0.55"/>
+    <path d="M118 84 L113 94 L118 100 L114 109" fill="none" stroke="#283340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    <path d="M113 94 L107 96" fill="none" stroke="#283340" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="96" cy="118" rx="5.5" ry="3.6" fill="#A9B6C4" stroke="#283340" stroke-width="2.6"/>
+
+    <rect x="40" y="72" width="50" height="36" rx="12" fill="#EAF2FF" stroke="#283340" stroke-width="4"/>
+    <path d="M44 96 C52 104 78 105 86 97 L86 99 C85 103 81 105 77 105 L56 105 C51 105 46 103 44 99 Z" fill="#B9D0EF" opacity="0.8"/>
+
+    <path d="M36 80 C36 60 51 47 66 47 C81 47 96 60 96 80 Z" fill="url(#deepInsistHelmet)" stroke="#283340" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M46 66 C50 58 58 53 66 52" fill="none" stroke="ivory" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+    <rect x="33" y="76" width="66" height="9" rx="4.5" fill="#A9B7C7" stroke="#283340" stroke-width="3.6"/>
+    <g fill="#EAF2FF" stroke="#283340" stroke-width="1.4">
+      <circle cx="44" cy="80.5" r="2.2"/>
+      <circle cx="66" cy="80.5" r="2.2"/>
+      <circle cx="88" cy="80.5" r="2.2"/>
+    </g>
+
+    <circle cx="65" cy="95" r="9.5" fill="#283340"/>
+    <circle cx="65" cy="95" r="6.2" fill="#FFD166"/>
+    <circle cx="62.4" cy="92.4" r="2" fill="ivory"/>
+
+    <g fill="none" stroke="#283340" stroke-width="2.4" stroke-linecap="round">
+      <path d="M90 56 L86 50"/>
+      <path d="M110 56 L114 50"/>
+    </g>
+    <path d="M100 56 L102.6 62.4 L109 65 L102.6 67.6 L100 74 L97.4 67.6 L91 65 L97.4 62.4 Z" fill="ivory" stroke="#283340" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <g fill="ivory" opacity="0.95">
+      <circle cx="34" cy="62" r="2.6"/>
+      <circle cx="118" cy="54" r="2.4"/>
+      <circle cx="32" cy="106" r="2.2"/>
+      <circle cx="40" cy="76" r="1.8"/>
+    </g>
+  </g>
+</svg>

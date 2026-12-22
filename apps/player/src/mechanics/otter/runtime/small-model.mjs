@@ -22,11 +22,19 @@ export class CircleGesture {
 }
 export class Spin {
  speed=.32;target=.32;angle=0;lastStroke=0;resting=false;arc=0;
+ /* UX-04（P1-10）：完成状态——累计 arc≥3*2π，或 speed≥.95*max 连续 2 秒；
+    跌出阈值即清零计时；完成只发一次。判定只在 tick，增速公式保持原样。 */
+ completed=false;completions=0;holdAt=0;
  constructor(max=1){this.max=max;}
  stroke(arc,now) {if(!arc)return;this.resting=false;this.lastStroke=now;this.arc+=arc;this.target=clamp(this.target+arc*.15,.32,this.max);}
  boost(now){this.stroke(2,now);}
  stop(){this.resting=true;this.target=0;}
- tick(dt,now){if(!this.resting&&now-this.lastStroke>1.5)this.target=Math.min(this.target,.32);this.speed+=(this.target-this.speed)*(1-Math.exp(-Math.max(0,dt)*9));if(this.resting&&this.speed<.003)this.speed=0;this.angle=(this.angle+this.speed*dt*Math.PI*2)%(Math.PI*2);}
+ tick(dt,now){if(!this.resting&&now-this.lastStroke>1.5)this.target=Math.min(this.target,.32);this.speed+=(this.target-this.speed)*(1-Math.exp(-Math.max(0,dt)*9));if(this.resting&&this.speed<.003)this.speed=0;this.angle=(this.angle+this.speed*dt*Math.PI*2)%(Math.PI*2);
+  if(this.speed>=this.max*.95)this.holdAt+=Math.max(0,dt);else this.holdAt=0;
+  if(this.holdAt>=2)this.complete();
+  if(this.arc>=Math.PI*2*3)this.complete();
+ }
+ complete(){if(this.completed)return;this.completed=true;this.completions++;}
 }
 export class Rhythm {
  phase='idle'; count=0; lastBeat=-1; hitBeats=new Set(); completions=0; auto=false; angle=0; lastTime=0;

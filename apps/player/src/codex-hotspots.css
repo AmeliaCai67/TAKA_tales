@@ -1,0 +1,137 @@
+/* 场景记忆库热点（2026-12-08）：海底水波涟漪收缩。
+   - 外圈：由大向内柔和收缩凝聚；内圈：轻微呼吸闪烁。
+   - 暖金低饱和，不用霓虹/描边/强投影；3-4 半径更大、2.2s；5-6 克制、3.2s。
+   - 只改 opacity/transform；prefers-reduced-motion 停成静态柔光。 */
+
+.codex-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+.portrait-art > .codex-hotspot-layer { z-index: 7; }
+.portrait-characters > .codex-hotspot-layer { z-index: 6; }
+body.book-mode .codex-hotspot-layer { z-index: 6; }
+
+.codex-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: block;
+  box-sizing: border-box;
+  width: max(calc(44px * var(--hs-scale, 1)), calc(var(--hs-size, 8) * 1%));
+  min-width: calc(44px * var(--hs-scale, 1));
+  min-height: calc(44px * var(--hs-scale, 1));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.codex-hotspot[hidden] { display: none; }
+
+/* 软核心：很低饱和的暖金，只负责告诉眼睛「这里有东西」。 */
+.codex-hotspot-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%,
+    rgba(255, 243, 214, .22) 0%,
+    rgba(228, 192, 122, .12) 44%,
+    rgba(228, 192, 122, 0) 72%);
+  filter: blur(1.5px);
+  opacity: .78;
+  pointer-events: none;
+}
+
+/* 外圈：从大往里收缩凝聚（水波往里收）。 */
+.codex-hotspot-glow::before,
+.codex-hotspot-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.codex-hotspot-glow::before {
+  inset: 0;
+  border: 1.5px solid rgba(236, 205, 142, .5);
+  box-shadow:
+    0 0 10px rgba(236, 205, 142, .26),
+    inset 0 0 8px rgba(236, 205, 142, .14);
+  animation: codex-ripple-contract var(--hs-ripple-outer, 3200ms) cubic-bezier(.35, .2, .3, 1) infinite;
+}
+
+/* 内圈：跟随呼吸，轻微放大/变亮。 */
+.codex-hotspot-glow::after {
+  inset: 18%;
+  border: 1px solid rgba(246, 220, 166, .44);
+  box-shadow: 0 0 8px rgba(246, 220, 166, .22);
+  animation: codex-ripple-breath var(--hs-ripple-inner, 1600ms) ease-in-out infinite;
+}
+
+/* 3-4：更明显的水波与核心亮度（半径由 --hs-ripple-spread 控制）。 */
+.codex-hotspot[data-glow="prominent"] .codex-hotspot-glow {
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%,
+    rgba(255, 242, 208, .3) 0%,
+    rgba(232, 190, 108, .18) 44%,
+    rgba(232, 190, 108, 0) 74%);
+}
+.codex-hotspot[data-glow="prominent"] .codex-hotspot-glow::before {
+  border-color: rgba(238, 200, 132, .62);
+  box-shadow:
+    0 0 14px rgba(238, 200, 132, .32),
+    inset 0 0 10px rgba(238, 200, 132, .18);
+}
+.codex-hotspot[data-glow="prominent"] .codex-hotspot-glow::after {
+  border-color: rgba(248, 224, 174, .56);
+}
+
+.codex-hotspot:hover .codex-hotspot-glow,
+.codex-hotspot:focus-visible .codex-hotspot-glow {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 48%,
+    rgba(255, 246, 218, .4) 0%,
+    rgba(232, 190, 108, .24) 46%,
+    rgba(232, 190, 108, 0) 76%);
+}
+.codex-hotspot:focus-visible {
+  outline: 2px solid var(--ui-focus, var(--gold, var(--gold-300)));
+  outline-offset: 4px;
+}
+.codex-hotspot:active { transform: translate(-50%, -50%) scale(.97); }
+
+@keyframes codex-ripple-contract {
+  0% { transform: scale(var(--hs-ripple-spread, 1.32)); opacity: 0; }
+  16% { opacity: .5; }
+  62% { opacity: .32; }
+  100% { transform: scale(.58); opacity: 0; }
+}
+
+@keyframes codex-ripple-breath {
+  0%, 100% { transform: scale(.84); opacity: .38; }
+  50% { transform: scale(1.03); opacity: .85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codex-hotspot-glow::before,
+  .codex-hotspot-glow::after {
+    animation: none;
+  }
+  .codex-hotspot-glow {
+    opacity: .82;
+  }
+  .codex-hotspot-glow::before {
+    transform: scale(1);
+    opacity: .5;
+  }
+  .codex-hotspot-glow::after {
+    display: none;
+  }
+  .codex-hotspot:active { transform: translate(-50%, -50%); }
+}

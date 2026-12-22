@@ -1,98 +1,247 @@
-<svg viewBox="0 0 260 240" aria-label="老机器" xmlns="http://www.w3.org/2000/svg">
-  <!-- 1013 手绘金属风格；自包含滤镜；角色类名/ID隔离；仅环境待机动画。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" role="img" aria-labelledby="om-rf-title om-rf-desc">
+  <title id="om-rf-title">老机器 · 手绘旧金属版</title>
+  <desc id="om-rf-desc">正面哑光蓝灰旧机器，双琥珀透镜、三角扬声器、短信标与弯管插头、四条连续波纹金属管功能臂和两条支撑腿；统一手绘位移与局部氧化延续旧设备感。</desc>
+  <!-- TAKA-style hand-drawn displacement covers the whole assembly, including lenses, hoses and antennas.
+       Grain stays on painted metal; stronger primary contours and broken rim highlights keep the existing assembly readable at story size. Arm rings are sampled at ~5.2 SVG units. No bitmap, script or external resources. -->
   <defs>
-    <linearGradient id="om-omMetal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#82959c" />
-      <stop offset="0.55" stop-color="#566e77" />
-      <stop offset="1" stop-color="#374b54" />
+    <linearGradient id="om-rf-face" x1=".1" y1="0" x2=".78" y2="1">
+      <stop stop-color="#87999e"/><stop offset=".16" stop-color="#7b8f93"/><stop offset=".6" stop-color="#5b7176"/><stop offset="1" stop-color="#405860"/>
     </linearGradient>
-    <radialGradient id="om-omEye" cx="0.5" cy="0.45" r="0.6">
-      <stop offset="0" stop-color="#f7e2b0" />
-      <stop offset="0.55" stop-color="#e8a33d" />
-      <stop offset="1" stop-color="#7d5a10" />
-    </radialGradient>
-    <filter id="om-edge" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="13" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    <linearGradient id="om-rf-back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#586d72"/><stop offset=".62" stop-color="#30484e"/><stop offset="1" stop-color="#223a42"/></linearGradient>
+    <linearGradient id="om-rf-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4bfba"/><stop offset=".22" stop-color="#84918f"/><stop offset=".53" stop-color="#53676a"/><stop offset="1" stop-color="#263f45"/></linearGradient>
+    <linearGradient id="om-rf-collar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a4b3b1"/><stop offset=".22" stop-color="#788e90"/><stop offset=".46" stop-color="#aebbb6"/><stop offset=".72" stop-color="#586e70"/><stop offset="1" stop-color="#354e54"/></linearGradient>
+    <linearGradient id="om-rf-bellows" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#789097"/><stop offset=".26" stop-color="#b6c2bf"/><stop offset=".48" stop-color="#93a5a4"/><stop offset=".72" stop-color="#516c72"/><stop offset="1" stop-color="#2d4750"/></linearGradient>
+    <linearGradient id="om-rf-seat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#657d81"/><stop offset=".45" stop-color="#435c61"/><stop offset="1" stop-color="#253e46"/></linearGradient>
+    <linearGradient id="om-rf-lens-bevel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4c0bd"/><stop offset=".18" stop-color="#8fa29f"/><stop offset=".45" stop-color="#5b7377"/><stop offset=".67" stop-color="#2e4950"/><stop offset="1" stop-color="#758e90"/></linearGradient>
+    <linearGradient id="om-rf-rod" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#40565c"/><stop offset=".35" stop-color="#aab8b4"/><stop offset=".57" stop-color="#7f9492"/><stop offset="1" stop-color="#334c52"/></linearGradient>
+    <linearGradient id="om-rf-pin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c3ccc6"/><stop offset=".35" stop-color="#93a8a7"/><stop offset="1" stop-color="#526b70"/></linearGradient>
+    <radialGradient id="om-rf-glass" cx=".35" cy=".3" r=".75"><stop stop-color="#33434b"/><stop offset=".7" stop-color="#20333c"/><stop offset="1" stop-color="#142730"/></radialGradient>
+    <radialGradient id="om-rf-amber" cx=".5" cy=".45" r=".6"><stop stop-color="#f7e2b0"/><stop offset=".55" stop-color="#e8a33d"/><stop offset="1" stop-color="#7d5a10"/></radialGradient>
+    <radialGradient id="om-rf-beacon-glass" cx=".32" cy=".25" r=".8"><stop stop-color="#f0dfaa"/><stop offset=".48" stop-color="#c5a65f"/><stop offset="1" stop-color="#6c664b"/></radialGradient>
+    <radialGradient id="om-rf-oxidation" cx=".45" cy=".45" r=".55"><stop stop-color="#71806d" stop-opacity=".3"/><stop offset="1" stop-color="#71806d" stop-opacity="0"/></radialGradient>
+    <filter id="taka-prefab-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="taka-prefab-grain-noise"/>
+      <feColorMatrix in="taka-prefab-grain-noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="taka-prefab-grain-tint"/>
+      <feComposite in="taka-prefab-grain-tint" in2="SourceGraphic" operator="in" result="taka-prefab-grain-texture"/>
+      <feBlend in="SourceGraphic" in2="taka-prefab-grain-texture" mode="multiply"/>
     </filter>
-    <filter id="om-grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="13" result="grain" />
-      <feColorMatrix in="grain" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.18 0" result="tint" />
-      <feComposite in="tint" in2="SourceGraphic" operator="in" result="texture" />
-      <feBlend in="SourceGraphic" in2="texture" mode="multiply" />
+    <filter id="taka-prefab-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="taka-prefab-edge-noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="taka-prefab-edge-noise" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <radialGradient id="om-glass" cx=".35" cy=".3" r=".75">
-      <stop offset="0" stop-color="#263238" />
-      <stop offset=".7" stop-color="#102027" />
-      <stop offset="1" stop-color="#050b0e" />
-    </radialGradient>
-    <style>
-      .om-eye { animation: omFlicker1013 3.5s infinite; }
-      @keyframes omFlicker1013 {
-        0% { opacity: .72; } 8% { opacity: .28; } 12% { opacity: .8; }
-        40% { opacity: .68; } 44% { opacity: .3; } 48% { opacity: .76; } 100% { opacity: .72; }
-      }
-      .om-beacon { animation: omBeacon1013 2.6s infinite ease-in-out; }
-      @keyframes omBeacon1013 { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    <g id="om-rf-screw">
+      <circle cx=".45" cy=".65" r="3.15" fill="#1d3034" opacity=".55"/>
+      <circle r="2.8" fill="url(#om-rf-collar)" stroke="#354b4c" stroke-width="1"/>
+      <polygon points="0,-1.75 1.5,-.85 1.5,.85 0,1.75 -1.5,.85 -1.5,-.85" fill="#31464a" stroke="#203438" stroke-width=".35"/>
+      <path d="M-1.05.75 1.05-.75" stroke="#91a29b" stroke-width=".4" opacity=".65"/>
+    </g>
+    <g id="om-rf-hose-ring">
+      <ellipse rx="1.7" ry="4.4" fill="url(#om-rf-bellows)" stroke="#294352" stroke-width="1.1"/>
+      <path d="M-.55-3.5Q-1.5 0-.55 3.5" fill="none" stroke="#b8c5c0" stroke-width=".45" opacity=".48"/>
+    </g>
+    <g id="om-rf-tool-jaw">
+      <path d="M5.5-3.3C11-6.4 16-5 17.2-1.2L14.9-.4C13.8-2.8 11.5-2.9 8.4-.9L6.8.1Z" fill="#344f60" stroke="#1e3544" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M5.5 3.3C11 6.4 16 5 17.2 1.2L14.9.4C13.8 2.8 11.5 2.9 8.4.9L6.8-.1Z" fill="#294455" stroke="#1e3544" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8-3.2Q12-5.1 14.8-2.8" fill="none" stroke="#8b9fa8" stroke-width=".65" opacity=".8"/>
+      <circle cx="6.4" r="1.4" fill="url(#om-rf-pin)" stroke="#233e50" stroke-width=".65"/>
+    </g>
 
-      .om-surface { filter:url(#om-grain); }
-      .om-shell { stroke-width:3.5; stroke-linejoin:round; }
-      .om-whale-skin { stroke-width:3.2; }
-      .om-pencil { fill:none; stroke:#d0dce0; stroke-width:1.6; opacity:.23; stroke-linecap:round; stroke-linejoin:round; }
-</style>
+    <style>
+      .om-rf-eye{animation:om-refined-breathe 6s ease-in-out infinite}
+      .om-rf-beacon{animation:om-refined-beacon 2.6s ease-in-out infinite}
+      .om-rf-paused *{animation-play-state:paused!important}
+      .om-rf-metal-grain{filter:url(#taka-prefab-grain)}
+      @keyframes om-refined-breathe{0%,100%{opacity:.76}50%{opacity:.82}}
+      @keyframes om-refined-beacon{0%,100%{opacity:.25}50%{opacity:1}}
+      @media(prefers-reduced-motion:reduce){.om-rf-eye{animation:none;opacity:.79}.om-rf-beacon{animation:none;opacity:.65}}
+    </style>
   </defs>
-  <g class="om-art" filter="url(#om-edge)">
-    <g class="om-fig-body">
-      <line x1="104" y1="56" x2="104" y2="28" stroke="#546e7a" stroke-width="3" />
-      <circle class="om-beacon" cx="104" cy="22" r="6" fill="#ffb703" />
-      <path d="M 158 56 V 40 Q 158 28 170 28 H 194" fill="none" stroke="#546e7a" stroke-width="5" stroke-linecap="round" />
-      <rect x="194" y="21" width="15" height="14" rx="3" fill="#1c313a" stroke="#1c313a" stroke-width="1.5" />
-      <rect x="209" y="24" width="9" height="3.4" rx="1.7" fill="#90a4ae" stroke="#1c313a" stroke-width="1" />
-      <rect x="209" y="30" width="9" height="3.4" rx="1.7" fill="#90a4ae" stroke="#1c313a" stroke-width="1" />
-      <g fill="none" stroke="#78909c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <g class="om-arm om-arm-lu">
-          <polyline points="70,95 50,87 34,97 20,91" />
-          <path d="M 20 84 A 8 8 0 1 0 20 98" stroke-width="3.5" />
-        </g>
-        <g class="om-arm om-arm-ll">
-          <polyline points="70,130 50,139 34,129 20,135" />
-          <path d="M 20 128 A 8 8 0 1 0 20 142" stroke-width="3.5" />
-        </g>
-        <g class="om-arm om-arm-ru">
-          <polyline points="192,95 212,87 228,97 242,91" />
-          <path d="M 242 84 A 8 8 0 1 1 242 98" stroke-width="3.5" />
-        </g>
-        <g class="om-arm om-arm-rl">
-          <polyline points="192,130 212,139 228,129 242,135" />
-          <path d="M 242 128 A 8 8 0 1 1 242 142" stroke-width="3.5" />
-        </g>
+  <ellipse cx="131" cy="230" rx="58" ry="6" fill="#122b3b" opacity=".24"/>
+  <g id="om-rf-assembly" filter="url(#taka-prefab-edge)">
+    <!-- Original two-part antenna silhouette, with separate mounting collars. -->
+    <g id="om-rf-antennas">
+      <rect x="98.5" y="49.5" width="11" height="8" rx="2" fill="url(#om-rf-collar)" stroke="#2b4553" stroke-width="1.8"/>
+      <rect x="102" y="25" width="4" height="28" rx="1.1" fill="url(#om-rf-rod)" stroke="#344f60" stroke-width="1.1"/>
+      <circle cx="104" cy="22" r="6.5" fill="url(#om-rf-seat)" stroke="#284553" stroke-width="1.6"/>
+      <circle class="om-rf-beacon" cx="104" cy="22" r="5.4" fill="url(#om-rf-beacon-glass)"/>
+      <path d="M100.4 19.9q1.5-2.2 3.9-1.9" fill="none" stroke="#fff0cf" stroke-width=".85" opacity=".7" stroke-linecap="round"/>
+      <rect x="152.5" y="49.5" width="11" height="8" rx="1.8" fill="url(#om-rf-collar)" stroke="#294351" stroke-width="1.8"/>
+      <path d="M158 52V40Q158 28 170 28H194" fill="none" stroke="#294554" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M158 52V40Q158 28 170 28H194" fill="none" stroke="#8298a2" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M156.8 49V39.5Q157 26.7 170 26.7H192" fill="none" stroke="#c3cdd0" stroke-width=".85" opacity=".7" stroke-linecap="round"/>
+      <ellipse cx="193.5" cy="28" rx="2.1" ry="5.6" fill="url(#om-rf-rod)" stroke="#274250" stroke-width="1.2"/>
+      <rect x="194" y="21" width="15" height="14" rx="3" fill="url(#om-rf-seat)" stroke="#203a49" stroke-width="1.8"/>
+      <path d="M197 23h8q2 0 2 2v7h-10Z" fill="url(#om-rf-collar)" opacity=".55"/>
+      <path d="M198 23v10m3-10v10" stroke="#263f4e" stroke-width="1.8" opacity=".65"/>
+      <rect x="209" y="24" width="9" height="3.4" rx="1.25" fill="url(#om-rf-pin)" stroke="#2a4655" stroke-width="1"/>
+      <rect x="209" y="30" width="9" height="3.4" rx="1.25" fill="url(#om-rf-pin)" stroke="#2a4655" stroke-width="1"/>
+      <path d="M215.8 24.8v1.8m0 4.2v1.6" stroke="#d2dcda" stroke-width=".6" opacity=".8"/>
+    </g>
+    <g id="om-rf-arm-lu" class="om-rf-arm">
+      <!-- Mount → swivel sleeve → continuous bellows → ferrule → dark functional jaw. -->
+      <g transform="translate(65 96) rotate(180.00)">
+        <ellipse cx="-1" cy="0" rx="3.3" ry="7.2" fill="url(#om-rf-seat)" stroke="#243b47" stroke-width="1.8"/>
+        <rect x="0" y="-4.5" width="7" height="9" rx="1.6" fill="url(#om-rf-collar)" stroke="#2c424e" stroke-width="1.6"/>
+        <path d="M2-3.5V3.5M5-3.5V3.5" stroke="#b3c0c2" stroke-width=".6" opacity=".5"/>
       </g>
-      <g stroke="#546e7a" stroke-width="3.5" fill="none" stroke-linejoin="round">
-        <path d="M 97 170 l 8 6 l -8 6 l 8 6 l -8 6 l 8 6" />
-        <path d="M 155 170 l 8 6 l -8 6 l 8 6 l -8 6 l 8 6" />
+      <path id="om-rf-arm-lu-centerline" d="M65 96C50 96 45 108 27 110" fill="none" stroke="#233b48" stroke-width="8.5" stroke-linecap="round"/>
+      <g class="om-rf-corrugation">
+        <use href="#om-rf-hose-ring" transform="translate(59.05 96.69) rotate(-13.44)"/>
+        <use href="#om-rf-hose-ring" transform="translate(54.15 98.38) rotate(-24.22)"/>
+        <use href="#om-rf-hose-ring" transform="translate(49.55 100.80) rotate(-30.29)"/>
+        <use href="#om-rf-hose-ring" transform="translate(45.09 103.48) rotate(-30.67)"/>
+        <use href="#om-rf-hose-ring" transform="translate(40.53 105.98) rotate(-26.42)"/>
+        <use href="#om-rf-hose-ring" transform="translate(35.75 108.02) rotate(-19.41)"/>
+        <use href="#om-rf-hose-ring" transform="translate(30.74 109.41) rotate(-11.64)"/>
       </g>
-      <g stroke="#1c313a" stroke-width="3.5" stroke-linecap="round">
-        <path d="M 101 206 L 89 216 M 101 206 L 101 218 M 101 206 L 113 216" />
-        <path d="M 159 206 L 147 216 M 159 206 L 159 218 M 159 206 L 171 216" />
+      <g transform="translate(27 110) rotate(173.66)">
+        <rect x="-2" y="-4.2" width="8.5" height="8.4" rx="1.3" fill="url(#om-rf-collar)" stroke="#253d49" stroke-width="1.6"/>
+        <path d="M0-3V3M4.3-3V3" stroke="#b7c3c6" stroke-width=".7" opacity=".6"/>
+        <use href="#om-rf-tool-jaw"/>
       </g>
-      <rect x="70" y="56" width="122" height="114" rx="7" fill="url(#om-omMetal)" stroke="#1c313a" stroke-width="2.5" class="om-surface om-shell" />
-      <path d="M76 66 h22 M76 72 v13 M186 146 v17 h-12" class="om-pencil" />
-      <path d="M72 160 q7 4 15 2 M184 65 l4 9" fill="none" stroke="#906343" stroke-width="3" opacity=".35" />
-      <ellipse cx="86" cy="150" rx="9" ry="5" fill="#6b5335" opacity=".45" transform="rotate(-12 86 150)" />
-      <circle cx="104" cy="98" r="13" fill="url(#om-glass)" stroke="#1c313a" stroke-width="2.5" />
-      <circle cx="158" cy="98" r="13" fill="url(#om-glass)" stroke="#1c313a" stroke-width="2.5" />
-      <path d="M95.2 92.8 Q102.0 85.7 111.2 90.2" fill="none" stroke="#e1eef0" stroke-width="1.5" opacity=".24" stroke-linecap="round" />
-      <circle class="om-eye om-eye" cx="104" cy="98" r="7" fill="url(#om-omEye)" />
-      <path d="M149.2 92.8 Q156.1 85.7 165.2 90.2" fill="none" stroke="#e1eef0" stroke-width="1.5" opacity=".24" stroke-linecap="round" />
-      <circle class="om-eye om-eye" cx="158" cy="98" r="7" fill="url(#om-omEye)" style="animation-delay:.4s" />
-      <circle class="om-eye-hi" cx="101" cy="94.5" r="2" fill="#fff" opacity="0.7" />
-      <circle class="om-eye-hi" cx="155" cy="94.5" r="2" fill="#fff" opacity="0.7" />
-      <polygon points="130,122 114,150 146,150" fill="#102027" stroke="#1c313a" stroke-width="2" stroke-linejoin="round" />
-      <g class="om-slats" stroke="#ffb703" stroke-width="2" stroke-linecap="round" opacity=".25">
-        <path d="M 122 137 L 138 137" />
-        <path d="M 125.5 143 L 134.5 143" />
+    </g>
+    <g id="om-rf-arm-ll" class="om-rf-arm">
+      <!-- Mount → swivel sleeve → continuous bellows → ferrule → dark functional jaw. -->
+      <g transform="translate(65 132) rotate(-176.19)">
+        <ellipse cx="-1" cy="0" rx="3.3" ry="7.2" fill="url(#om-rf-seat)" stroke="#243b47" stroke-width="1.8"/>
+        <rect x="0" y="-4.5" width="7" height="9" rx="1.6" fill="url(#om-rf-collar)" stroke="#2c424e" stroke-width="1.6"/>
+        <path d="M2-3.5V3.5M5-3.5V3.5" stroke="#b3c0c2" stroke-width=".6" opacity=".5"/>
       </g>
-      <ellipse cx="130" cy="230" rx="58" ry="6" fill="#000" opacity="0.28" />
+      <path id="om-rf-arm-ll-centerline" d="M65 132C50 131 45 149 29 153" fill="none" stroke="#233b48" stroke-width="8.5" stroke-linecap="round"/>
+      <g class="om-rf-corrugation">
+        <use href="#om-rf-hose-ring" transform="translate(59.07 132.65) rotate(-16.83)"/>
+        <use href="#om-rf-hose-ring" transform="translate(54.37 134.85) rotate(-32.33)"/>
+        <use href="#om-rf-hose-ring" transform="translate(50.24 138.00) rotate(-41.04)"/>
+        <use href="#om-rf-hose-ring" transform="translate(46.43 141.53) rotate(-43.78)"/>
+        <use href="#om-rf-hose-ring" transform="translate(42.63 145.09) rotate(-41.88)"/>
+        <use href="#om-rf-hose-ring" transform="translate(38.61 148.38) rotate(-35.92)"/>
+        <use href="#om-rf-hose-ring" transform="translate(34.18 151.08) rotate(-26.41)"/>
+      </g>
+      <g transform="translate(29 153) rotate(165.96)">
+        <rect x="-2" y="-4.2" width="8.5" height="8.4" rx="1.3" fill="url(#om-rf-collar)" stroke="#253d49" stroke-width="1.6"/>
+        <path d="M0-3V3M4.3-3V3" stroke="#b7c3c6" stroke-width=".7" opacity=".6"/>
+        <use href="#om-rf-tool-jaw"/>
+      </g>
+    </g>
+    <g id="om-rf-arm-ru" class="om-rf-arm">
+      <!-- Mount → swivel sleeve → continuous bellows → ferrule → dark functional jaw. -->
+      <g transform="translate(198 94) rotate(-10.62)">
+        <ellipse cx="-1" cy="0" rx="3.3" ry="7.2" fill="url(#om-rf-seat)" stroke="#243b47" stroke-width="1.8"/>
+        <rect x="0" y="-4.5" width="7" height="9" rx="1.6" fill="url(#om-rf-collar)" stroke="#2c424e" stroke-width="1.6"/>
+        <path d="M2-3.5V3.5M5-3.5V3.5" stroke="#b3c0c2" stroke-width=".6" opacity=".5"/>
+      </g>
+      <path id="om-rf-arm-ru-centerline" d="M198 94C214 91 215 105 233 109" fill="none" stroke="#233b48" stroke-width="8.5" stroke-linecap="round"/>
+      <g class="om-rf-corrugation">
+        <use href="#om-rf-hose-ring" transform="translate(203.97 93.67) rotate(5.81)"/>
+        <use href="#om-rf-hose-ring" transform="translate(208.96 95.04) rotate(24.84)"/>
+        <use href="#om-rf-hose-ring" transform="translate(213.36 97.79) rotate(37.20)"/>
+        <use href="#om-rf-hose-ring" transform="translate(217.41 101.05) rotate(38.96)"/>
+        <use href="#om-rf-hose-ring" transform="translate(221.58 104.15) rotate(33.55)"/>
+        <use href="#om-rf-hose-ring" transform="translate(226.11 106.70) rotate(24.80)"/>
+      </g>
+      <g transform="translate(233 109) rotate(12.53)">
+        <rect x="-2" y="-4.2" width="8.5" height="8.4" rx="1.3" fill="url(#om-rf-collar)" stroke="#253d49" stroke-width="1.6"/>
+        <path d="M0-3V3M4.3-3V3" stroke="#b7c3c6" stroke-width=".7" opacity=".6"/>
+        <use href="#om-rf-tool-jaw"/>
+      </g>
+    </g>
+    <g id="om-rf-arm-rl" class="om-rf-arm">
+      <!-- Mount → swivel sleeve → continuous bellows → ferrule → dark functional jaw. -->
+      <g transform="translate(198 134) rotate(9.46)">
+        <ellipse cx="-1" cy="0" rx="3.3" ry="7.2" fill="url(#om-rf-seat)" stroke="#243b47" stroke-width="1.8"/>
+        <rect x="0" y="-4.5" width="7" height="9" rx="1.6" fill="url(#om-rf-collar)" stroke="#2c424e" stroke-width="1.6"/>
+        <path d="M2-3.5V3.5M5-3.5V3.5" stroke="#b3c0c2" stroke-width=".6" opacity=".5"/>
+      </g>
+      <path id="om-rf-arm-rl-centerline" d="M198 134C216 137 215 157 231 160" fill="none" stroke="#233b48" stroke-width="8.5" stroke-linecap="round"/>
+      <g class="om-rf-corrugation">
+        <use href="#om-rf-hose-ring" transform="translate(203.72 135.75) rotate(25.26)"/>
+        <use href="#om-rf-hose-ring" transform="translate(208.08 138.55) rotate(39.74)"/>
+        <use href="#om-rf-hose-ring" transform="translate(211.73 142.25) rotate(50.31)"/>
+        <use href="#om-rf-hose-ring" transform="translate(214.84 146.41) rotate(55.00)"/>
+        <use href="#om-rf-hose-ring" transform="translate(217.84 150.66) rotate(53.56)"/>
+        <use href="#om-rf-hose-ring" transform="translate(221.17 154.65) rotate(45.37)"/>
+        <use href="#om-rf-hose-ring" transform="translate(225.24 157.87) rotate(30.48)"/>
+      </g>
+      <g transform="translate(231 160) rotate(10.62)">
+        <rect x="-2" y="-4.2" width="8.5" height="8.4" rx="1.3" fill="url(#om-rf-collar)" stroke="#253d49" stroke-width="1.6"/>
+        <path d="M0-3V3M4.3-3V3" stroke="#b7c3c6" stroke-width=".7" opacity=".6"/>
+        <use href="#om-rf-tool-jaw"/>
+      </g>
+    </g>
+    <g id="om-rf-supports">
+      <!-- Retain long, narrow spring-strut stance and original three-point feet. -->
+      <g id="om-rf-leg-left">
+        <rect x="95" y="167" width="12" height="10" rx="1.8" fill="url(#om-rf-collar)" stroke="#263f4e" stroke-width="1.8"/>
+        <path d="M97 175l8 6-8 6 8 6-8 6 8 6" fill="none" stroke="#2d4859" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="98.8" y="178" width="4.4" height="26" rx="1" fill="url(#om-rf-rod)" stroke="#344f5e" stroke-width="1.1"/>
+        <path d="M97 182h8m-8 7h8m-8 7h8" stroke="#839ba7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M97 183.1h8m-8 7h8m-8 7h8" stroke="#263f51" stroke-width=".65"/>
+        <rect x="97" y="201" width="8" height="7" rx="1" fill="url(#om-rf-collar)" stroke="#294352" stroke-width="1.4"/>
+        <path d="M101 206L89 216M101 206v12m0-12 12 10" fill="none" stroke="#1c313a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="m99 207-8 8m10-7v7m2-8 8 8" fill="none" stroke="#78909b" stroke-width=".8" stroke-linecap="round"/>
+      </g>
+      <use href="#om-rf-leg-left" x="58"/>
+    </g>
+
+    <!-- Uneven, shallow curves keep the old box footprint; a short right/bottom edge suggests shell depth. -->
+    <g id="om-rf-shell">
+      <path d="M84 61C111 59 151 63 184 59Q194 59 195 70C193 104 198 137 194 166Q193 177 181 176C145 178 112 173.5 84 177Q72 177 73 165C71 134 76 105 73 79Q71 64 84 61Z" fill="url(#om-rf-back)" stroke="#203a42" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M188 65C190 101 195 136 191 163Q190 173 179 172C149 174 112 170 81 173L85 177C115 174 151 178 181 176Q194 177 195 166C198 135 193 102 195 70Z" fill="#2d494e"/>
+      <path d="M80 57C101 52.5 132 59.5 151 56Q168 52.8 181 55.4Q192 55 191 67C190 94 194 130 191 162Q190 173 179 172C148 174 112 169.5 81 173Q69 174 70 161C68 131 73.5 100 70 75Q68.5 60 80 57Z" fill="url(#om-rf-face)" stroke="#233e43" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" class="om-rf-metal-grain"/>
+      <ellipse cx="86" cy="79" rx="31" ry="25" fill="url(#om-rf-oxidation)"/>
+      <ellipse cx="174" cy="150" rx="27" ry="19" fill="url(#om-rf-oxidation)" opacity=".75"/>
+      <path d="M78 66Q91 62 104 64m14 0 19 1m37-1 9 1" fill="none" stroke="#c5cec5" stroke-width="1.4" opacity=".38" stroke-linecap="round"/>
+      <path d="M194 142q1 18-2 24m-3 5-9 2m-90 0 11 .3" fill="none" stroke="#536f70" stroke-width="1" opacity=".5" stroke-linecap="round"/>
+      <!-- Four recessed fasteners, with one oxidised seat and one slightly turned head. -->
+      <use href="#om-rf-screw" transform="translate(82 68) rotate(-8)"/>
+      <use href="#om-rf-screw" transform="translate(180 68) rotate(11)"/>
+      <circle cx="82" cy="157" r="4.5" fill="none" stroke="#80634a" stroke-width=".85" opacity=".62"/>
+      <use href="#om-rf-screw" transform="translate(82 157) rotate(24)"/>
+      <use href="#om-rf-screw" transform="translate(180 157) rotate(-18)"/>
+      <!-- Local wear follows edges and working interfaces rather than covering the face. -->
+      <path d="M76 66h9m-9 3v8m110 76v7h-8" fill="none" stroke="#bdc6bc" stroke-width="1" opacity=".58" stroke-linecap="round"/>
+      <path d="m72 160 4 2 5-1m104-96 3 7" fill="none" stroke="#8e7157" stroke-width="1.8" opacity=".58" stroke-linecap="round"/>
+      <path d="m78 164 7 .6m4-1 3-.4m93-15 .2 8" fill="none" stroke="#3c5658" stroke-width=".8" opacity=".65"/>
+      <path d="m91 63 5 .2m3 .4 2 .1m76 96 4-1m-95 7 4-1.2m-12-78-1.5 5m1 3-.4 2" fill="none" stroke="#a9b6aa" stroke-width=".65" opacity=".46" stroke-linecap="round"/>
+      <path d="m78 153 3 1.4 3-.6 1.8 1.1m-5 2.2 4 .4m92-70 3 1" fill="none" stroke="#80634a" stroke-width=".85" opacity=".48" stroke-linecap="round"/>
+      <!-- Shoulder seats are registered to the side seam rather than floating off the face. -->
+      <path d="M69 87h2.6v18H69Zm0 37h2.6v18H69Z" fill="url(#om-rf-collar)" stroke="#294451" stroke-width="1.2"/>
+      <path d="M193 85h3v18h-3Zm0 40h3v18h-3Z" fill="url(#om-rf-collar)" stroke="#253e4d" stroke-width="1.2"/>
+      <path d="M69 91v5m0 34v5m124-46v5m0 36v5" stroke="#80634a" stroke-width="1.4" opacity=".45" stroke-linecap="round"/>
+    </g>
+
+    <!-- Small optical assemblies: original centres, original 7-unit amber core, -1.5 gaze offset. -->
+    <g id="om-rf-lens-left" class="om-rf-lens" transform="translate(104 98)">
+      <circle cy=".6" r="14.25" fill="#243d4b" opacity=".8"/>
+      <circle r="14.1" fill="url(#om-rf-seat)" stroke="#203a49" stroke-width="3.8"/>
+      <circle cy="-.2" r="13.25" fill="url(#om-rf-lens-bevel)"/>
+      <circle r="11.65" fill="url(#om-rf-glass)" stroke="#192f3c" stroke-width="1.2"/>
+      <path d="M-10.6-6.1A12.3 12.3 0 0 1 5.1-11.2" fill="none" stroke="#d7e0de" stroke-width=".65" opacity=".67" stroke-linecap="round"/>
+      <circle class="om-rf-eye" cx="-1.5" r="7" fill="url(#om-rf-amber)"/>
+      <path d="M-8.1-4.9Q-1.5-10.3 5.5-6" fill="none" stroke="#e1edf0" stroke-width=".9" opacity=".24" stroke-linecap="round"/>
+      <path d="M-5.1-3.3q2-1.1 3.5-.5" fill="none" stroke="#fff0c8" stroke-width=".65" opacity=".54" stroke-linecap="round"/>
+      <path d="M-7.7 9.2A10.4 10.4 0 0 0 7 9.8" fill="none" stroke="#607f8c" stroke-width=".55" opacity=".37"/>
+    </g>
+    <g id="om-rf-lens-right" class="om-rf-lens" transform="translate(158 98)">
+      <circle cy=".6" r="14.25" fill="#243d4b" opacity=".8"/>
+      <circle r="14.1" fill="url(#om-rf-seat)" stroke="#203a49" stroke-width="3.8"/>
+      <circle cy="-.2" r="13.25" fill="url(#om-rf-lens-bevel)"/>
+      <circle r="11.65" fill="url(#om-rf-glass)" stroke="#192f3c" stroke-width="1.2"/>
+      <path d="M-10.6-6.1A12.3 12.3 0 0 1 5.1-11.2" fill="none" stroke="#d7e0de" stroke-width=".65" opacity=".67" stroke-linecap="round"/>
+      <circle class="om-rf-eye" cx="-1.5" r="7" fill="url(#om-rf-amber)"/>
+      <path d="M-8.1-4.9Q-1.5-10.3 5.5-6" fill="none" stroke="#e1edf0" stroke-width=".9" opacity=".24" stroke-linecap="round"/>
+      <path d="M-5.1-3.3q2-1.1 3.5-.5" fill="none" stroke="#fff0c8" stroke-width=".65" opacity=".54" stroke-linecap="round"/>
+      <path d="M-7.7 9.2A10.4 10.4 0 0 0 7 9.8" fill="none" stroke="#607f8c" stroke-width=".55" opacity=".37"/>
+    </g>
+    <g id="om-rf-speaker">
+      <path d="M130 122 114 150h32Z" fill="url(#om-rf-lens-bevel)" stroke="#263e4b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M130 126.5 118.7 147.8h22.6Z" fill="#253b43" stroke="#1b303b" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="m129.9 123.9-13.7 24.7" fill="none" stroke="#bbc9cb" stroke-width=".65" opacity=".65"/>
+      <rect x="127.2" y="135.2" width="5.6" height="1.8" rx=".75" fill="#0e232e"/>
+      <rect x="125.2" y="139.6" width="9.6" height="1.8" rx=".75" fill="#0e232e"/>
+      <rect x="122.9" y="144" width="14.2" height="1.8" rx=".75" fill="#0e232e"/>
+      <path d="M127.8 137.1h4.4m-6.4 4.4h8.4m-10.7 4.4h13" stroke="#6b8491" stroke-width=".45" opacity=".5" stroke-linecap="round"/>
+      <path d="M118.5 149.1h23" stroke="#839aa4" stroke-width=".7" opacity=".65" stroke-linecap="round"/>
     </g>
   </g>
 </svg>

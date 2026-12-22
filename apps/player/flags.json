@@ -1,0 +1,107 @@
+{
+  "_readme": "布尔型行为开关登记表（能被 on/off 读出来的那种）。state/字符串设置项不在此列。audit-flags.mjs 会核对：源码里每个布尔开关都必须登记；default=on 的开关读取处不能写成默认关。上包前必须跑一次。",
+  "_kinds": {
+    "feature": "产品能力开关：默认值必须等于这包要交付的状态；默认关的能力要在提交信息里写「本包不含」",
+    "setting": "用户可改的布尔设置项"
+  },
+  "taka_dynamic_tts_narrative_chunk": {
+    "kind": "feature",
+    "default": "on",
+    "note": "叙事分块渲染（写 0 回退）"
+  },
+  "taka_dynamic_tts_lookahead": {
+    "kind": "feature",
+    "default": "on",
+    "note": "下一句预取（写 0 回退）"
+  },
+  "taka_dynamic_tts_pcm_stream": {
+    "kind": "feature",
+    "default": "on",
+    "note": "首块 PCM 流式播放（写 0 回退）"
+  },
+  "taka_voice_asr": {
+    "kind": "feature",
+    "default": "on",
+    "note": "阿里云实时语音识别（写 0 回退浏览器识别）"
+  },
+  "taka_wait_words": {
+    "kind": "feature",
+    "default": "on",
+    "note": "生成等待词池（写 0 关）"
+  },
+  "taka_show_pinyin": {
+    "kind": "setting",
+    "default": "on",
+    "note": "拼音标注的本机兜底（游客用；登录态以档案 prefs.show_pinyin 为准，3-4 强制关）"
+  },
+  "taka_wait_audio": {
+    "kind": "feature",
+    "default": "on",
+    "note": "生成等待音效素材（默认开；URL 钩子 ?taka_wait_audio=1/0，写 0 回退关闭）"
+  },
+  "taka_voice_broken": {
+    "kind": "state",
+    "default": "off",
+    "note": "麦克风权限被拒的粘性标记"
+  },
+  "taka_voice_guided": {
+    "kind": "state",
+    "default": "off",
+    "note": "语音引导是否已看过"
+  },
+  "taka_voice_guide_day": {
+    "kind": "state",
+    "default": "off",
+    "note": "语音引导的当日节流"
+  },
+  "taka_energy_lamp": {
+    "kind": "feature",
+    "default": "on",
+    "note": "塔卡眼灯黑色外圈电量弧（默认开；URL ?taka_energy_lamp=1/0，写 0 回退 3f466496）"
+  },
+  "taka_customization": {
+    "kind": "feature",
+    "default": "on",
+    "note": "新章塔卡换色与限量喷漆（默认开；URL ?taka_customization=1/0，写 0 回退 3f466496）"
+  },
+  "taka_voice_picker": {
+    "kind": "feature",
+    "default": "off",
+    "note": "塔卡声线选择（本包不含：声线未定稿，暂停开放；URL ?taka_voice_picker=1 才打开，关时播默认经典声线）"
+  },
+  "taka_free_reaction": {
+    "kind": "feature",
+    "default": "on",
+    "note": "freeInput 确定性回复反馈（默认开；URL ?taka_free_reaction=1/0，写 0 回退 3f466496）"
+  },
+  "taka_stage_motion": {
+    "kind": "feature",
+    "default": "on",
+    "note": "横竖屏配角入场、统一 Camera Rig 与中央眼灯节拍（默认开；URL ?taka_stage_motion=1/0，写 0 回退现状）"
+  },
+  "taka_reaction_presets": {
+    "kind": "feature",
+    "default": "on",
+    "note": "Reaction 共享预设大幅度演出（默认开；URL ?taka_reaction_presets=1/0，写 0 回退阶段 2 六字段小动作）"
+  },
+  "taka_pre_sequence": {
+    "kind": "feature",
+    "default": "on",
+    "note": "序章第一幕（默认开：开场 CG + 拖拽塔卡去珊瑚 + 收束气泡，URL ?taka_pre_sequence=1/0，写 0 回退关闭；宣发 ?taka_pv=1 自动走完）"
+  },
+  "taka_ui_v2": {
+    "kind": "feature",
+    "default": "on",
+    "note": "2.0 沉浸式绘本体验重构（默认开；URL ?taka_ui_v2=1/0，写 0 回退 1.x）"
+  },
+  "taka_ui_v3_toon": {
+    "kind": "feature",
+    "default": "on",
+    "note": "3.0 三渲二全画幅无边界舞台与手绘纸感控件（默认开；URL ?taka_ui_v3_toon=1/0，写 0 回退 2.0）"
+  },
+  "taka_trio_focus": {
+    "kind": "feature",
+    "default": "on",
+    "note": "三人同框跟随说话人调度（默认开；URL ?taka_trio_focus=1/0，写 0 回退 e6fbe3f6 静态分槽）"
+  }
+}

@@ -1,7 +1,7 @@
 import {storyAudioDisabled} from './audio-policy';
 import { uiIcon } from "./ui-icons";
 // 记忆库（2026-08-25 spec）：叙事层 / 科普层分离的图鉴系统
-// - 场景 scene.codex 标注关键词 → 打字机播完后暖黄高亮可点（wrapCodexLinks）
+// - 场景 scene.codex 标注关键词 → 打字机播完后显示暖金按钮（wrapCodexLinks）
 // - 点关键词/面板图标 → 词条卡（真实图片 + 定稿科普 + 塔卡说 + 许可来源 + TTS 朗读）
 // - 状态机：未出现（面板不显示，不剧透）/ 已发现（剪影「塔卡好像见过这个…」）/ 已解锁（彩色可回看）
 // - 打卡与补解锁双入口殊途同归（不惩罚没点关键词的孩子，与「选 B 不惩罚」同一条价值观）
@@ -17,6 +17,11 @@ import { TTS_ENDPOINT } from "./config";
 import { t, lang } from "./i18n";
 import { ICON_CODEX } from "./icons";
 import { setBadge } from "./badge";
+import { maybeShowCodexGuide, disposeCodexGuide } from "./codex-guide";
+import { voiceInputOwnsClick } from "./voice-control";
+import { currentAgeBand, currentAgePolicy } from "./age-band";
+import { applyRuby } from "./ruby-text";
+import { codexCardVariant } from "./codex-hotspots";
 
 interface EntryState { d: boolean; u: boolean; tags?: string[]; } // discovered / unlocked / 孩子打的标签（2026-09-07）
 const KEY = (storyId: string, entryId: string) => `${storyId}:${entryId}`;
@@ -87,7 +92,7 @@ export function recordCollectEntry(storyId: string, entryId: string, tags: strin
 }
 
 /** 某词条的标签（收集页「已录入」光环 / 词条卡「我的标签」） */
-function entryTags(storyId: string, entryId: string): string[] | undefined {
+export function entryTags(storyId: string, entryId: string): string[] | undefined {
     return state.get(KEY(storyId, entryId))?.tags;
 }
 
@@ -96,13 +101,20 @@ export function entryUnlocked(storyId: string, entryId: string): boolean {
     return !!state.get(KEY(storyId, entryId))?.u;
 }
 
-/* ---------- 故事内：发现 + 关键词高亮 ---------- */
+/** 当前故事内已静默记录的发现（只读；3-4 贴纸墙用）。image 已拼完整路径。 */
+export function discoveredCodexEntries(): { id: string; name: string; image: string }[] {
+    const p = pack();
+    return (p.codex?.entries ?? [])
+        .filter(e => state.get(KEY(p.id, e.id))?.d)
+        .map(e => ({ id: e.id, name: e.name, image: p.baseUrl + e.image }));
+}
 
-/** 一次游玩中已高亮过的词条（2026-08-25 修：只在第一次出现时高亮——
- *  之前 split/join 全量包裹，ch03 高潮段「铆钉」满屏闪烁；现在每词条每次游玩只亮第一处） */
+/* ---------- 故事内：发现 + 关键词按钮 ---------- */
+
+/** 一次游玩中已强调过的词条：只有首次出现播放呼吸动画，后续位置仍可点击。 */
 const highlightedThisRun = new Set<string>(); // key = storyId:entryId
 
-/** 新游玩会话开始时调用（syncSessionStart）：重置「首次出现」追踪 */
+/** 新游玩会话开始时调用（syncSessionStart）：重置「首次强调」追踪 */
 export function resetCodexHighlights(): void { highlightedThisRun.clear(); }
 
 /** 进场景时调用：场景标注的词条记为「已发现」（记忆库出现剪影） */
@@ -112,8 +124,8 @@ export function discoverScene(scene: Scene): void {
     }
 }
 
-/** 打字机播完/补完后调用：把标注的关键词包成可点高亮（spec §2）
- *  2026-08-25 修：每个词条每次游玩只在第一次出现时高亮第一处，后续场景/出现不再亮 */
+/** 打字机播完/补完后调用：把标注的关键词包成可点按钮（spec §2）。
+ *  每个词条每次游玩只在首次出现时强调，后续场景/出现保留静态按钮。 */
 export function wrapCodexLinks(scene: Scene): void {
     const el = document.getElementById("story-text");
     if (el) wrapCodexIn(el, scene);
@@ -121,21 +133,25 @@ export function wrapCodexLinks(scene: Scene): void {
 
 /** 单元素版（绘本模式逐气泡调用；el 必须是纯文本节点容器） */
 export function wrapCodexIn(el: HTMLElement, scene: Scene): void {
-    if (!scene.codex?.length) return;
-    let html = escHtml(el.innerText); // pre-line CSS：\n 直接渲染换行，无需 <br>
+    if (!scene.codex?.length || currentAgePolicy().codexStyle === "none") return;
+    // textContent 而非 innerText：innerText 随渲染态折叠换行（white-space:normal 下 \n 变空格），
+    // 会改写正文并连带触发注音安全闸；textContent 永远返回原始文本，换行逐字保留。
+    let html = escHtml(el.textContent ?? "");
     for (const l of scene.codex) {
         const k = KEY(pack().id, l.entry);
-        if (highlightedThisRun.has(k)) continue; // 本次游玩已亮过：后面不再高亮
         const w = escHtml(l.word);
-        const idx = html.indexOf(w);            // 只包第一处（不是 split/join 全量）
+        const idx = html.indexOf(w);            // 每个文本单元只包第一处（不是 split/join 全量）
         if (idx < 0) continue;                  // AI 重写的文本可能不含原词，跳过即可
         const unlocked = state.get(k)?.u;
-        // 未解锁：呼吸闪烁邀请点击；已解锁：静态高亮可回看（spec §8.3）
-        const span = `<span class="codex-link${unlocked ? "" : " locked"}" data-entry="${l.entry}">${w}</span>`;
-        html = html.slice(0, idx) + span + html.slice(idx + w.length);
+        const emphasize = !highlightedThisRun.has(k);
+        const aria = escHtml(t("codex.link_aria", { word: l.word }));
+        const link = `<button type="button" class="codex-link${unlocked ? "" : " locked"}${emphasize ? " codex-link-intro" : ""}" data-entry="${l.entry}" aria-label="${aria}">${w}<span class="codex-link-mark" aria-hidden="true"></span></button>`;
+        html = html.slice(0, idx) + link + html.slice(idx + w.length);
         highlightedThisRun.add(k);
     }
     el.innerHTML = html;
+    const firstLink = el.querySelector<HTMLElement>(".codex-link");
+    if (firstLink) maybeShowCodexGuide(firstLink);
 }
 
 /* ---------- 词条卡 ---------- */
@@ -163,12 +179,20 @@ function closeCodexCard(): void {
     stopEntryTts();
     cardOverlay?.remove();
     cardOverlay = null;
+    notifyCodexOverlay();
+}
+
+/** 遮罩暂停广播（2026-10-31）：词条卡或面板任一可见即视为遮罩打开。
+ *  引擎（engine.ts）监听 taka-overlay-pause 冻结/恢复分页阅读——codex 不反向 import engine，防模块环。 */
+function notifyCodexOverlay(): void {
+    document.dispatchEvent(new CustomEvent("taka-overlay-pause", { detail: { kind: "codex", open: !!(cardOverlay || panelOverlay) } }));
 }
 
 /** 词条卡 TTS：科普走叙述者声线，塔卡说走塔卡声线（spec §3）
  *  2026-08-28：优先包内预渲染（audio[-en]/codex/<id>.science|taka.mp3），404 才回退服务端动态 TTS——
  *  实时链路冷渲染首段 ~7s + 段间死气，被用户感知为「卡/塔卡说被吞掉」 */
-function toggleEntryTts(entry: CodexEntry, btn: HTMLElement, storyId: string): void {
+function toggleEntryTts(entry: CodexEntry, btn: HTMLElement, storyId: string,
+                        opts: { takaOnly?: boolean } = {}): void {
     if(entry.audioDisabledLanguages?.includes(lang) || storyId===pack().id && storyAudioDisabled())return;
     if (ttsAudio) { stopEntryTts(); resetTtsBtn(); return; }
     const generation = ++entryTtsGeneration;
@@ -178,12 +202,11 @@ function toggleEntryTts(entry: CodexEntry, btn: HTMLElement, storyId: string): v
     const audioBase = `stories/${storyId}/` + (lang === "en" ? "audio-en/" : "audio/") + "codex/";
     const tts = (text: string, who: string) =>
         `${TTS_ENDPOINT}?text=${encodeURIComponent(text)}&who=${who}${lang === "en" ? "&lang=en" : ""}` +
-        `&story=${encodeURIComponent(storyId)}&pv=3`;
+        `&story=${encodeURIComponent(storyId)}&pv=14`;
     // [主 URL（包内预渲染）, 回退 URL（动态 TTS）]
-    const queue: [string, string][] = [
-        [audioBase + entry.id + ".science.mp3", tts(entry.science.join(""), "narrator")],
-        [audioBase + entry.id + ".taka.mp3", tts(entry.takaSays.join(" "), "taka")],
-    ];
+    const queue: [string, string][] = [];
+    if (!opts.takaOnly) queue.push([audioBase + entry.id + ".science.mp3", tts(entry.science.join(""), "narrator")]);
+    queue.push([audioBase + entry.id + ".taka.mp3", tts(entry.takaSays.join(" "), "taka")]);
     // 图鉴层（中优先）：开始播放时暂停故事剧情，结束/停止后自动恢复
     codexRelease = acquireAudio("codex", () => ttsAudio?.pause(), () => ttsAudio?.play());
     const playNext = async () => {
@@ -218,40 +241,77 @@ function resetTtsBtn(): void {
 }
 
 /** 打开词条卡（点关键词=打卡 / 点面板图标=补解锁，殊途同归）。imgSrc 需已拼好完整路径 */
-function openCodexCard(storyId: string, entry: CodexEntry, imgSrc: string): void {
+function sourceLine(entry: CodexEntry): string {
+    return `<div class="cc-src">${t("codex.src_prefix")}${escHtml(entry.source.author)} · ${entry.source.licenseUrl?`<a href="${escHtml(entry.source.licenseUrl)}" target="_blank" rel="noopener">${escHtml(entry.source.license)}</a>`:escHtml(entry.source.license)} · <a href="${escHtml(entry.source.url)}" target="_blank" rel="noopener">${entry.source.url.includes("wikimedia") ? "Wikimedia Commons" : t("codex.src_link")}</a>${entry.source.url2 ? ` · <a href="${escHtml(entry.source.url2)}" target="_blank" rel="noopener">${entry.source.url2.includes("wikimedia") ? "Wikimedia Commons" : t("codex.src_link")}</a>` : ""}</div>`;
+}
+
+function openCodexCard(storyId: string, entry: CodexEntry, imgSrc: string,
+                       opts: { fromHotspot?: boolean } = {}): void {
+    const variant = codexCardVariant(currentAgeBand(), currentAgePolicy().codexStyle, !!opts.fromHotspot);
+    if (variant.mode === "none") return;
+    const lite = variant.mode === "lite";
+    // 先留空 p，挂载后写 textContent 再 applyRuby：正文与原文逐字一致，注音闸才放行。
+    const science = `<div class="cc-science">${entry.science.map(() => "<p></p>").join("")}</div>`;
+    const source = sourceLine(entry);
+    const folded = `<details class="age-codex-more"><summary>${t("codex.more")}</summary>${science}${source}</details>`;
+    const trailing = variant.mode === "full" ? source : variant.foldScience ? folded : "";
     const firstUnlock = mark(storyId, entry.id, true);
     closeCodexCard();
     cardOverlay = document.createElement("div");
     cardOverlay.className = "codex-overlay codex-card-overlay";
     cardOverlay.innerHTML = `
-        <div class="codex-card">
+        <div class="codex-card${lite ? " age-codex-lite" : ""}">
             <button class="cc-close" title="${t("codex.close")}">✕</button>
             <img class="cc-img${entry.imageFit==='contain'?' cc-img-contain':''}" src="${escHtml(imgSrc)}" alt="${escHtml(entry.imageCaption||entry.name)}">
             <div class="cc-body">
                 <div class="cc-name">${escHtml(entry.name)}</div>
                 ${entry.imageCaption?`<p class="cc-image-caption">${escHtml(entry.imageCaption)}</p>`:''}
-                <div class="cc-science">${entry.science.map(s => `<p>${escHtml(s)}</p>`).join("")}</div>
+                ${lite ? "" : science}
                 <div class="cc-taka">
                     <span class="cc-taka-label">${t("codex.taka_says")}</span>
                     ${entry.takaSays.map(s => `<p>「${escHtml(s)}」</p>`).join("")}
                 </div>
                 ${(() => { const tags = entryTags(storyId, entry.id); return tags?.length ? `<div class="cc-tags"><span class="cc-tags-label">${t("codex.my_tags")}</span>${tags.map(x => `<span class="cc-tag">${escHtml(x)}</span>`).join("")}</div>` : ""; })()}
                 <button class="cc-tts">${uiIcon("sound")}${t("codex.listen")}</button>
-                <div class="cc-src">${t("codex.src_prefix")}${escHtml(entry.source.author)} · ${entry.source.licenseUrl?`<a href="${escHtml(entry.source.licenseUrl)}" target="_blank" rel="noopener">${escHtml(entry.source.license)}</a>`:escHtml(entry.source.license)} · <a href="${escHtml(entry.source.url)}" target="_blank" rel="noopener">${entry.source.url.includes("wikimedia") ? "Wikimedia Commons" : t("codex.src_link")}</a>${entry.source.url2 ? ` · <a href="${escHtml(entry.source.url2)}" target="_blank" rel="noopener">${entry.source.url2.includes("wikimedia") ? "Wikimedia Commons" : t("codex.src_link")}</a>` : ""}</div>
+                ${trailing}
             </div>
         </div>`;
+    cardOverlay.querySelectorAll<HTMLElement>(".cc-science p").forEach((p, index) => {
+        const text = entry.science[index];
+        if (text === undefined) return;
+        p.textContent = text;
+        if (variant.showSciencePinyin) {
+            const annotation = entry.sciencePinyin?.[index];
+            if (annotation) applyRuby(p, text, annotation, `codex:${entry.id}:${index}`);
+        }
+    });
     cardOverlay.onclick = (e) => { if (e.target === cardOverlay) closeCodexCard(); };
     cardOverlay.querySelector(".cc-close")!.addEventListener("click", closeCodexCard);
-    if(entry.audioDisabledLanguages?.includes(lang)){
-        const button=cardOverlay.querySelector<HTMLButtonElement>('.cc-tts')!;
-        button.disabled=true;button.textContent=lang==='en'?'Audio coming later':'朗读待制作';
+    const ttsBtn = cardOverlay.querySelector<HTMLButtonElement>('.cc-tts')!;
+    const audioDisabled = !!entry.audioDisabledLanguages?.includes(lang);
+    if (audioDisabled) {
+        ttsBtn.disabled = true;
+        ttsBtn.textContent = lang === 'en' ? 'Audio coming later' : '朗读待制作';
     }
-    cardOverlay.querySelector(".cc-tts")!.addEventListener("click", (e) => {
+    ttsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleEntryTts(entry, e.currentTarget as HTMLElement, storyId);
+        toggleEntryTts(entry, e.currentTarget as HTMLElement, storyId, { takaOnly: variant.takaOnly });
     });
     document.body.appendChild(cardOverlay);
+    notifyCodexOverlay();
+    // 3-4 热点卡：打开即播「塔卡说」，不自动连播科普；尊重全局语音开关。
+    if (variant.autoPlayTaka && speechPref.on && !audioDisabled) {
+        toggleEntryTts(entry, ttsBtn, storyId, { takaOnly: true });
+    }
     if (firstUnlock) { showStatus(t("codex.toast_unlocked"), 2500); setBadge("codex", true); } // 记忆库更新 → 按钮亮橙黄点
+}
+
+/** 场景热点唯一入口：绑定层只认这个回调，不碰卡片内部实现。 */
+export function openGlossaryEntry(entryId: string, opts: { fromHotspot?: boolean } = {}): void {
+    const entry = pack().codex?.entries.find(e => e.id === entryId);
+    if (!entry) return;
+    disposeCodexGuide(true);
+    openCodexCard(pack().id, entry, pack().baseUrl + entry.image, opts);
 }
 
 /** 当前故事内点关键词的入口（事件委托，initCodex 挂一次） */
@@ -267,9 +327,11 @@ function closeCodexPanel(): void {
     closeCodexCard();
     panelOverlay?.remove();
     panelOverlay = null;
+    notifyCodexOverlay();
 }
 
 export async function openCodexPanel(): Promise<void> {
+    if (currentAgePolicy().codexStyle === "none") return;
     await hydrateCodex(); // 对齐最新状态（孩子切换/刚打完卡）
     const stories = await loadStoriesIndex();
     closeCodexPanel();
@@ -321,6 +383,7 @@ export async function openCodexPanel(): Promise<void> {
         };
     });
     document.body.appendChild(panelOverlay);
+    notifyCodexOverlay();
 }
 
 /* ---------- 初始化 ---------- */
@@ -330,7 +393,9 @@ export function initCodex(): void {
     document.addEventListener("click", (e) => {
         const span = (e.target as HTMLElement).closest?.(".codex-link") as HTMLElement | null;
         if (!span) return;
+        if (voiceInputOwnsClick()) return; // 录音中的点击只发送语音，不同时打开词条
         e.stopPropagation(); // 不触发对话框的打字补完/推进
+        disposeCodexGuide(true);
         openEntryById(pack().id, span.dataset.entry!);
     }, true); // capture：故事文本容器的 onclick 会先停冒泡，捕获阶段才能拿到
 }

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "defaultVoiceId": "classic_bot",
+  "voices": [
+    {
+      "id": "classic_bot",
+      "label": "清脆小铁皮",
+      "description": "活泼好奇、带轻度机械童音",
+      "previewText": "你好呀，我是塔卡，我们出发吧！",
+      "previewAudioUrl": "/assets/taka-voices/classic_bot.mp3",
+      "cosyvoice_voice_id": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "cosyvoice_voice_id_en": "loongannie_v3",
+      "rate_en": 1.0,
+      "pitch_en": 0.8
+    },
+    {
+      "id": "soft_bubble",
+      "label": "软糯小泡泡",
+      "description": "圆润温柔、语速略缓，低幼友好",
+      "previewText": "嗨，我是塔卡，今天想听什么故事呀？",
+      "previewAudioUrl": "/assets/taka-voices/soft_bubble.mp3",
+      "cosyvoice_voice_id": "longniuniu_v3",
+      "rate": 0.9,
+      "pitch": 0.96,
+      "cosyvoice_voice_id_en": "loongluna_v3",
+      "rate_en": 0.95,
+      "pitch_en": 0.95
+    },
+    {
+      "id": "energetic_motor",
+      "label": "元气小马达",
+      "description": "清亮明快、节奏感强",
+      "previewText": "滴滴！塔卡准备好了，一起去探险咯！",
+      "previewAudioUrl": "/assets/taka-voices/energetic_motor.mp3",
+      "cosyvoice_voice_id": "longanqin_v3",
+      "rate": 1.05,
+      "pitch": 1.05,
+      "cosyvoice_voice_id_en": "loongcally_v3",
+      "rate_en": 1.05,
+      "pitch_en": 1.05
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="珊瑚徽章">
+  <defs>
+    <radialGradient id="coralBg" cx="34%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="moccasin"/>
+      <stop offset="48%" stop-color="goldenrod"/>
+      <stop offset="100%" stop-color="sienna"/>
+    </radialGradient>
+    <linearGradient id="coralGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="coralShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="saddlebrown" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#coralShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#coralBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="goldenrod" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.75"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#coralGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke="#283340" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 121 C80 101 80 82 80 64"/>
+      <path d="M80 99 C68 94 63 84 61 73"/>
+      <path d="M80 90 C91 84 96 74 98 61"/>
+      <path d="M80 109 C91 105 98 98 102 90"/>
+      <path d="M62 86 C57 82 55 76 56 70"/>
+      <path d="M97 73 C101 68 102 63 101 57"/>
+    </g>
+    <g fill="none" stroke="coral" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 121 C80 101 80 82 80 64"/>
+      <path d="M80 99 C68 94 63 84 61 73"/>
+      <path d="M80 90 C91 84 96 74 98 61"/>
+      <path d="M80 109 C91 105 98 98 102 90"/>
+      <path d="M62 86 C57 82 55 76 56 70"/>
+      <path d="M97 73 C101 68 102 63 101 57"/>
+    </g>
+    <g fill="none" stroke="moccasin" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+      <path d="M78 114 C78 98 78 83 78 68"/>
+      <path d="M74 94 C67 90 64 83 63 76"/>
+      <path d="M85 85 C91 80 94 73 95 65"/>
+    </g>
+
+    <g fill="ivory" stroke="peru" stroke-width="2">
+      <circle cx="42" cy="54" r="5"/>
+      <circle cx="54" cy="39" r="3.2"/>
+      <circle cx="117" cy="46" r="4.4"/>
+      <circle cx="122" cy="115" r="3.4"/>
+    </g>
+    <path d="M48 102 C52 97 58 97 62 102" fill="none" stroke="mintcream" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <path d="M107 36 L109.6 42.4 L116 45 L109.6 47.6 L107 54 L104.4 47.6 L98 45 L104.4 42.4 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

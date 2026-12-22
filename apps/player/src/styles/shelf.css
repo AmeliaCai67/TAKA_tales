@@ -260,9 +260,25 @@
         .sc-badge.new { color: var(--accent-warm); border-color: var(--accent-dim); }
         .sc-badge.going { color: #8ecae6; border-color: #3a5a70; }
         .sc-badge.done { color: var(--ok-green); border-color: #2f5a3a; }
-        .sc-ach { font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: var(--space-4); }
+        /* UX-07（P2-8）：成就徽章独立放封面右上角（与左上角章节序号对称），离开阅读状态行 */
+        .sc-ach {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(9, 24, 38, .72);
+            color: #e9f1f3;
+            font-size: 12px;
+            backdrop-filter: blur(3px);
+        }
         .sc-ach-ico { display: inline-flex; }
-        .sc-ach-ico svg { width: 12px; height: 12px; display: block; }
+        .sc-ach-ico svg { width: 13px; height: 13px; display: block; }
+        .sc-ach .sc-ach-text { letter-spacing: .5px; }
         /* 孩子切换：右上角（HUD 在书架下被遮住，位置让出来了） */
         .shelf-child {
             position: fixed;
@@ -278,38 +294,6 @@
             cursor: pointer;
             font-family: inherit;
         }
-        .shelf-child-menu {
-            position: fixed;
-            z-index: 75;
-            background: var(--bg-dialog);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: var(--space-6);
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 140px;
-        }
-        .shelf-child-menu button {
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 14px;
-            padding: var(--space-8) var(--space-10);
-            text-align: left;
-            cursor: pointer;
-            border-radius: 6px;
-            font-family: inherit;
-        }
-        .shelf-child-menu button:hover { background: rgba(255,255,255,.05); }
-        .shelf-child-menu button.active { color: var(--accent-warm); }
-        .shelf-child-menu .scm-divider {
-            height: 1px;
-            background: var(--border);
-            margin: var(--space-4) 2px;
-        }
-        .shelf-child-menu .scm-add { color: var(--ok-green); }
-        .shelf-child-menu .scm-dash { color: var(--accent-warm); }
 
         /* 设置面板：保存并返回书架（导航类操作，与设置项分隔） */
         .sp-nav { margin-top: var(--space-10); padding-top: var(--space-10); border-top: 1px solid var(--border); }

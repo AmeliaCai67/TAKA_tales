@@ -1,0 +1,295 @@
+{
+  "version": 2,
+  "presets": {
+    "dance_joy": {
+      "animationId": "dance_joy_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "notes",
+      "durationMs": 1200,
+      "cue": "The child wants to dance or is clearly excited.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "double_pulse",
+          "motion": "bob",
+          "sfx": "bell"
+        }
+      ]
+    },
+    "jump_surprise": {
+      "animationId": "jump_surprise_high",
+      "tier": "big",
+      "takaEmotion": "surprised",
+      "vfx": "none",
+      "durationMs": 1200,
+      "cue": "The child noticed something surprising or unexpected.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#D5F4FA",
+          "eyePattern": "single_pulse",
+          "motion": "hop",
+          "sfx": "scan"
+        }
+      ]
+    },
+    "nod_agree": {
+      "animationId": "nod_agree_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "none",
+      "durationMs": 1200,
+      "cue": "The child made a decision and Taka agrees to go along.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "double_pulse",
+          "motion": "nod",
+          "sfx": "arm"
+        }
+      ]
+    },
+    "shake_curious": {
+      "animationId": "shake_curious_high",
+      "tier": "big",
+      "takaEmotion": "curious",
+      "vfx": "none",
+      "durationMs": 1200,
+      "cue": "The child is asking a question or wants to know more.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#9EDCF0",
+          "eyePattern": "soft_static",
+          "motion": "shake",
+          "sfx": "water"
+        }
+      ]
+    },
+    "sparkle_delight": {
+      "animationId": "sparkle_delight_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "sparkles",
+      "durationMs": 1200,
+      "cue": "The child described something beautiful; respond to the thing, not the child.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#FFD166",
+          "eyePattern": "double_pulse",
+          "motion": "hop",
+          "sfx": "bell"
+        }
+      ]
+    },
+    "lean_close": {
+      "animationId": "lean_close_soft",
+      "tier": "gentle",
+      "takaEmotion": "calm",
+      "vfx": "none",
+      "durationMs": 1200,
+      "cue": "The child feels scared, sad, misses someone, or wants to care for another; Taka moves closer quietly.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 1200,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "soft_static",
+          "motion": "lean_in",
+          "sfx": "none"
+        }
+      ]
+    },
+    "curious_recoil": {
+      "animationId": "curious_recoil_high",
+      "tier": "big",
+      "takaEmotion": "curious",
+      "vfx": "none",
+      "durationMs": 800,
+      "cue": "A new thing startles the child, then curiosity wins and they lean in to understand it.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 300,
+          "eyeColor": "#9EDCF0",
+          "eyePattern": "flicker_fast",
+          "motion": "lean_back",
+          "sfx": "scan"
+        },
+        {
+          "atMs": 300,
+          "durMs": 500,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "warm_ring",
+          "motion": "lean_in",
+          "sfx": "bell"
+        }
+      ]
+    },
+    "shy_boast": {
+      "animationId": "shy_boast_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "none",
+      "durationMs": 1000,
+      "cue": "The child brags about something they did but acts shy; Taka sways, then cannot hide a happy nod.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 450,
+          "eyeColor": "#FFB6C8",
+          "eyePattern": "warm_ring",
+          "motion": "shake",
+          "sfx": "none"
+        },
+        {
+          "atMs": 450,
+          "durMs": 550,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "crescent",
+          "motion": "nod",
+          "sfx": "bell"
+        }
+      ]
+    },
+    "eureka_spark": {
+      "animationId": "eureka_spark_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "sparkles",
+      "durationMs": 1000,
+      "cue": "The child suddenly gets an idea or understands something and blurts it out with excitement.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 350,
+          "eyeColor": "#D5F4FA",
+          "eyePattern": "single_pulse",
+          "motion": "tilt_head",
+          "sfx": "scan"
+        },
+        {
+          "atMs": 350,
+          "durMs": 650,
+          "eyeColor": "#FFD166",
+          "eyePattern": "double_pulse",
+          "motion": "hop",
+          "sfx": "bell"
+        }
+      ]
+    },
+    "startled_shiver": {
+      "animationId": "startled_shiver_high",
+      "tier": "big",
+      "takaEmotion": "surprised",
+      "vfx": "none",
+      "durationMs": 700,
+      "cue": "Something sudden frightens the child; Taka flinches, then steadies and leans in to reassure them.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 250,
+          "eyeColor": "#D5F4FA",
+          "eyePattern": "flicker_fast",
+          "motion": "shake",
+          "sfx": "scan"
+        },
+        {
+          "atMs": 250,
+          "durMs": 450,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "soft_static",
+          "motion": "lean_in",
+          "sfx": "water"
+        }
+      ]
+    },
+    "proud_puff": {
+      "animationId": "proud_puff_high",
+      "tier": "big",
+      "takaEmotion": "happy",
+      "vfx": "none",
+      "durationMs": 900,
+      "cue": "The child shows off or claims they did something alone; Taka puffs up, then settles back down.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 450,
+          "eyeColor": "#FFD166",
+          "eyePattern": "double_pulse",
+          "motion": "lean_back",
+          "sfx": "arm"
+        },
+        {
+          "atMs": 450,
+          "durMs": 450,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "crescent",
+          "motion": "bob",
+          "sfx": "none"
+        }
+      ]
+    },
+    "sulky_peek": {
+      "animationId": "sulky_peek_soft",
+      "tier": "gentle",
+      "takaEmotion": "calm",
+      "vfx": "none",
+      "durationMs": 1000,
+      "cue": "The child sulks or pretends not to care, but still wants to be noticed; Taka turns away, then peeks back.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 500,
+          "eyeColor": "#B9C7E8",
+          "eyePattern": "soft_static",
+          "motion": "lean_back",
+          "sfx": "none"
+        },
+        {
+          "atMs": 500,
+          "durMs": 500,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "single_pulse",
+          "motion": "tilt_head",
+          "sfx": "water"
+        }
+      ]
+    },
+    "sympathetic_lean": {
+      "animationId": "sympathetic_lean_soft",
+      "tier": "gentle",
+      "takaEmotion": "calm",
+      "vfx": "none",
+      "durationMs": 1000,
+      "cue": "The child is sad or hurt and needs company; Taka tilts, then leans close without saying a word.",
+      "steps": [
+        {
+          "atMs": 0,
+          "durMs": 400,
+          "eyeColor": "#C9D7F0",
+          "eyePattern": "soft_static",
+          "motion": "tilt_head",
+          "sfx": "none"
+        },
+        {
+          "atMs": 400,
+          "durMs": 600,
+          "eyeColor": "#FFE29A",
+          "eyePattern": "warm_ring",
+          "motion": "lean_in",
+          "sfx": "water"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+/* Preview chrome only. Theme fallbacks live here so the poster module stays variable-driven. */
+html[data-theme="warm"] {
+    --surface-bg: #f3ead8;
+    --card-bg: #fff8ec;
+    --text-primary: #342c25;
+    --text-muted: #6e5b48;
+    --accent-color: #8c5900;
+    --accent-soft: #f0e0c0;
+    --border-color: #cbb79a;
+}
+
+html[data-theme="eyecare"] {
+    --surface-bg: #e7efe4;
+    --card-bg: #f6faf3;
+    --text-primary: #24352c;
+    --text-muted: #4f6558;
+    --accent-color: #2f6a48;
+    --accent-soft: #d5e6d4;
+    --border-color: #b4c7b6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--text-primary);
+    background: var(--surface-bg);
+    font-family: "LXGW WenKai", "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "PingFang SC", serif;
+}
+
+.preview-shell {
+    display: grid;
+    gap: 20px;
+    width: min(1080px, calc(100% - 24px));
+    margin: 0 auto;
+    padding: 20px 0 40px;
+}
+
+.preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+}
+
+.preview-toolbar label {
+    display: grid;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.preview-toolbar select,
+.preview-toolbar button {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    background: var(--surface-bg);
+    font: inherit;
+}
+
+.preview-toolbar button {
+    color: var(--card-bg);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    cursor: pointer;
+}
+
+.preview-toolbar button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.preview-stage {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.preview-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.preview-export {
+    max-width: min(360px, 92vw);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.preview-export[hidden],
+#ch01-branch-wrap[hidden] {
+    display: none;
+}
+
+.preview-export img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

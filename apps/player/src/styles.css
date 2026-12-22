@@ -2,9 +2,14 @@
 @import "./tokens.css";
 @import "./styles/base.css";
 @import "./styles/figure.css";
+@import "./taka-reaction.css";
+@import "./taka-customization.css";
 @import "./styles/shelf.css";
 @import "./styles/library.css";
+@import "./stage-layers.css";
 @import "./styles/book.css";
 @import "./styles/input.css";
 @import "./styles/chapter.css";
 @import "./styles/collect.css";
+@import "./styles/game.css";
+@import "./styles/voice-slider.css";

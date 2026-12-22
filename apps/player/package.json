@@ -11,8 +11,11 @@
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/verify-content.mjs",
     "verify:content": "node scripts/verify-content.mjs",
+    "verify:assets": "node scripts/verify-svg-assets.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test",
+    "audit:flags": "node scripts/audit-flags.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.18.12",
@@ -20,6 +23,8 @@
     "vite": "^5.4.8"
   },
   "dependencies": {
-    "i18next": "^26.4.0"
+    "@types/three": "^0.187.0",
+    "i18next": "^26.4.0",
+    "three": "^0.187.0"
   }
 }

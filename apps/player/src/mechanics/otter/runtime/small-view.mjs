@@ -1,7 +1,8 @@
 import {drawUprightActor,drawSpinWake} from './spin-draw.mjs';
+import {clamp} from './small-model.mjs';
 const TAU=Math.PI*2;
 export class View {
- constructor(canvas,assetBase,lang='zh'){this.lang=lang;this.canvas=canvas;this.ctx=canvas.getContext('2d');this.images={};for(const name of ['taka','otter','otter-floating','otter-face','rivet','shell']){const img=new Image();img.src=`${assetBase}${name}.svg`;this.images[name]=img;}this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas.parentElement);}
+ constructor(canvas,assetBase,lang='zh'){this.lang=lang;this.canvas=canvas;this.ctx=canvas.getContext('2d');this.images={};for(const name of ['taka','otter','otter-floating','rivet','shell']){const img=new Image();img.src=['taka','shell'].includes(name)?`${import.meta.env?.BASE_URL || '/'}characters/${name}.svg`:`${assetBase}${name}.svg`;this.images[name]=img;}this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas.parentElement);}
  copy(zh,en){return this.lang==='en'?en:zh;}
  resize(){const r=this.canvas.getBoundingClientRect();this.w=Math.max(1,r.width);this.h=Math.max(1,r.height);this.s=Math.min(this.w,this.h);this.dpr=Math.min(2,devicePixelRatio||1);this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);}
  layout(){const{w,h,s}=this;return {lampTaka:[w*.28,h*.59],lampEye:[w*.28,h*.59-s*.049],shell:[w*.32,h*.53],metal:[w*.72,h*.53],otter:[w*.5,h*.48]};}
@@ -9,11 +10,29 @@ export class View {
  client(p){const r=this.canvas.getBoundingClientRect();return [r.left+p[0],r.top+p[1]];}
  hit(name,p){const a=this.layout()[name],radius=this.s*(name==='lampEye'?.14:name==='shell'?.18:name==='otter'?.23:.24);return !!a&&Math.hypot(a[0]-p[0],a[1]-p[1])<=radius;}
  text(text,x,y,size=11,color='#94b3bf',align='center'){const c=this.ctx;c.font=`${size}px "PingFang SC","Microsoft YaHei",sans-serif`;c.textAlign=align;c.fillStyle=color;c.fillText(text,x,y);}
+ /* UX-03（P1-9）：拍点可视化几何——光圈/圆点的真实绘制参数（CSS px），快照与绘制共用同一来源。
+    光圈直径 ≥120，画布不足时钳在可用区内；圆点 ≥16；呼吸跟随 prefers-reduced-motion。 */
+ rhythmGuide(required=8){
+  const{w,h,s}=this;
+  const diameter=Math.min(Math.max(120,Math.round(s*.42)),Math.round(Math.min(w,h)*.86));
+  return {cx:w*.52,cy:h*.18,cueDiameter:diameter,dotCount:required,
+   dotDiameter:Math.max(16,Math.round(s*.055)),
+   breathing:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+ }
  sprite(name,x,y,size,angle=0,alpha=1){const c=this.ctx,img=this.images[name];c.save();c.translate(x,y);c.rotate(angle);c.globalAlpha=alpha;c.imageSmoothingEnabled=true;if(img?.complete&&img.naturalWidth){const height=size*img.naturalHeight/img.naturalWidth;c.drawImage(img,-size/2,-height/2,size,height);}c.restore();}
  yawSprite(name,x,y,size,angle=0){drawUprightActor(this,name,x,y,size,angle);}
  water(time,warm=false){const c=this.ctx,{w,h,s}=this;const sky=c.createLinearGradient(0,0,w*.3,h);sky.addColorStop(0,warm?'#8d826329':'#17415344');sky.addColorStop(.5,warm?'#48626330':'#113e4e30');sky.addColorStop(1,warm?'#183f4c60':'#071e2c22');c.fillStyle=sky;c.fillRect(0,0,w,h);c.lineWidth=.7;
  for(let n=0;n<17;n++){const y=h*(.12+n*.05);c.strokeStyle=warm?`rgba(209,196,159,${.025+(n%3)*.01})`:`rgba(152,201,210,${.025+(n%3)*.007})`;c.beginPath();for(let x=0;x<w+10;x+=10){const yy=y+Math.sin(x/(s*.38)+time*.18+n)*s*.008;if(!x)c.moveTo(x,yy);else c.lineTo(x,yy);}c.stroke();}
  if(!warm)for(let n=0;n<22;n++){const x=(n*131.37)%w,y=((n*83.61-time*(2+n%4))%h+h)%h;c.fillStyle='#c5dee91c';c.beginPath();c.arc(x,y,n%4===0?1.2:.6,0,TAU);c.fill();}
+ // Water is drawn first on the cleared canvas. Fade that backdrop before actors
+ // and gameplay marks are painted, so no interactive content gets masked.
+ c.save();c.globalCompositeOperation='destination-in';
+ for(const [x,y,stops] of [[0,h,[0,.13,.84,1]],[w,0,[0,.08,.92,1]]]){
+  const edge=c.createLinearGradient(0,0,x,y);
+  stops.forEach((at,i)=>edge.addColorStop(at,i===0||i===3?'#0000':'#000'));
+  c.fillStyle=edge;c.fillRect(0,0,w,h);
+ }
+ c.restore();
  }
  draw(state,now){const c=this.ctx,{w,h,s}=this;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);this.water(now,state.mode==='ripple');if(state.mode==='lamp')this.lamp(state,now);else if(state.mode==='material')this.material(state,now);else if(state.mode==='spin')this.spin(state,now);else this.ripples(state,now);}
  lamp(state,now){const c=this.ctx,{w,h,s}=this,{lampTaka:t,lampEye:e}=this.layout(),level=state.lamp.level;
@@ -40,15 +59,60 @@ export class View {
  spin(state,now){const c=this.ctx,{w,h,s}=this;
  const rock=(x,y,size)=>{c.fillStyle='#203c46';c.beginPath();c.moveTo(x-size*.7,y+size*.22);c.lineTo(x-size*.48,y-size*.13);c.quadraticCurveTo(x+size*.15,y-size*.42,x+size*.65,y);c.lineTo(x+size*.77,y+size*.25);c.closePath();c.fill();c.strokeStyle='#6e929838';c.lineWidth=1;c.stroke();};
  rock(w*(state.spinStage==='h'?.60:.86),h*(state.spinStage==='h'?.74:.71),s*(state.spinStage==='h'?.22:.24));
- if(state.spinStage==='g'){const p=this.layout().otter;const ratio=state.spin.speed/state.config.maxSpin;c.strokeStyle='#b4d3cd22';c.lineWidth=1;c.beginPath();c.ellipse(p[0],p[1]+s*.18,s*(.22+ratio*.025),s*.045,0,0,TAU);c.stroke();drawSpinWake(this,p[0],p[1]+s*.21,s*.58,state.spin.angle,state.spin.speed);this.yawSprite('otter',p[0],p[1],s*.58,state.spin.angle);this.sprite('taka',w*.15,h*.73,s*.21);this.sprite('rivet',w*.83,h*.69,s*.20);this.text(this.copy("沿着小海獭周围划个圈","Draw a circle around the little otter"),p[0],h*.15,11,'#90adb4');this.text(this.copy("轻点小海獭，让它慢慢停下","Tap the little otter to slow it down"),p[0],h*.87,10,'#7095a1');}
+ if(state.spinStage==='g'){const p=this.layout().otter;const ratio=state.spin.speed/state.config.maxSpin;c.strokeStyle='#b4d3cd22';c.lineWidth=1;c.beginPath();c.ellipse(p[0],p[1]+s*.18,s*(.22+ratio*.025),s*.045,0,0,TAU);c.stroke();drawSpinWake(this,p[0],p[1]+s*.21,s*.58,state.spin.angle,state.spin.speed);this.yawSprite('otter',p[0],p[1],s*.58,state.spin.angle);this.sprite('taka',w*.15,h*.73,s*.21);this.sprite('rivet',w*.83,h*.69,s*.20);this.text(this.copy("沿着小海獭周围划个圈","Draw a circle around the little otter"),p[0],h*.15,11,'#90adb4');this.text(this.copy("轻点小海獭，让它慢慢停下","Tap the little otter to slow it down"),p[0],h*.87,10,'#7095a1');this.spinGuide(state,now);}
  else{const rhythm=state.rhythm,fall=rhythm.phase==='fall'||rhythm.phase==='done',t=fall?Math.min(1,(now-rhythm.fallAt)/1.2):0;
  const easing=t*t*(3-2*t),wobble=fall?Math.sin(t*14)*(1-t)*.3:0,angle=rhythm.angle||0,x1=w*(.34+easing*.17),x2=w*(.71-easing*.09),y1=h*(.48+easing*.23),y2=h*(.48+easing*.15);
  if(fall){this.sprite('taka',x1,y1,s*.38,easing*1.25+wobble);this.sprite('rivet',x2,y2,s*.32,-easing*1.15-wobble);}
  else{drawSpinWake(this,x1,y1+s*.2,s*.5,angle);drawSpinWake(this,x2,y2+s*.2,s*.46,-angle);this.yawSprite('taka',x1,y1,s*.5,angle);this.yawSprite('rivet',x2,y2,s*.46,-angle);}
  this.sprite('otter-floating',w*.18,h*.76,s*.30);
- if(rhythm.phase==='playing'){const phase=rhythm.beatPhase(now);const r=s*(.075+(1-phase)*.03);c.strokeStyle=`rgba(209,206,176,${.2+(1-phase)*.4})`;c.lineWidth=1.2;c.beginPath();c.arc(w*.52,h*.18,r,0,TAU);c.stroke();c.fillStyle='#c4d2bc';c.beginPath();c.arc(w*.52,h*.18,s*.012,0,TAU);c.fill();}
+ if(rhythm.phase!=='idle'){
+  const guide=this.rhythmGuide(state.rhythm.required),{cx,cy}=guide,base=guide.cueDiameter/2;
+  const phase=rhythm.beatPhase(now),breathe=guide.breathing?1+(1-phase)*.07:1;
+  // 呼吸光圈：随拍相位收放（reduced-motion 恒定直径）；外圈淡晕同一中心。
+  c.strokeStyle=`rgba(209,206,176,${.3+(1-phase)*.4})`;c.lineWidth=2;
+  c.beginPath();c.arc(cx,cy,base*breathe,0,TAU);c.stroke();
+  c.strokeStyle=`rgba(209,206,176,${.12+(1-phase)*.22})`;c.lineWidth=1;
+  c.beginPath();c.arc(cx,cy,base*breathe*(1+(1-phase)*.08),0,TAU);c.stroke();
+  // 每次有效点击的闪光：短促亮环 + 中心亮点（0.4s 衰减）。
+  const flashAge=now-(rhythm.flashAt??-10);
+  if(flashAge>=0&&flashAge<.4){const p=flashAge/.4;
+   c.strokeStyle=`rgba(236,226,182,${(1-p)*.9})`;c.lineWidth=3;
+   c.beginPath();c.arc(cx,cy,base*(.4+p*.9),0,TAU);c.stroke();
+   c.fillStyle=`rgba(236,226,182,${(1-p)*.5})`;
+   c.beginPath();c.arc(cx,cy,Math.max(4,base*.1*(1-p)),0,TAU);c.fill();}
+  c.fillStyle='#c4d2bc';c.beginPath();c.arc(cx,cy,Math.max(3,s*.012),0,TAU);c.fill();
+  // 八拍进度圆点：以 count/required 填充，替代 HUD 数字进度。
+  const d=guide.dotDiameter,gap=d*.55,span=guide.dotCount*d+(guide.dotCount-1)*gap,x0=cx-span/2+d/2,y=Math.min(h-d,cy+base+d*1.5);
+  for(let i=0;i<guide.dotCount;i++){
+   c.beginPath();c.arc(x0+i*(d+gap),y,d/2,0,TAU);
+   if(i<rhythm.count){c.fillStyle='rgba(212,206,178,.95)';c.fill();}
+   else{c.strokeStyle='rgba(212,206,178,.4)';c.lineWidth=1.5;c.stroke();}
+  }
+ }
  if(fall)this.text(this.copy("啪嗒！哐当！","Clatter! Clang!"),w*.53,h*.34,Math.max(16,s*.045),'#c8c7ae');else this.text(rhythm.phase==='idle'?this.copy("塔卡和小钉也来试试。","TAKA and Rivet try a spin too."):this.copy("跟着拍子，一起转起来。","Spin together, on the beat."),w*.51,h*.88,11,'#8caab6');
  }
+ }
+ /* UX-04（P1-10）：转圈手势引导——进度环随 arc/(3*2π) 增长；约 2 秒半透明手指绕圈示范
+    （首次 pointerdown 由 stage 收起），reduced-motion 只画静态虚线轨迹，不自动绕圈。 */
+ spinGuide(state,now){const c=this.ctx,{s}=this,o=this.layout().otter,radius=s*.3;
+  const ring=(a0,a1,color,width,dash)=>{c.beginPath();if(dash)c.setLineDash(dash);c.arc(o[0],o[1],radius,a0,a1);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([]);};
+  const progress=clamp(state.spin.arc/(Math.PI*2*3),0,1);
+  ring(0,TAU,'rgba(180,211,205,.22)',3);
+  if(progress>0)ring(-Math.PI/2,-Math.PI/2+progress*TAU,'rgba(226,222,178,.85)',4);
+  const demo=state.demo,labelY=Math.min(s*1.02,o[1]+radius+s*.07);
+  if(demo?.staticTrail){
+   ring(0,TAU,'rgba(232,226,186,.5)',2,[4,8]);
+   c.fillStyle='rgba(236,226,182,.75)';c.beginPath();c.arc(o[0],o[1]-radius,Math.max(7,s*.03),0,TAU);c.fill();
+   this.text(this.copy('照着虚线，绕小海獭划一圈','Trace the dashed circle around the otter'),o[0],labelY,Math.max(11,s*.03),'#c9d4c0');
+  }else if(demo?.show){
+   const sweep=(now-demo.start)/2*TAU;
+   ring(0,TAU,'rgba(232,226,186,.28)',2,[3,9]);
+   ring(-Math.PI/2,-Math.PI/2+Math.min(TAU,sweep),'rgba(236,226,182,.5)',3);
+   const fx=o[0]+radius*Math.cos(sweep-Math.PI/2),fy=o[1]+radius*Math.sin(sweep-Math.PI/2);
+   c.fillStyle='rgba(236,226,182,.8)';c.beginPath();c.arc(fx,fy,Math.max(9,s*.038),0,TAU);c.fill();
+   c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(fx,fy,Math.max(4,s*.016),0,TAU);c.fill();
+   this.text(this.copy('照这样，绕小海獭划圈','Draw a circle around the otter like this'),o[0],labelY,Math.max(11,s*.03),'#c9d4c0');
+  }
  }
  ripples(state,now){const c=this.ctx,{w,h,s}=this;const sun=c.createRadialGradient(w*.67,-s*.08,0,w*.67,-s*.08,s*.9);sun.addColorStop(0,'#e7ce9e22');sun.addColorStop(1,'#e7ce9e00');c.fillStyle=sun;c.fillRect(0,0,w,h);
  c.fillStyle='#25414a';c.beginPath();c.moveTo(w*.67,h*.07);c.quadraticCurveTo(w*.85,-h*.05,w,h*.17);c.lineTo(w,h*.27);c.quadraticCurveTo(w*.82,h*.16,w*.67,h*.07);c.fill();this.sprite('taka',w*.80,h*.11,s*.12,-.1,.6);this.sprite('rivet',w*.93,h*.15,s*.115,.12,.6);this.sprite('otter-floating',w*.63,h*.23,s*.25,0,.9);

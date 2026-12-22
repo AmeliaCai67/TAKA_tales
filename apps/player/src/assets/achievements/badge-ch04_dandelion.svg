@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="蒲公英的约定徽章">
+  <defs>
+    <radialGradient id="ch04DandelionBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#F0FAFF"/>
+      <stop offset="50%" stop-color="#A6DBEC"/>
+      <stop offset="100%" stop-color="#5E9AC9"/>
+    </radialGradient>
+    <linearGradient id="ch04DandelionGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ch04DandelionShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#283340" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#ch04DandelionShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#ch04DandelionBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#E8F8FF" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#ch04DandelionGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M64 116 C66 106 66 96 66 84" stroke="#283340" stroke-width="7"/>
+      <path d="M64 116 C66 106 66 96 66 84" stroke="#8FD9A8" stroke-width="3.4"/>
+    </g>
+    <path d="M57 118 C50 113 43 112 38 114 C42 120 49 122 57 121 Z" fill="#8FD9A8" stroke="#283340" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M71 118 C78 114 85 114 90 116 C86 121 79 123 71 121 Z" fill="#A8E2B4" stroke="#283340" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <g fill="none" stroke="#283340" stroke-width="2.4" stroke-linecap="round">
+      <path d="M66 70 V46"/>
+      <path d="M66 70 L85 53"/>
+      <path d="M66 70 H92"/>
+      <path d="M66 70 L85 88"/>
+      <path d="M66 70 V95"/>
+      <path d="M66 70 L47 88"/>
+      <path d="M66 70 L40 70"/>
+      <path d="M66 70 L47 53"/>
+    </g>
+    <g fill="#FFFDF4" stroke="#283340" stroke-width="2.2">
+      <circle cx="66" cy="46" r="5.4"/>
+      <circle cx="85" cy="53" r="5.2"/>
+      <circle cx="92" cy="70" r="5.2"/>
+      <circle cx="85" cy="88" r="5.2"/>
+      <circle cx="66" cy="95" r="5.4"/>
+      <circle cx="47" cy="88" r="5.2"/>
+      <circle cx="40" cy="70" r="5.2"/>
+      <circle cx="47" cy="53" r="5.2"/>
+    </g>
+    <circle cx="66" cy="70" r="7" fill="#FFF6E2" stroke="#283340" stroke-width="3"/>
+    <circle cx="66" cy="70" r="2.6" fill="#FFD166"/>
+
+    <g fill="none" stroke="#283340" stroke-width="2.2" stroke-linecap="round">
+      <path d="M100 52 L104 49"/>
+      <path d="M108 68 L112 64"/>
+      <path d="M112 40 L116 37"/>
+    </g>
+    <g fill="#FFFDF4" stroke="#283340" stroke-width="2">
+      <circle cx="101" cy="51" r="4.2"/>
+      <circle cx="109" cy="67" r="3.8"/>
+      <circle cx="113" cy="39" r="4"/>
+    </g>
+    <g fill="#FFD166">
+      <circle cx="96" cy="58" r="2.2"/>
+      <circle cx="118" cy="54" r="2"/>
+      <circle cx="102" cy="76" r="2"/>
+    </g>
+    <g fill="ivory" opacity="0.9">
+      <circle cx="42" cy="40" r="2.8"/>
+      <circle cx="118" cy="104" r="3"/>
+    </g>
+    <path d="M46 32 L48 37.4 L53.4 39.4 L48 41.4 L46 46.8 L44 41.4 L38.6 39.4 L44 37.4 Z" fill="#FFD166" opacity="0.95"/>
+  </g>
+</svg>

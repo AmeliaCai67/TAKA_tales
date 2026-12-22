@@ -59,12 +59,15 @@ function scanBundle(dir) {
         if (m) contaminated.push(`${relative(root, path)} 内联开发机地址 ${m[0]}`);
     }
 }
-scanBundle(join(root, "dist"));
+// dev-up explicitly builds a local preview with the localhost API. Production
+// builds retain the default rejection; asset integrity is checked in both modes.
+const localPreview = process.env.TAKA_LOCAL_PREVIEW === "1";
+if (!localPreview) scanBundle(join(root, "dist"));
 
 if (errors.length || contaminated.length) {
     if (errors.length) console.error("✗ 构建资产缺失或与 content 不一致：\n" + errors.join("\n"));
     if (contaminated.length) console.error("✗ 生产包含开发机地址（.env.local 污染？）——禁止发布：\n" + contaminated.join("\n") + "\n  修复：构建前移开 apps/player/.env.local（或 shell 覆盖 VITE_API_BASE= 等为空），见 infra/README §2。");
     process.exitCode = 1;
 } else {
-    console.log(`✓ 构建资产核验：${checked} 个源文件，英文 ${english} 段；public/dist 全部 SHA-256 一致；无开发机地址内联`);
+    console.log(`✓ 构建资产核验：${checked} 个源文件，英文 ${english} 段；public/dist 全部 SHA-256 一致；${localPreview ? "本地预览构建（不可发布）" : "无开发机地址内联"}`);
 }

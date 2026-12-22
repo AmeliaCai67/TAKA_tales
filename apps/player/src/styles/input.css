@@ -1,11 +1,13 @@
 /* ================================================================
-   自由输入 v2：微信式语音交互（2026-09-01）
-   小话筒常驻右下角；短按展开打字行；长按录音、松开发送、上滑转文字
+   自由输入（P0-2，2026-11-13）：语音真实可用才显示；长按录音、松开直接发送。
+   打字不再作为儿童退路：无常驻打字行、无短按展开、无上滑编辑、无 20s 救援；
+   亲子文本走独立的「家长帮写」次级入口（spec §5.2）。
    ================================================================ */
 
 /* 绘本模式书外背景：跟随场景切换，不模糊不加重——与竖屏同一层 bg-shade（2026-09-01 回退磨砂方案） */
 .fi-row[hidden] { display: none; } /* .choice-input 的 display:flex 会盖 hidden 语义 */
-.fi-row { width: 100%; }
+.fi-row { width: 100%; flex-wrap: wrap; } /* 允许说明行独占一行（UX-01：说明在输入框上方） */
+body.book-mode .hotspot.mic-hotspot[hidden] { display: none; } /* 同一个坑：display:flex 盖 hidden 语义（P0-2 入口撤销用） */
 
 
 .fi-hint {
@@ -117,15 +119,71 @@ body.on-light-bg .mic-fab {
 /* 书架页不显示 */
 body.on-shelf .mic-fab { display: none; }
 
-/* ===== 语音 chip（VN 模式，2026-09-28 发现率优化）：与选项同排同权重，点按=打字行/按住=录音 ===== */
-.choice-btn.voice-chip {
+/* ===== 语音入口行：非舞台模式下创建；available/service-error 放 chip，
+   unsupported/denied 放可见说明。家长帮写位于独立的下一行。 ===== */
+.input-mode-switch {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+}
+
+/* P0-2 §6.1：unsupported/denied 在动作区/选项区直接可见的说明 */
+.voice-unavailable-note {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-8);
-    border-color: rgba(255, 183, 3, .55); /* 暖黄边：与 fab 同一视觉签名，提示「这是话筒」 */
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
+    min-height: 44px;
+    padding: var(--space-8) var(--space-10);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ui-panel) 45%, transparent);
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
 }
-.choice-btn.voice-chip svg { width: 18px; height: 18px; flex: none; }
+
+/* ===== 家长帮写（P0-2 §5.2）：低一级的文字入口，命中区仍不小于 44px ===== */
+.parent-write-row { width: 100%; display: flex; justify-content: flex-start; margin-top: 4px; }
+.parent-write-entry {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--space-8) var(--space-10);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+}
+.parent-write-entry:hover { color: var(--text-primary); background: color-mix(in srgb, var(--ui-panel) 55%, transparent); }
+.parent-write-entry:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+.parent-write-entry svg { width: 16px; height: 16px; flex: none; opacity: .8; }
+.parent-write-entry[hidden] { display: none; }
+
+/* ===== UX-01（P1-11）：家长帮写语音替代说明——仅无语音能力时渲染，随文本行展开可见；
+   录音态（只在语音可用时存在）与此说明互斥，不显示。role=note，不抢焦点、不自动打开。 ===== */
+.parent-voice-guidance {
+    flex: 1 1 100%;
+    width: 100%;
+    margin: 0 2px var(--space-6);
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: .5px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+.parent-voice-guidance[hidden] { display: none; }
+
+/* ===== 录音态：行只展示转写/状态（spec §5.2 无上滑编辑、不露键盘）=====
+   录音中自动展开的行隐藏输入框与发送键，收尾即整体收回。 */
+.fi-row.fi-recording input,
+.fi-row.fi-recording button { display: none; }

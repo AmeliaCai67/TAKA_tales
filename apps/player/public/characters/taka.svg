@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" aria-label="塔卡" data-i18n-label="gate.taka_aria">
+    <defs>
+        <linearGradient id="tk-tkBlueMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--taka-shell-top, #90a4ae)" />
+            <stop offset="55%" style="stop-color:var(--taka-shell-mid, #607d8b)" />
+            <stop offset="100%" style="stop-color:var(--taka-shell-bottom, #455a64)" />
+        </linearGradient>
+        <linearGradient id="tk-hoseMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#78909c" />
+            <stop offset="50%" stop-color="#cfd8dc" />
+            <stop offset="100%" stop-color="#546e7a" />
+        </linearGradient>
+        <radialGradient id="tk-glassConvex" cx="0.35" cy="0.3" r="0.75">
+            <stop offset="0%" stop-color="#263238" />
+            <stop offset="70%" stop-color="#102027" />
+            <stop offset="100%" stop-color="#050b0e" />
+        </radialGradient>
+        <radialGradient id="tk-tkEye" cx="0.5" cy="0.45" r="0.6">
+            <stop offset="0%" stop-color="#fff8df" />
+            <stop offset="55%" stop-color="#ffb703" />
+            <stop offset="100%" stop-color="#916700" />
+        </radialGradient>
+        <linearGradient id="tk-eyeCrescent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffdf3" />
+            <stop offset="55%" stop-color="#fff0c4" />
+            <stop offset="100%" stop-color="#ffd98c" />
+        </linearGradient>
+        <mask id="tk-eyeCrescentMask">
+            <circle cx="110" cy="88" r="11.2" fill="#fff" />
+            <circle cx="111.1" cy="89.1" r="10.4" fill="#000" />
+        </mask>
+        <g id="tk-screwTight">
+            <circle r="3.2" fill="#455a64" stroke="#3f4845" stroke-width="1" />
+            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#263238" />
+        </g>
+        <g id="tk-screwLoose" class="tk-loose-screw">
+            <circle cx="0.8" cy="1" r="3.5" fill="#102027" opacity="0.5" />
+            <circle r="3.4" fill="#607d8b" stroke="#37474f" stroke-width="1.2" />
+            <polygon points="0,-1.8 1.5,-0.9 1.5,0.9 0,1.8 -1.5,0.9 -1.5,-0.9" fill="#3f4845" />
+            <line x1="-2" y1="2.2" x2="2" y2="2.2" stroke="#ffb703" stroke-width="0.8" opacity="0.8" />
+        </g>
+        <g id="tk-screwMissing">
+            <circle r="3.4" fill="#0d1518" stroke="#3f4845" stroke-width="1" />
+            <circle r="2" fill="#05080a" />
+            <path d="M -2.8 -1 C -3.5 0.5, -2 2.8, 0 3 C 1.5 3.1, 2.8 1.8, 2.5 0" fill="none" stroke="#2e7d32" stroke-width="1" opacity="0.85" />
+        </g>
+        <g id="tk-hoseRing">
+            <ellipse cx="0" cy="0" rx="4.5" ry="2" fill="url(#tk-hoseMetal)" stroke="#263238" stroke-width="1" />
+        </g>
+        <filter id="tk-paint-grain" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" seed="13" result="paintNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="tk-edge" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="tk-grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="tint" />
+            <feComposite in="tint" in2="SourceGraphic" operator="in" result="texture" />
+            <feBlend in="SourceGraphic" in2="texture" mode="multiply" />
+        </filter>
+        <g id="tk-arms">
+            <g id="tk-armLeft">
+                <circle cx="58" cy="112" r="5.5" fill="#546e7a" stroke="#3f4845" stroke-width="1.5" />
+                <use href="#tk-hoseRing" x="52" y="115" transform="rotate(-15 52 115)" />
+                <use href="#tk-hoseRing" x="46" y="120" transform="rotate(-25 46 120)" />
+                <use href="#tk-hoseRing" x="41" y="126" transform="rotate(-35 41 126)" />
+                <use href="#tk-hoseRing" x="37" y="133" transform="rotate(-40 37 133)" />
+                <use href="#tk-hoseRing" x="34" y="140" transform="rotate(-30 34 140)" />
+                <rect x="27" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#3f4845" stroke-width="1.2" />
+                <path d="M 27 148 C 22 148 18 153 21 159 C 23 155 26 151 29 149 Z" fill="#263238" stroke="#3f4845" stroke-width="1" />
+                <path d="M 34 148 C 39 148 43 153 40 159 C 38 155 35 151 32 149 Z" fill="#263238" stroke="#3f4845" stroke-width="1" />
+            </g>
+            <g id="tk-armRight">
+                <circle cx="162" cy="112" r="5.5" fill="#546e7a" stroke="#3f4845" stroke-width="1.5" />
+                <use href="#tk-hoseRing" x="168" y="115" transform="rotate(15 168 115)" />
+                <use href="#tk-hoseRing" x="174" y="120" transform="rotate(25 174 120)" />
+                <use href="#tk-hoseRing" x="179" y="126" transform="rotate(35 179 126)" />
+                <use href="#tk-hoseRing" x="183" y="133" transform="rotate(40 183 133)" />
+                <use href="#tk-hoseRing" x="186" y="140" transform="rotate(30 186 140)" />
+                <rect x="184" y="143" width="9" height="6" rx="1.5" fill="#37474f" stroke="#3f4845" stroke-width="1.2" />
+                <path d="M 184 148 C 179 148 175 153 178 159 C 180 155 183 151 186 149 Z" fill="#263238" stroke="#3f4845" stroke-width="1" />
+                <path d="M 191 148 C 196 148 200 153 197 159 C 195 155 192 151 189 149 Z" fill="#263238" stroke="#3f4845" stroke-width="1" />
+            </g>
+        </g>
+        <g id="tk-legs">
+            <rect x="78" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#3f4845" stroke-width="1.5" />
+            <line x1="78" y1="150" x2="92" y2="150" stroke="#263238" stroke-width="1" />
+            <rect x="81" y="158" width="8" height="12" fill="#37474f" stroke="#3f4845" stroke-width="1.2" />
+            <ellipse cx="85" cy="172" rx="13" ry="4" fill="#263238" stroke="#3f4845" stroke-width="1.5" />
+            <rect x="128" y="145" width="14" height="15" rx="2" fill="#455a64" stroke="#3f4845" stroke-width="1.5" />
+            <line x1="128" y1="150" x2="142" y2="150" stroke="#263238" stroke-width="1" />
+            <rect x="131" y="158" width="8" height="12" fill="#37474f" stroke="#3f4845" stroke-width="1.2" />
+            <ellipse cx="135" cy="172" rx="13" ry="4" fill="#263238" stroke="#3f4845" stroke-width="1.5" />
+        </g>
+        <g id="tk-legs-stub">
+            <rect x="78" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#3f4845" stroke-width="1.5" />
+            <ellipse cx="85" cy="154" rx="11" ry="3" fill="#263238" stroke="#3f4845" stroke-width="1.5" />
+            <rect x="128" y="145" width="14" height="8" rx="2" fill="#455a64" stroke="#3f4845" stroke-width="1.5" />
+            <ellipse cx="135" cy="154" rx="11" ry="3" fill="#263238" stroke="#3f4845" stroke-width="1.5" />
+        </g>
+        <clipPath id="tk-shell-clip"><rect x="60" y="45" width="100" height="102" rx="12" /></clipPath>
+        <g id="tk-shell">
+            <rect x="60" y="45" width="100" height="102" rx="12" fill="url(#tk-tkBlueMetal)" stroke="#3f4845" stroke-width="3.5" stroke-linejoin="round" style="filter: url(#tk-grain);" />
+            <g class="taka-paint-marks" clip-path="url(#tk-shell-clip)" filter="url(#tk-paint-grain)" aria-hidden="true"></g>
+            <circle cx="110" cy="88" r="30" fill="url(#tk-glassConvex)" stroke="#3f4845" stroke-width="3" />
+            <path d="M 88 78 A 24 24 0 0 1 128 72" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3" stroke-linecap="round" />
+            <use href="#tk-screwTight" x="110" y="53" />
+            <use href="#tk-screwMissing" x="110" y="123" />
+            <use href="#tk-screwTight" x="68" y="56" />
+            <use href="#tk-screwTight" x="68" y="78" />
+            <use href="#tk-screwTight" x="68" y="100" />
+            <use href="#tk-screwTight" x="68" y="122" />
+            <use href="#tk-screwTight" x="152" y="56" />
+            <use href="#tk-screwTight" x="152" y="78" />
+            <use href="#tk-screwTight" x="152" y="100" />
+            <use href="#tk-screwLoose" x="152" y="122" />
+            <rect x="88" y="132" width="44" height="9" rx="3" fill="#102027" stroke="#3f4845" stroke-width="1.2" />
+            <circle cx="95" cy="136.5" r="2.5" fill="#00e676" class="tk-status-dot" />
+            <circle cx="110" cy="136.5" r="2.5" fill="#37474f" />
+            <circle cx="125" cy="136.5" r="2.5" fill="#37474f" />
+        </g>
+        <g id="takaBody">
+            <use href="#tk-arms" />
+            <use href="#tk-legs" />
+            <use href="#tk-shell" />
+        </g>
+        <g id="takaBodySwim">
+            <use href="#tk-arms" />
+            <use href="#tk-legs-stub" />
+            <use href="#tk-shell" />
+        </g>
+    </defs>
+    <g class="taka-motion">
+        <g class="tk-art">
+            <g class="takaBody" filter="url(#tk-edge)">
+                <use href="#takaBodySwim" />
+            </g>
+            <circle class="eyeGlow" cx="110" cy="88" r="14" fill="url(#tk-tkEye)" />
+            <circle class="eyeCrescent" cx="110" cy="88" r="11.2" fill="url(#tk-eyeCrescent)" mask="url(#tk-eyeCrescentMask)" />
+            <circle class="eyeHi" cx="105" cy="83" r="3" fill="#ffffff" opacity="0.9" />
+        </g>
+        <g class="taka-energy-ring" aria-hidden="true">
+            <circle class="taka-energy-track" cx="110" cy="88" r="26" pathLength="100" fill="none" />
+            <circle class="taka-energy-arc" id="taka-energy-arc" cx="110" cy="88" r="26" pathLength="100" fill="none" stroke-dasharray="100 100" />
+        </g>
+    </g>
+</svg>

@@ -1,7 +1,14 @@
-# 内部文档（不公开）
-AGENTS.md
+# 内部文档（不公开）：AGENTS.md 与 docs/ 入私有库（2026-12-10 解除整目录屏蔽），永不进公开白名单
 .superpowers/
-/docs/
+# docs/ 下仍不入库的本机过程产物与敏感数据：
+#   _trash / _work / sessions = 过程产物；beta-updates = 内测收件人名单与发信记录；
+#   内测 = 真实用户访谈与对话存档；production-*.json = 生产库导出
+/docs/_trash/
+/docs/_work/
+/docs/sessions/
+/docs/beta-updates/
+/docs/内测/
+/docs/production-*.json
 
 # 实验脚本（本地探索，不入库）
 /experiments/

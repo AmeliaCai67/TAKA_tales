@@ -1,5 +1,7 @@
 # 塔卡故事 TAKA Tales — 儿童 AI 互动有声故事
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 > **中文** | [English](README.en.md)
 
 > **一句话介绍**：面向 3–6 岁儿童的 AI 互动叙事产品。孩子通过选择和自由对话推进剧情，完成一个章节后，生成专属的有声故事书。
@@ -72,6 +74,29 @@ git clone https://github.com/AmeliaCai67/TAKA_tales.git
 
 ---
 
+## 想自己加一章？
+
+故事包是纯数据：**不写一行代码就能新增一章**。
+
+1. 复制 `content/stories/ch01-wind/` 为 `content/stories/ch06-你的故事/`
+2. 改 `story.json` 与 `story.en.json`（中英双包必须同构）
+3. 校验：`python3 packages/story-schema/validate_story.py content/stories/ch06-你的故事`
+4. 重新构建播放器，书架里就会出现这一章
+
+完整字段说明、绘本布局、玩法组件（`mechanics`）、成就与声线规范见 [`packages/story-schema/README.md`](packages/story-schema/README.md)。
+
+几个最容易卡住的地方：
+
+- **双语包必须同构**：`story.en.json` 的场景键、`choices[].next`、成就 id 要与中文包一致，校验器会逐项比对；文案可以自由翻译。
+- **分支必须闭合**：每个 `choices[].next` 都要指向存在的场景，结局场景标 `ending: true`。
+- **没有音频也能跑**：缺配音时播放器会静默跳过那一段，不报错；补齐要用 `packages/tts-pipeline`。
+- **`_` 开头的文件不发布**：母带素材放 `_src/` 里，公开库会自动排除。
+- **画面互动是可选的**：不给 `interactions` 字段就没有触摸层，纯文字加选项同样能成章。
+
+公开仓库只包含第一章内容包；后续章节是私有资产，但**格式完全一致**——你可以照这份契约做自己的故事。
+
+---
+
 ## 技术栈
 
 - **前端引擎**：Vite + TypeScript + 原生 CSS，支持视觉小说与绘本两种交互布局。
@@ -98,3 +123,9 @@ git clone https://github.com/AmeliaCai67/TAKA_tales.git
 - [x] 品牌邮箱验证码安全上线
 - [ ] 移动端 App 打包与上架
 - [ ] 开放更多故事模板与内容创作工具
+
+---
+
+## 许可协议
+
+本仓库采用 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`LicenseRef-MITNC-1.0`）：除 Anthropic, PBC 及其关联方、爬虫与训练/评测管线外，其余所有人均可按类 MIT 条款自由使用、修改与分发。

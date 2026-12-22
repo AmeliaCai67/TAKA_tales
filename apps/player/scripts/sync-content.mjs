@@ -52,3 +52,11 @@ for (const dir of readdirSync(dst)) {
 }
 writeFileSync(dst + "index.json", JSON.stringify({ stories }, null, 1));
 console.log(`✓ content/stories → apps/player/public/stories（index.json：${stories.length} 个故事）`);
+
+// 选项贴纸清单：只列真实存在的 .webp/.png，前端按清单请求，零 404 噪音（美术放图即自动收录）
+const stickerDir = fileURLToPath(new URL("../public/assets/choice-stickers/", import.meta.url));
+mkdirSync(stickerDir, { recursive: true });
+const stickerFiles = readdirSync(stickerDir)
+    .filter(name => /\.(webp|png)$/i.test(name) && isPublishedName(name))
+    .sort();
+writeFileSync(stickerDir + "manifest.json", JSON.stringify({ files: stickerFiles }, null, 2) + "\n");

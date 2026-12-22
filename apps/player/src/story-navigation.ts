@@ -6,7 +6,9 @@ import { t, lang } from './i18n';
 import { collectPackImages, preloadImages, idlePreload } from './preload';
 import { showShelf, hideShelf } from './shelf';
 import { applyLayout } from './layout';
-import { renderScene, setResumePoint, type NextChapterAction } from './engine';
+import { renderScene, setResumePoint, hasResumePoint, type NextChapterAction } from './engine';
+import { customizationEnabled, maybeStartTakaCustomization } from './taka-customization';
+import { applyTakaLook, defaultTakaLook, loadTakaLook } from './taka-look';
 import { initAudioAssets } from './speech';
 import { initAchievementData } from './achievements';
 import { loadLocalProgress } from './progress';
@@ -14,6 +16,7 @@ import { session } from './session';
 import { api } from './api';
 import { showStatus } from './settings';
 import { splashProgress, splashShow, splashHide } from './boot-splash';
+import { cancelOpeningCgPrefetch, primeOpeningCgCacheForCurrentPack } from './prelude-cg-cache';
 
 export let bootStories: StoryMeta[] = [];
 /** 书架/大门展示期间闲时预取其余故事的图片（低并发、不 pin；与 splash 预载共享去重集合） */
@@ -45,8 +48,8 @@ function seedGuestResume(storyId: string): void {
     const lp = loadLocalProgress(storyId);
     if(lp)lp.sceneKey=pack().sceneAliases?.[lp.sceneKey]??lp.sceneKey;
     // lastEnding 区分「玩完了归位」与「真断点」；restartScene 也可能是合法断点（刚点完开始故事）
-    if (lp && !lp.lastEnding && lp.sceneKey !== pack().startScene && pack().scenes[lp.sceneKey]) {
-        setResumePoint({ sceneKey: lp.sceneKey, battery: lp.battery, path: lp.path });
+    if (lp && !lp.lastEnding && (lp.sceneKey !== pack().startScene || !!lp.pageId) && pack().scenes[lp.sceneKey]) {
+        setResumePoint({ sceneKey: lp.sceneKey, battery: lp.battery, path: lp.path, pageId: lp.pageId, pageVersion: lp.pageVersion });
     } else setResumePoint(null);
 }
 
@@ -60,13 +63,28 @@ export function nextChapterAction(): NextChapterAction | null {
     return { id: next.id, title, cover: next.cover, go: () => pickStory(next) };
 }
 
+function startSelectedStory(storyId: string): void {
+    if (customizationEnabled()) {
+        const editor = maybeStartTakaCustomization(storyId, hasResumePoint(), look => {
+            applyTakaLook(look);
+            void renderScene(pack().startScene);
+        });
+        if (editor) return;
+        applyTakaLook(loadTakaLook(storyId));
+    } else {
+        applyTakaLook(defaultTakaLook());
+    }
+    void renderScene(pack().startScene);
+}
+
 // 书架点封面：同包直接开播（保持点击手势内的同步音频起播）；异包异步换装再开播
 export function pickStory(s: StoryMeta): void {
+    cancelOpeningCgPrefetch(); // 已经点进故事：不要和 CG/章节资源抢首访带宽
     hideShelf();
     applyLayout();
     if (pack().id === s.id) {
         seedGuestResume(s.id);
-        void renderScene(pack().startScene);
+        startSelectedStory(s.id);
         return;
     }
     void (async () => {
@@ -85,11 +103,12 @@ export function pickStory(s: StoryMeta): void {
             });
             splashProgress(96);
             initAchievementData();
+            primeOpeningCgCacheForCurrentPack();
             if (session.token && session.childId) { // 异包的云端断点
                 try {
                     const p = await api.loadProgress(session.childId, s.id);
-                    if (p.found && p.scene_key && p.scene_key !== pack().restartScene) {
-                        setResumePoint({ sceneKey: p.scene_key, battery: p.battery ?? 100, path: p.path ?? [] });
+                    if (p.found && p.scene_key && (p.scene_key !== pack().restartScene || !!p.page_id)) {
+                        setResumePoint({ sceneKey: p.scene_key, battery: p.battery ?? 100, path: p.path ?? [], pageId: p.page_id ?? undefined, pageVersion: p.page_version ?? undefined });
                     } else setResumePoint(null);
                 } catch { setResumePoint(null); }
             } else {
@@ -97,7 +116,7 @@ export function pickStory(s: StoryMeta): void {
             }
             splashProgress(100);
             splashHide();
-            void renderScene(pack().startScene);
+            startSelectedStory(s.id);
         } catch {
             splashHide();
             showStatus(t("engine.story_not_ready"), 3000);

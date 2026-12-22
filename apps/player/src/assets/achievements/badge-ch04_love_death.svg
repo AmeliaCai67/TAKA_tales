@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="爱、死亡与机器人徽章">
+  <defs>
+    <radialGradient id="loveDeathBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#C3DFFA"/>
+      <stop offset="50%" stop-color="#3E7CC8"/>
+      <stop offset="100%" stop-color="#173A7C"/>
+    </radialGradient>
+    <linearGradient id="loveDeathGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="loveDeathShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10295A" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#loveDeathShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#loveDeathBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#C6DCFF" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#loveDeathGloss)" transform="rotate(-18 66 48)"/>
+
+    <circle cx="80" cy="94" r="26" fill="#FFE08A" opacity="0.18"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 116 C48 104 54 96 50 86" stroke="#283340" stroke-width="8.4"/>
+      <path d="M52 116 C48 104 54 96 50 86" stroke="#5EC29D" stroke-width="4.6"/>
+      <path d="M60 114 C58 106 62 100 60 94" stroke="#283340" stroke-width="8.4"/>
+      <path d="M60 114 C58 106 62 100 60 94" stroke="#5EC29D" stroke-width="4.6"/>
+      <path d="M106 114 C110 104 104 98 108 90" stroke="#283340" stroke-width="8.4"/>
+      <path d="M106 114 C110 104 104 98 108 90" stroke="#5EC29D" stroke-width="4.6"/>
+      <path d="M114 116 C118 108 114 102 116 96" stroke="#283340" stroke-width="8.4"/>
+      <path d="M114 116 C118 108 114 102 116 96" stroke="#5EC29D" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(-8 80 96)">
+      <rect x="56" y="78" width="48" height="34" rx="12" fill="#C9D5E3" stroke="#283340" stroke-width="4.5"/>
+      <circle cx="80" cy="95" r="10" fill="#283340"/>
+      <circle cx="80" cy="95" r="6.5" fill="#FFE08A"/>
+      <circle cx="77.6" cy="92.6" r="2" fill="ivory"/>
+    </g>
+    <path d="M44 118 C56 110 70 112 84 110 C98 108 108 110 116 118 C106 128 94 132 80 132 C66 132 54 128 44 118 Z" fill="#7FA6D8" stroke="#283340" stroke-width="3.6" stroke-linejoin="round"/>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="40" cy="66" r="2.4"/>
+      <circle cx="122" cy="70" r="2.2"/>
+      <circle cx="96" cy="48" r="2"/>
+    </g>
+    <path d="M108 34 L110.3 39.7 L116 42 L110.3 44.3 L108 50 L105.7 44.3 L100 42 L105.7 39.7 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

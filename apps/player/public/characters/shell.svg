@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90"><path d="M50 8 C78 8 92 34 92 52 C92 72 74 84 50 84 C26 84 8 72 8 52 C8 34 22 8 50 8 Z" fill="#f5dfc0" stroke="#d8b48a" stroke-width="4"/><path d="M50 14 L50 80 M30 20 L38 78 M70 20 L62 78" stroke="#d8b48a" stroke-width="3.5" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+  <defs>
+    <filter id="taka-prefab-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="13" result="taka-prefab-edge-noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="taka-prefab-edge-noise" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="taka-prefab-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="13" result="taka-prefab-grain-noise"/>
+      <feColorMatrix in="taka-prefab-grain-noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0" result="taka-prefab-grain-tint"/>
+      <feComposite in="taka-prefab-grain-tint" in2="SourceGraphic" operator="in" result="taka-prefab-grain-texture"/>
+      <feBlend in="SourceGraphic" in2="taka-prefab-grain-texture" mode="multiply"/>
+    </filter>
+  </defs>
+  <g filter="url(#taka-prefab-edge)"><g filter="url(#taka-prefab-grain)">
+    <path d="M50 8 C78 8 92 34 92 52 C92 72 74 84 50 84 C26 84 8 72 8 52 C8 34 22 8 50 8 Z" fill="#f5dfc0" stroke="#d8b48a" stroke-width="4"/>
+    <path d="M50 14 L50 80 M30 20 L38 78 M70 20 L62 78" stroke="#d8b48a" stroke-width="3.5" fill="none"/>
+  </g></g>
+</svg>

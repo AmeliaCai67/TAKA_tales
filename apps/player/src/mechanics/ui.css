@@ -1,0 +1,90 @@
+/* Mechanic controls share reader materials in both renderers. Illustrations,
+   canvas water and scene lighting retain their authored environment palette.
+   2026-11-07：横屏书页层注入 --book-radio-*（book.css 共享 spread 层），书页玩法
+   优先吃收音机材质；竖屏 / 固定浮层取不到 token 时逐项回落 --ui-*，观感不变。 */
+.otter-mode,.otter-mode .otter-panel{background:var(--ui-panel);color:var(--ui-text)}
+.otter-mode h2{color:var(--ui-text)}
+.journey-panel h2{color:var(--book-radio-ink,var(--ui-text))}
+/* 横屏 journey 面板 = 收音机右栏同款轻玻璃；权重须压过 book.css 的 .page-text 纸页底。 */
+body:is(.book-mode,.collect-active,.journey-surface-book) .journey-panel,body.game-active #game-shell .journey-panel{background:color-mix(in srgb,var(--book-radio-paper,var(--ui-panel)) calc(40% * var(--book-radio-ui-alpha,1)),transparent);backdrop-filter:blur(18px) saturate(.92);-webkit-backdrop-filter:blur(18px) saturate(.92);color:var(--book-radio-ink,var(--ui-text))}
+.otter-mode button,.otter-mode input{background:var(--ui-panel-strong);color:var(--ui-text);border:1px solid var(--ui-line);min-height:44px;transition:background .12s,border-color .12s,translate .12s}
+.journey-panel button,.journey-circle{background:var(--book-radio-key,var(--ui-panel-strong));color:var(--book-radio-key-ink,var(--ui-text));border:1px solid var(--book-radio-key-line,var(--ui-line));min-height:44px;box-shadow:var(--book-radio-key-shadow);transition:background .12s,filter .12s,border-color .12s,translate .12s}
+.otter-actions button{background:var(--ui-panel-strong);color:var(--ui-text);border-color:var(--ui-accent)}
+.journey-panel .journey-next{background:var(--book-radio-key-main,var(--ui-panel-strong));color:var(--book-radio-key-ink,var(--ui-text));border-color:var(--book-radio-key-main-line,var(--ui-accent));box-shadow:var(--book-radio-key-main-shadow)}
+.otter-mode input:not([type=range]){background:var(--ui-panel-strong);color:var(--ui-text)}
+.otter-mode .otter-status,.otter-mode small{color:var(--ui-muted)}
+.journey-panel .journey-status{color:var(--book-radio-muted,var(--ui-muted))}
+.otter-mode .otter-controls button,.otter-mode .otter-copilot,.otter-mode .otter-invite,.otter-mode .otter-maze-hud>.otter-status{background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-line);text-shadow:none}
+.otter-mode .otter-maze-hud>h2,.otter-mode .otter-maze-hud>.otter-caption{color:var(--ui-text);background:var(--ui-panel);padding:4px 8px;border-radius:8px;text-shadow:none}
+.otter-mode button:hover:not(:disabled){background:color-mix(in srgb,var(--ui-panel-strong) 90%,var(--ui-accent));border-color:var(--ui-accent)}
+/* --book-radio-key 四套主题都是 linear-gradient，不能进 color-mix（Chrome 下整条声明失效→hover 底色变透明）；
+   hover 改用与收音机键同款 filter 提亮，渐变与无 token 时的 --ui-panel-strong 实底都能保留。 */
+.journey-panel button:hover:not(:disabled),.journey-circle:hover:not(:disabled){filter:brightness(1.06);border-color:var(--book-radio-accent,var(--ui-accent))}
+:is(.otter-mode,.journey-panel) button:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px #0003}
+:is(.otter-mode,.journey-panel) button:disabled{color:var(--ui-disabled);cursor:default}
+:is(.otter-mode,.journey-panel) :is(button,input):focus-visible{outline:2px solid var(--book-radio-focus,var(--ui-focus));outline-offset:3px}
+.collect-mode .collect-item .label{background:var(--book-radio-window,var(--ui-panel));color:var(--book-radio-key-ink,var(--ui-text));border-color:var(--book-radio-key-line,var(--ui-line));text-shadow:none}
+.collect-mode .collect-item.recorded::after{background:var(--ui-success);color:var(--ui-panel-strong)}
+.collect-mode .collect-station,.collect-mode .collect-hint,.scene-touches .touch-label,.scene-touches .touch-instruction,.scene-touches .touch-feedback{background:var(--book-radio-window,var(--ui-panel));color:var(--book-radio-key-ink,var(--ui-text));border:1px solid var(--book-radio-key-line,var(--ui-line));border-radius:10px;padding:4px 8px;text-shadow:none}
+.collect-mode .collect-station small{color:var(--book-radio-muted,var(--ui-muted))}
+.scene-touches .touch-feedback:empty{display:none}
+.collect-mode .collect-continue{background:var(--book-radio-key-main,var(--ui-panel-strong));color:var(--book-radio-key-ink,var(--ui-text));border:1px solid var(--book-radio-key-main-line,var(--ui-accent));min-height:56px}
+.collect-mode .collect-continue:focus-visible,.scene-touches .scene-touch:focus-visible{outline:2px solid var(--book-radio-focus,var(--ui-focus));outline-offset:3px}
+.collect-mode .collect-continue:active{translate:0 2px}
+.collect-mode .collect-item,.collect-mode .collect-item>*{pointer-events:none}
+.collect-mode .collect-item>.collect-hit{position:absolute;inset:0;z-index:3;pointer-events:auto}
+body.reader-held .portrait-art *,body.reader-held .page-scene *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){:is(.otter-mode,.journey-panel) button{transition:none}}
+
+/* ===== 竖屏收音机材质（2026-11-06）：玩法与 AI 回复是同一台机器的另一块面 =====
+   竖屏阅读器的外壳/盘面/实体键由 portrait-reader.css 的 --pr-* / --radio-* 提供；
+   玩法说明、继续键、漂浮标签与 AI 回复在这里接同一套材质，阅读 ↔ 玩法不再像两套产品。
+   只在 body.portrait-reader 下生效：横屏规则、画布坐标、交互命中、布局尺寸一律不动；
+   #reader-sheet / #choices / 顶栏等阅读器本体仍归核心阅读器，不在这里重复覆盖。 */
+body.portrait-reader #reader-sheet .otter-panel{color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader #reader-sheet .otter-panel h2,
+body.portrait-reader #reader-sheet .otter-caption{color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader #reader-sheet .otter-caption rt{color:var(--radio-muted,var(--ui-muted))}
+body.portrait-reader #reader-sheet :is(.otter-status,.otter-panel small){color:var(--radio-muted,var(--ui-muted))}
+/* 竖屏 maze HUD 已经回到卡片流里，不再是压在画布上的深色浮条。 */
+body.portrait-reader #reader-sheet .otter-maze-hud>h2,
+body.portrait-reader #reader-sheet .otter-maze-hud>.otter-caption{background:none;color:var(--radio-ink,var(--ui-text));text-shadow:none}
+body.portrait-reader #reader-sheet .otter-maze-hud>.otter-status{background:var(--radio-window,var(--ui-panel-strong));color:var(--radio-muted,var(--ui-muted));box-shadow:inset 0 0 0 1px var(--radio-window-line,var(--ui-line))}
+/* 键面：次要键 = --radio-key，主继续键（.otter-actions）= --radio-key-main。 */
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) button{background:var(--radio-key,var(--ui-panel-strong));border:1px solid var(--radio-key-line,var(--ui-line));box-shadow:var(--radio-key-shadow,inset 0 1px 1px var(--ui-rim));color:var(--radio-key-ink,var(--ui-text));text-shadow:none}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud) .otter-actions button{background:var(--radio-key-main,var(--ui-panel-strong));border-color:var(--radio-key-main-line,var(--ui-line));box-shadow:var(--radio-key-main-shadow,inset 0 1px 1px var(--ui-rim));color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) button:hover:not(:disabled){filter:brightness(1.05)}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) button:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px #5c564e42}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) button:disabled{color:var(--radio-muted,var(--ui-muted));opacity:.5;filter:saturate(.45);cursor:default}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) :is(button,input):focus-visible{outline:2px solid var(--radio-focus,var(--ui-focus));outline-offset:3px}
+/* 输入框 = 字幕窗同款内嵌模压窗：深一档的凹面 + 内阴影。 */
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) input:not([type=range]){background:var(--radio-window,var(--ui-panel-strong));border:1px solid var(--radio-window-line,var(--ui-line));box-shadow:var(--radio-window-shadow,inset 0 2px 4px #0002);color:var(--radio-ink,var(--ui-text));caret-color:var(--radio-accent,var(--ui-accent))}
+body.portrait-reader :is(#reader-sheet .otter-panel,#reader-sheet .otter-maze-hud,#reader-sheet .otter-copilot) input::placeholder{color:var(--radio-muted,var(--ui-muted));opacity:1}
+/* AI 回复面（Daisy 助手 / 海獭邀约）= 一块浮起的机身面板 + 一扇嵌入的窗。 */
+body.portrait-reader #reader-sheet .otter-copilot{background:var(--pr-panel-fill,var(--ui-panel));background-image:var(--pr-chrome-sheen,none);border:1px solid var(--pr-chrome-line,var(--ui-line));box-shadow:0 0 0 2px var(--pr-chrome-rim,transparent),var(--pr-chrome-cast,0 8px 20px #0003);color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader #reader-sheet .otter-invite{background:var(--radio-window,var(--ui-panel-strong));border:1px solid var(--radio-window-line,var(--ui-line));box-shadow:var(--radio-window-shadow,none);color:var(--radio-ink,var(--ui-text))}
+/* 漂浮在画布上的收集/触摸标签：同一枚乳白双包边胶囊（保留原有坐标与命中层）。 */
+body.portrait-reader .collect-mode .collect-item .label,
+body.portrait-reader .collect-mode .collect-station,
+body.portrait-reader .collect-mode .collect-hint,
+body.portrait-reader .scene-touches .touch-label,
+body.portrait-reader .scene-touches .touch-instruction,
+body.portrait-reader .scene-touches .touch-feedback{background:var(--pr-panel-fill,var(--ui-panel));background-image:var(--pr-chrome-sheen,none);color:var(--pr-chrome-ink,var(--ui-text));border:1px solid var(--pr-chrome-outline,var(--ui-line));box-shadow:0 0 0 2px var(--pr-chrome-rim,transparent),var(--pr-chrome-cast,0 4px 12px #0003);text-shadow:none}
+body.portrait-reader .collect-mode .collect-item .label{color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-mode .collect-station small{color:var(--radio-muted,var(--ui-muted))}
+body.portrait-reader .collect-mode .collect-item.recorded::after{color:var(--radio-ink,var(--ui-text))}
+/* 集满后的继续键：与 journey-next 同一枚主键。 */
+body.portrait-reader .collect-mode .collect-continue{background:var(--radio-key-main,var(--ui-panel-strong));border:1px solid var(--radio-key-main-line,var(--ui-line));box-shadow:var(--radio-key-main-shadow,inset 0 1px 1px var(--ui-rim));color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-mode .collect-continue:hover:not(:disabled){filter:brightness(1.05)}
+body.portrait-reader .collect-mode .collect-continue:active:not(:disabled){translate:0 2px;box-shadow:inset 0 2px 4px #5c564e42}
+body.portrait-reader .collect-mode .collect-continue:focus-visible{outline:2px solid var(--radio-focus,var(--ui-focus));outline-offset:3px}
+/* 2026-11-17 P1-3：同画面收集流程在竖屏阅读器皮肤下也读作同一台机器 */
+body.portrait-reader .collect-flow{background:var(--pr-panel-fill,var(--ui-panel));background-image:var(--pr-chrome-sheen,none);border:1px solid var(--pr-chrome-line,var(--ui-line));box-shadow:0 0 0 2px var(--pr-chrome-rim,transparent),var(--pr-chrome-cast,0 8px 20px #0003);color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-flow :is(.cf-title,.cf-line-text,.cf-fact-text,.cf-recorded-text){color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-flow :is(.cf-line-who,.cf-tags-tip,.cf-recorded,.cf-close,.cf-facts-open){color:var(--radio-muted,var(--ui-muted))}
+body.portrait-reader .collect-flow :is(.cf-who-cat .cf-line-who,.cf-tags-feedback.ok,.cf-recorded-mark){color:var(--radio-accent,var(--ui-accent))}
+body.portrait-reader .collect-flow .cf-head{border-color:var(--pr-chrome-seam,var(--ui-line))}
+body.portrait-reader .collect-flow :is(.cf-tags-submit,.cf-to-tags){background:var(--radio-key-main,var(--ui-panel-strong));box-shadow:inset 0 0 0 1.5px var(--radio-key-main-line,var(--ui-line)),var(--radio-key-main-shadow,0 2px 4px #0003);color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-flow .cf-chip{background:color-mix(in srgb,var(--radio-ink,var(--ui-text)) 7%,transparent);border-color:var(--pr-chrome-seam,var(--ui-line));color:var(--radio-ink,var(--ui-text))}
+body.portrait-reader .collect-flow .cf-chip.on{background:color-mix(in srgb,var(--radio-accent,var(--ui-accent)) 12%,transparent);border-color:var(--radio-accent,var(--ui-accent));color:var(--radio-accent,var(--ui-accent))}
+body.portrait-reader .collect-flow :is(.cf-fact-play,.cf-meow){border-color:var(--radio-accent,var(--ui-accent));color:var(--radio-accent,var(--ui-accent))}

@@ -1,0 +1,80 @@
+/* 真机录音调试浮层。只在 #audio-debug 打开时可见；hidden 必须压过 display:flex。 */
+#audio-debug[hidden] { display: none !important; }
+
+#audio-debug {
+    position: fixed;
+    z-index: 4000;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: min(68vh, 520px);
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 8px 10px 10px;
+    border-radius: 14px;
+    background: rgba(16, 22, 32, 0.78);
+    color: #e7eef8;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-align: left;
+    pointer-events: auto;
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-text-size-adjust: 100%;
+}
+
+#audio-debug.is-collapsed {
+    left: auto;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 4px 6px;
+    background: rgba(16, 22, 32, 0.55);
+}
+
+#audio-debug.is-collapsed .ad-body,
+#audio-debug.is-collapsed .ad-title { display: none; }
+
+#audio-debug .ad-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#audio-debug .ad-title { flex: 1; font-weight: 600; }
+
+#audio-debug button {
+    margin: 0;
+    padding: 6px 8px;
+    min-height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    font: inherit;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#audio-debug .ad-body { display: flex; flex-direction: column; gap: 6px; }
+
+#audio-debug .ad-metrics,
+#audio-debug .ad-asr,
+#audio-debug .ad-label,
+#audio-debug .ad-foot {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#audio-debug .ad-foot { opacity: 0.62; }
+
+#audio-debug audio { width: 100%; margin: 2px 0 4px; }
+
+#audio-debug .ad-dl { align-self: flex-start; }

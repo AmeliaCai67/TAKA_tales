@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双层成就卡片 · 独立预览</title>
+    <style>
+        /* 预览页本地临时主题变量：仅用于验收对比 warm / eyecare，不进入线上主题文件。 */
+        :root,
+        [data-theme="warm"] {
+            --surface-bg: #F5EFD5;
+            --card-bg: #FAF6E8;
+            --text-primary: #283340;
+            --text-muted: #5C6773;
+            --accent-color: #C47B24;
+            --accent-soft: rgba(196, 123, 36, 0.14);
+            --border-color: rgba(40, 51, 64, 0.16);
+            --control-bg: rgba(40, 51, 64, 0.08);
+        }
+        [data-theme="eyecare"] {
+            --surface-bg: #E4EDE0;
+            --card-bg: #EEF4EB;
+            --text-primary: #24332C;
+            --text-muted: #51635A;
+            --accent-color: #3F7A54;
+            --accent-soft: rgba(63, 122, 84, 0.14);
+            --border-color: rgba(36, 51, 44, 0.15);
+            --control-bg: rgba(36, 51, 44, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 84px 18px 64px;
+            background: var(--surface-bg);
+            color: var(--text-primary);
+            font-family: "PingFang SC", "Noto Sans SC", "Songti SC", Georgia, serif;
+            transition: background 220ms ease, color 220ms ease;
+        }
+        .preview-shell { max-width: 1080px; margin: 0 auto; }
+        .preview-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+        .preview-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+        .preview-controls { flex: none; }
+        .preview-title { margin: 0; font-size: 22px; letter-spacing: 0.04em; }
+        .preview-subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+        .preview-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .preview-btn {
+            min-height: 44px;
+            padding: 0 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .preview-btn--primary {
+            border-color: var(--accent-color);
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .preview-btn:hover { border-color: var(--accent-color); }
+        .preview-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+        .preview-status { margin: 0 0 18px; min-height: 22px; color: var(--text-muted); font-size: 12.5px; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: stretch; }
+        .preview-item { display: flex; height: 100%; flex-direction: column; gap: 8px; }
+        .preview-mount { display: flex; flex: 1; min-height: 0; }
+        .preview-mount > .ach-card { flex: 1; }
+        .preview-caption { margin: 0; color: var(--text-muted); font-size: 12px; letter-spacing: 0.06em; }
+        @media (prefers-reduced-motion: reduce) {
+            body { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="preview-shell">
+        <header class="preview-head">
+            <div>
+                <h1 class="preview-title">双层成就卡片 · 独立预览</h1>
+                <p class="preview-subtitle">给孩子看的主视觉 + 给家长看的发展锚点。左/上按钮切换两套亮色主题，右上按钮触发「天降闪卡」4 拍动效。</p>
+            </div>
+            <div class="preview-controls">
+                <button id="theme-toggle" class="preview-btn" type="button">主题：原版暖纸 (warm)</button>
+                <button id="simulate-badge" class="preview-btn preview-btn--primary" type="button">模拟触发飞入徽章</button>
+            </div>
+        </header>
+        <p id="preview-status" class="preview-status" role="status" aria-live="polite"></p>
+        <div id="preview-grid" class="preview-grid"></div>
+    </main>
+    <script type="module" src="/src/achievements-preview.ts"></script>
+</body>
+</html>

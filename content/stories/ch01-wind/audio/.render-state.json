@@ -1,1490 +1,3557 @@
 {
- "prologue/01_narrator.mp3": {
-  "hash": "1a07e29dd203eaa80560259e3c5f62abc21e6a1e",
-  "who": "narrator",
-  "text": "这是塔卡。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "72fbd9a3f37f1f35e709a03f73cf09c5c12a865828afd47bf1ffc3d118882e6b",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/02_narrator.mp3": {
-  "hash": "43ec3a6593fde8ece63e662c177f69cff8a4580b",
-  "who": "narrator",
-  "text": "它住在海底。每天清理珊瑚，听老机器讲故事。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bdcb4c39dc858bd2cdb582a85aeccec5b0d82639ffa9c519f304175405ad962b",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/03_narrator.mp3": {
-  "hash": "0f456d3b728cd4a3b84334bcd1beccdf79777de1",
-  "who": "narrator",
-  "text": "塔卡是一只旧铁皮机器人，话少。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "39b2bd2fc6400a3be13bdf3cb8b67ac88c4dabaa6321bbc4aac1063f4a80bde7",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/04_narrator.mp3": {
-  "hash": "0fd0d4c15a1059bf214c8020bbd5d0f14c0faeb9",
-  "who": "narrator",
-  "text": "今天，它第一次想去海面上看看。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "fa35728ddfa367b00e9f4ee575b91a24832f41ab0f73f2965facde960e1152d8",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "prologue/choices.mp3": {
-  "hash": "d6319f391ccbd8756e44a6f7bf74c59288034f7f",
-  "who": "narrator",
-  "text": "开始故事。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ba9c8b291ec7a41c4f96eed8ea0156b75d22af824ef7563355c08a2471114aa2",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/01_narrator.mp3": {
-  "hash": "d01d02219d658b4008e57eb1b98bd08ea6573a8c",
-  "who": "narrator",
-  "text": "海底很亮。有很多光。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "fa8147143b46f5670fa5fac4a18169da8e2d34d0ff8794ad9cb631e1a1e27d39",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/02_narrator.mp3": {
-  "hash": "0bd55e8159e5232120bf40eb73f2e523ee715df7",
-  "who": "narrator",
-  "text": "塔卡每天清理珊瑚。光在动。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a9ffd1cc53b7b113e962d2b417f03878e903d972da0f5187534475ff690d7aae",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/03_narrator.mp3": {
-  "hash": "6db8cc67ce3cfb6e064f7d71643f8d41f4dbb5a4",
-  "who": "narrator",
-  "text": "它听到声音。呼呼。从上面来。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "936616e44365c158e6446eb2917aa65b2e855136be11ca4e390580da9f263bdb",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/04_narrator.mp3": {
-  "hash": "deaee3bf453bae18ffe709bceab52ada200351b2",
-  "who": "narrator",
-  "text": "老机器说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c72dc14c20064c441c1095bb4a7f034053b661bf73469381ef72ce1dcf82f6f9",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/05_oldmachine.mp3": {
-  "hash": "b610e819cda29b283fb370552483b4961ee63291",
-  "who": "oldmachine",
-  "text": "不要去。上面没有水。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longtian_v3",
-   "rate": 0.8,
-   "pitch": 0.92,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "b6b26bc456f5001bb3cf4c1b823ba21e69d627261fd14255f935679f4e8f7261",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/06_narrator.mp3": {
-  "hash": "f6f2f8de3bd7508faa2a67fa224386232b9412eb",
-  "who": "narrator",
-  "text": "塔卡的灯闪了一下",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2f6c6b8757220605ece7f657cd4ab45ebb29cd66a1fbecd21bcc0973e8b3518a",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/07_taka.mp3": {
-  "hash": "e60c47daebf0c6b04a66465dfcb94d8c016641de",
-  "who": "taka",
-  "text": "我想知道。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "f3df66fa5551820db8dfe392e78568fd89428f3d565b276281001814b666f9c2",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "start/choices.mp3": {
-  "hash": "171c0d711257a25f14a2b2d3d0f8361ff37e94b5",
-  "who": "narrator",
-  "text": "你选。A. 游上去看看。B. 继续清理珊瑚。或者，说说你的想法。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "5b28a9eeac41cac9b82a3099fdca10a9c8ae2a5a32cb26e92c591909f434acf4",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/01_narrator.mp3": {
-  "hash": "e4b7ceab3d9b4e328d0d624cb62e1988f6c79b64",
-  "who": "narrator",
-  "text": "塔卡留下来清理珊瑚。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a794550c7add562d092b89802d4024710b50d55f49c2dda78562d3de777d30cb",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/02_narrator.mp3": {
-  "hash": "87bc348629421d07c4a1f9dbfeedf1a560dbb381",
-  "who": "narrator",
-  "text": "夜里，它的灯一直亮着。它睡不着。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7510159bdb8bd7655978c230eff9fcf9dd5b8caf5d37f233e2e5c5c023bb1d47",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/03_narrator.mp3": {
-  "hash": "4079caaa5f2b4e273a0fe764ee150c8fdea182a6",
-  "who": "narrator",
-  "text": "呼呼。声音还在。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c1fddc922f04b58209a40e27f8b163d9952d2a53562361e3c670307232d362e6",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "clean_branch/choices.mp3": {
-  "hash": "ae45ebceb8cf31d4073a79e1a3634373ac241146",
-  "who": "narrator",
-  "text": "A. 闭上眼睛睡觉。或者，说说你的想法。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4ff164d9a35f6a96789438397414d0a34358893544e9ba1ebfa01e6073061e69",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/01_narrator.mp3": {
-  "hash": "3896f15eaa4018cadb094f2a304fd62153e2e027",
-  "who": "narrator",
-  "text": "塔卡睡着了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9afd0787e3a5497b7d2d6fe0ce2e9e5d201dfa1f492fc87e6b87e75c65fa289d",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/02_narrator.mp3": {
-  "hash": "ac60a1d328aa196ad2497d6b3e24ca1141c31c91",
-  "who": "narrator",
-  "text": "它梦到光。很亮。很亮。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e1bf05eca356b3d0fda1bb8fac3669759f0c31a40f8a5c2777cb8ecbc24de0c3",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/03_narrator.mp3": {
-  "hash": "7bf1779b5a311adbc8c2d15f6c9bd39bc5dde6af",
-  "who": "narrator",
-  "text": "它梦到风。像海浪。呼呼。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2fd83911150795fa8ce0161a1a83370cb357a04f53fa4db1c8682c84ad172d3f",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/04_narrator.mp3": {
-  "hash": "84d776d98bb32760412a5f4156920b7a9704bbb0",
-  "who": "narrator",
-  "text": "它梦到珊瑚。很大。不发光。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "53c0212eccaf582344a62280937491bb143d72b9badf9908d6cb1a297d86e56e",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/05_narrator.mp3": {
-  "hash": "c3b419feb246d24dd44dee4830fc95e80a1dd940",
-  "who": "narrator",
-  "text": "老机器推它",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2538aba6b94f77f15b530f437009e08e1088aa9ee58d9b494e179df9e8b8e643",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/06_oldmachine.mp3": {
-  "hash": "bffd4936bf8486b0bfbbc11fa39d6c1ad9dabbc7",
-  "who": "oldmachine",
-  "text": "该工作了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longtian_v3",
-   "rate": 0.8,
-   "pitch": 0.92,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "94de9a162417e1798c83782ac9451fabe7312344788e536ee044074f8de69b38",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/07_narrator.mp3": {
-  "hash": "00ce87554de3f72a2def7dbf44533f3b035893dd",
-  "who": "narrator",
-  "text": "塔卡看着珊瑚。又看了看上面。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6d165ff137fc3b68495b4e17c37ab58531fe9b657df7ecdda903a63a76c775a9",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "dream/choices.mp3": {
-  "hash": "49ef7ef31309038ed3094b2bc5e8545da0e118cf",
-  "who": "narrator",
-  "text": "上去看看。或者，说说你的想法。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "250067984b17adbc3fa0301e93a7a6ddf9502bd88e367268e57c7e5fa3a22eb5",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/01_narrator.mp3": {
-  "hash": "8e1a2496b1330749c74085380cfd77aa6a5791ed",
-  "who": "narrator",
-  "text": "塔卡浮出水面。没有水。很疼。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "a3c4889115ec78a18ff53db76fd9b52ab8f69f873950dcb23fa14288cd4922aa",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/02_narrator.mp3": {
-  "hash": "7beb3849e899a2a6934588768277a6957b0e21e8",
-  "who": "narrator",
-  "text": "但它听到了。风声。呼呼。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "1558d610d8c19d3758a6327f3429bbc8aa7d7a586f42ca1db0a32a521a9bedae",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/03_narrator.mp3": {
-  "hash": "9d611cb74dcd4b108e5fcabe47be80d8f6ae80c2",
-  "who": "narrator",
-  "text": "一只海鸥飞过来",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3c32ebf7d2cdf404921a4328dd7acf19f776dda750a9101512ddac2da47edd89",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/04_seagull.mp3": {
-  "hash": "6e057cf7f8b8a84abfc679304a98b4663fe9dfdb",
-  "who": "seagull",
-  "text": "你会掉下去。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longanqin_v3",
-   "rate": 0.95,
-   "pitch": 1.04,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bc94df30854c243007cff7f840d7858bc213d2ca0f7da70929b12c0fccc96a39",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/05_narrator.mp3": {
-  "hash": "66a25045f043de1f6fbca22ba6e46f29c5523f47",
-  "who": "narrator",
-  "text": "塔卡说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "43d293c71e119016446c3adf1a4d1aa2f2fd64dd3e30592cca921a7f02ae8126",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/06_taka.mp3": {
-  "hash": "9d7d03315ae01eaa280d5032a61c7e33a2551fc5",
-  "who": "taka",
-  "text": "我在听。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "8a2d846bf33fb286cbff3befd7a3490beb4ab87d98a95b1bf0b36535fdcadd51",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/07_narrator.mp3": {
-  "hash": "0a87af6de80b3b61ca455246ce0ddca0bef07312",
-  "who": "narrator",
-  "text": "海鸥说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3b9a624122da1712e1a9214e73c9f64e3dd8ca2d554228a811d60610a35c1957",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/08_seagull.mp3": {
-  "hash": "7fdba5eb82611e4d0c53401a2d4c9544dbb074ac",
-  "who": "seagull",
-  "text": "听什么？",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longanqin_v3",
-   "rate": 0.95,
-   "pitch": 1.04,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bc3f58b0ab6f9c559ef05257f3cf8bcd7b208d9d2f3999647f9a7d18af7cf429",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/09_narrator.mp3": {
-  "hash": "66a25045f043de1f6fbca22ba6e46f29c5523f47",
-  "who": "narrator",
-  "text": "塔卡说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "43d293c71e119016446c3adf1a4d1aa2f2fd64dd3e30592cca921a7f02ae8126",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/10_taka.mp3": {
-  "hash": "06d9216bfc920b6417ba26ed72c60d7ae05dc5b9",
-  "who": "taka",
-  "text": "我不知道。但我想听完。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ad850852536317b9fcdcca5d127f1c1abc2fc00ad1f73ef7562709d304b02492",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "surface/choices.mp3": {
-  "hash": "0201c9a03aba622514bfcbd283b5e29d830c615a",
-  "who": "narrator",
-  "text": "你选。A. 问风声：你从哪里来？。B. 只是听。或者，说说你的想法。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3503718eb66b4bf82d57002c9cdee245342b94c487a270508a59041d378c443a",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/01_narrator.mp3": {
-  "hash": "0463b7512245d15ca6cbd10e9fab045101b82086",
-  "who": "narrator",
-  "text": "塔卡问",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "61f74057240a2b015b3f81a4211277a35e53ca20edd775468d41b4fe709673fe",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/02_taka.mp3": {
-  "hash": "b0b720446bdd48fc798f89fe6fc94704bc19137d",
-  "who": "taka",
-  "text": "你从哪里来？",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4db0f57268e33124e4f6f707ef92006f6f8c12ddd1a64792468de63c20e1a10b",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/03_narrator.mp3": {
-  "hash": "da39b3d7eff917629740d7e99e3a95a6abbbc39d",
-  "who": "narrator",
-  "text": "海鸥回答",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c9461983ae1045cc7c9897dabb5c694209e16ba54071d8a1e91d237d22701e66",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/04_seagull.mp3": {
-  "hash": "0d38c68c4518f887aaf7c9c0d9f5cddce2cd7c8e",
-  "who": "seagull",
-  "text": "我从有云的地方来。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longanqin_v3",
-   "rate": 0.95,
-   "pitch": 1.04,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e9a1c88a34e626340317118fe3f226574c474893dd4bc5ecff8ec99fe4d8e442",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/05_narrator.mp3": {
-  "hash": "0463b7512245d15ca6cbd10e9fab045101b82086",
-  "who": "narrator",
-  "text": "塔卡问",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "61f74057240a2b015b3f81a4211277a35e53ca20edd775468d41b4fe709673fe",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/06_taka.mp3": {
-  "hash": "06a301b0169c22baeabc7408b622a3aa908cabf1",
-  "who": "taka",
-  "text": "云是什么？",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "540a0176dfd095fe1660f9f96e3ada9abdd5bfcdaa30c5f8d9db9f14d3770c70",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/07_narrator.mp3": {
-  "hash": "0a87af6de80b3b61ca455246ce0ddca0bef07312",
-  "who": "narrator",
-  "text": "海鸥说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3b9a624122da1712e1a9214e73c9f64e3dd8ca2d554228a811d60610a35c1957",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/08_seagull.mp3": {
-  "hash": "2194ac330707770a3025a31a13d8468097608382",
-  "who": "seagull",
-  "text": "云是天上的海，只是它抓不住。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longanqin_v3",
-   "rate": 0.95,
-   "pitch": 1.04,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "1e3ca88c777e11ff0db8d018835796f3f1a6fd539c29a12c6d1328c157b239b2",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/09_narrator.mp3": {
-  "hash": "5fea72c1a717363333befe94a76f133ce9c0bba8",
-  "who": "narrator",
-  "text": "太阳渐渐升起来了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "fa1dd6a780c00ce7cede9291903fede7f680bd7e4592c23e4e959f364b11441e",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ask_wind/choices.mp3": {
-  "hash": "48782549ae42d90d9dddbdf6580e22db7a1ca033",
-  "who": "narrator",
-  "text": "继续。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "7b39f3cff35372bcfc2033061ba1907639f5434370841f00c0f109b556b25b2e",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/01_narrator.mp3": {
-  "hash": "cdc6adb03f63b6604bade517a7ae35c2f46cc967",
-  "who": "narrator",
-  "text": "塔卡没有说话。它的灯光慢慢变亮。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "38e91ad1ef3f0285549753bdd253aebc38a59fc2bb2913869ce38b1785043ecd",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/02_narrator.mp3": {
-  "hash": "4a114589cda1c2bc3e419e7afd58d509adef507f",
-  "who": "narrator",
-  "text": "风声变得很清晰。呼呼。呼呼。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "26a5d61bd534c7efefb136509f8a0aa4ff47ce5f068854e61f9956f481409260",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/03_narrator.mp3": {
-  "hash": "9d3eeeb39cf3f34a6ea573cb8981ff431f550b6f",
-  "who": "narrator",
-  "text": "没有问题。只有风。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "db078df0d760eb4150593776feb6d1ba685691c7d13f46634d9dfcf825d1ba2c",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "just_listen/choices.mp3": {
-  "hash": "c27972b99f1dd58d6e0d7767d769111e5bfef84d",
-  "who": "narrator",
-  "text": "睁开眼睛，太阳升起来了",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "0b425c475bc5042ba866de57175c38889c8fe933d65c589f949a30a5a2874d54",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/01_narrator.mp3": {
-  "hash": "6fb64f5a8c2b0d7cf469dab10d6ce2b0ff8e35d8",
-  "who": "narrator",
-  "text": "太阳出来了。塔卡的电量不多了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "2677de13d94da95db7439706b147823d7217bbda2332245e1eaa83cfa1b8e5a9",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/02_narrator.mp3": {
-  "hash": "a43d753e029ffc502af8487e3f889ca5d95f920c",
-  "who": "narrator",
-  "text": "老机器的信号很弱",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "9423052b8ac629b6f2d0a37530b2c291de1bf594aa9cc21edca81171f4b839d9",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/03_oldmachine.mp3": {
-  "hash": "d1f05223a7af034687539f4f56380b48a1f5c79f",
-  "who": "oldmachine",
-  "text": "回来。现在。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longtian_v3",
-   "rate": 0.8,
-   "pitch": 0.92,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "384b86eaaee851e9e2c5a5fa494fcea7f2311372aa6276d1369b292a44978ff0",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/04_narrator.mp3": {
-  "hash": "7f75aa1d1c134ba0487a6a5cd76cb3fa8b6bfeb9",
-  "who": "narrator",
-  "text": "塔卡看着海面。风声还在。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3eb7616a4e4b856806affa2f869d7506c636289a8fbaf130c776cd6985702815",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/05_narrator.mp3": {
-  "hash": "0a87af6de80b3b61ca455246ce0ddca0bef07312",
-  "who": "narrator",
-  "text": "海鸥说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3b9a624122da1712e1a9214e73c9f64e3dd8ca2d554228a811d60610a35c1957",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/06_seagull.mp3": {
-  "hash": "8d3a4b54abf2057fa29439defb279626358e45da",
-  "who": "seagull",
-  "text": "你选。我不帮你选。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longanqin_v3",
-   "rate": 0.95,
-   "pitch": 1.04,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "3da9eef2b13fb4a6bc8d10a5aba43c62980af88ac7ac655bb6c81970eebe6ebf",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/07_narrator.mp3": {
-  "hash": "cb13ab35e838327ac329604b5ce90dc6796e11e4",
-  "who": "narrator",
-  "text": "塔卡的灯闪了三次。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e94e3660cf0c4a51dd88dc93012e51400fb6caf80228d7a92fff6fefb8de00d4",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "climax/choices.mp3": {
-  "hash": "dfc033810009487a36874685f52f10bf0fd0368c",
-  "who": "narrator",
-  "text": "你选。A. 回海底充电。B. 再听一分钟。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c30721d2a0ba6b000a229d6216d5a7fec24db05a2d1cd1706ad29770861b853a",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/01_narrator.mp3": {
-  "hash": "692badd01765e2f988abc73a0d8c7c3f41a0a702",
-  "who": "narrator",
-  "text": "塔卡沉入海底。它接上了充电线。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "25a22abefc046112ccb437952b371699c60bdc3f4f86b9e0dab250df9f876c39",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/02_narrator.mp3": {
-  "hash": "65a6846e78d4664d023df3c8beea0e4ff204c205",
-  "who": "narrator",
-  "text": "它把风声录进了记忆库。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4af29513ea009b8600f1efdc5d40af24d4ff5d88f939c29dfdd38eabb8544376",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/03_narrator.mp3": {
-  "hash": "76acacd987e777eb8e9dc6e065ebf824bd18db84",
-  "who": "narrator",
-  "text": "第二天，它带着满电回来，放给老机器听。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "4e1df71a27968477fc3e04f53e9f6ec1a46b446f2819998e01656155dc46bf6f",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/04_narrator.mp3": {
-  "hash": "2af8432c0236a67d2ff41e424980fd94561c5f06",
-  "who": "narrator",
-  "text": "老机器的灯第一次闪了",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "5cefb1ed622b02c19cf14a6dc43502bd5e3b64ae735a38af04ffbfa2b796ceed",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/05_oldmachine.mp3": {
-  "hash": "d936b510f9f15368d612887462476c1b0d47542e",
-  "who": "oldmachine",
-  "text": "原来是这样。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longtian_v3",
-   "rate": 0.8,
-   "pitch": 0.92,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e82e87894d9f1d366cac5fbeb277ba78edb7140608c98555ad372aaa429a92d4",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_a/choices.mp3": {
-  "hash": "fc7298f8325c11df2ca63af21cc156b01f795326",
-  "who": "narrator",
-  "text": "重新开始故事。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bfd7fa681acd5489512191d6b4bd77e4893bb023afc7ca16e00c288c4ce22e8b",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/01_narrator.mp3": {
-  "hash": "571e04d8d9a0567bae940458404018f58ab16596",
-  "who": "narrator",
-  "text": "塔卡没有动。一分钟。两分钟。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c51c614428468d7b389241df82be891577587deb9b1eaa4669d697d9260439a5",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/02_narrator.mp3": {
-  "hash": "0cc6835e4fec7fed084ecf03a6f265864cf7815b",
-  "who": "narrator",
-  "text": "它听到了完整的一首歌。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "c8545bf0bc0d3a09498eeb77bf88960212a14150936d8351468e24c2dc0541f3",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/03_narrator.mp3": {
-  "hash": "7748dd89957480c48f13b9b9cdd05c4aaedc5cd8",
-  "who": "narrator",
-  "text": "咔哒。塔卡关机了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "cbe3ebe558b7d36e9ccda051cea5eeee528e30218535a2b77e4e2052e6340498",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/04_narrator.mp3": {
-  "hash": "d99a0405c7a5a9138015464e6a3894477bd24cb9",
-  "who": "narrator",
-  "text": "海鸥用巨大的翅膀，一点点把它推回了海面。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "e0658c2fab6446f1cdca743b9d9a3a1eb03a2e788a6ba072e95a945632bd9a1f",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/05_narrator.mp3": {
-  "hash": "741121d03578500000b6c0aaf73df18775089082",
-  "who": "narrator",
-  "text": "它在日落时醒来。电池 0%。但记忆里有完整的风声。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "73508d6fd1aad1e2b961319488d8256f5b1a937bad63fadd0ea6e5175d7281e6",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/06_narrator.mp3": {
-  "hash": "66a25045f043de1f6fbca22ba6e46f29c5523f47",
-  "who": "narrator",
-  "text": "塔卡说",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "43d293c71e119016446c3adf1a4d1aa2f2fd64dd3e30592cca921a7f02ae8126",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/07_taka.mp3": {
-  "hash": "4cea2b9bd72dea184ade30619a105fd533436d41",
-  "who": "taka",
-  "text": "值了。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6201f86abbef8e581af37c34bb6c4cd6e898f6d73697b9662986e82c106c5306",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/08_narrator.mp3": {
-  "hash": "9610c5d4632f55cdcc31386e1223d7dc95caa82a",
-  "who": "narrator",
-  "text": "它身边坐着海鸥。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "ef9f3da7ebf53802609a567f5d241a487c3acdc69ec3711dc5a15145fd470afb",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "ending_b/choices.mp3": {
-  "hash": "fc7298f8325c11df2ca63af21cc156b01f795326",
-  "who": "narrator",
-  "text": "重新开始故事。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "bfd7fa681acd5489512191d6b4bd77e4893bb023afc7ca16e00c288c4ce22e8b",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/coral.science.mp3": {
-  "hash": "a0593a016d4126c7b4bafd225af2aa13fb12f71e",
-  "who": "narrator",
-  "text": "珊瑚看起来像石头，其实是一大群小动物。每只小动物叫珊瑚虫，只有小芝麻那么大。珊瑚虫一代一代住在一起，盖出硬硬的房子。珊瑚礁是好多好多海洋动物的家。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "538b601b25c5d91fb937c06d59ebd06b18f3383012d036ceaf31f71102afa664",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/coral.taka.mp3": {
-  "hash": "cb1089efe53b2150206561743c7bfcb7a4f6ea52",
-  "who": "taka",
-  "text": "珊瑚不是石头。是很多小虫子盖的房子。 我每天打扫的，就是它们的家。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "63f86ac5ebc567e508b6c26cd202b20dda129ba1b0cc68c66319fe808881cccc",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/seagull.science.mp3": {
-  "hash": "0022583a00fe83358f58f1b89220623f2ecadcca",
-  "who": "narrator",
-  "text": "海鸥是一种喜欢住在海边的鸟。它有一双大翅膀，可以迎着风飞很久。海鸥不挑食，鱼、小虾、贝壳，它都吃。它的叫声很响，「啊——啊——」，像在打招呼。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "longyuan_v3",
-   "rate": 0.85,
-   "pitch": 1.0,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "928c9116dbcfd01e81d3ea7a596b76897724b695682204f61514b2b832ce7410",
-  "synthesis_override": {
-   "method": "plain_text_without_dash",
-   "tts_input": [
-    "海鸥是一种喜欢住在海边的鸟。它有一双大翅膀，可以迎着风飞很久。海鸥不挑食，鱼、小虾、贝壳，它都吃。它的叫声很响，啊，啊，像在打招呼。"
-   ],
-   "source": "seagull-call-repair-20261016 用户试听确认；两声啊之间改用停顿"
-  },
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "codex/seagull.taka.mp3": {
-  "hash": "dbf5f025bee36ea4e7308103b1180cb7fb545d9c",
-  "who": "taka",
-  "text": "海鸥有翅膀。我没有。 但我有螺旋桨。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "6806dadb284dbd6c322c873571d3505564da003692cf9fea317cf93d651404c7",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- },
- "onboarding/voice-guide.mp3": {
-  "hash": "8da3c23d726ba4ed7381ffc82285cea8775efa80",
-  "who": "taka",
-  "text": "我在听哦。点一点话筒，或者按住它，跟我说话。",
-  "provider": "aliyun",
-  "model": "cosyvoice-v3-flash",
-  "voice_config": {
-   "model": "cosyvoice-v3-flash",
-   "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
-   "rate": 1.0,
-   "pitch": 1.03,
-   "fx": null,
-   "fx_ar": "24000",
-   "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
-  },
-  "audio_sha256": "5adbb9e0ae3e855e5928108e3e668d0ec42f9ba0183fbea08f95c05d2bd15400",
-  "synthesis_override": null,
-  "hash_schema": "provider-aware-aliyun-import-v1"
- }
+  "prologue/01_narrator.mp3": {
+    "hash": "2e48993b0374b39edc5fe1f787f661f4437e7a41",
+    "who": "narrator",
+    "text": "这是塔卡。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "8fc0dd6db32d39d008da06086d4711d484e992c904885bed7444fc6006c1265c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/02_narrator.mp3": {
+    "hash": "6b7a3438d550a9c5e441d5712b422a020a788ff5",
+    "who": "narrator",
+    "text": "它住在海底。每天清理珊瑚，听老机器讲故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7ad9e56da7180e4a8f1af6131a0ffcd80979801463a5b8bb21db04d3c40e7355",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/03_narrator.mp3": {
+    "hash": "537394836c151f6026d190d590cfac6e4f74098d",
+    "who": "narrator",
+    "text": "塔卡是一只旧铁皮机器人，话少。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e3924fcf788f387ec570778ab83d83f5969109f2fafe051e77bf6d5988e3316",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/04_narrator.mp3": {
+    "hash": "c0fe885b2c0cda486468f6b7ee6a4f877e1fa6f6",
+    "who": "narrator",
+    "text": "今天，它第一次想去海面上看看。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c05736672c0158af9a58bb937e1a9613a1d3e0ddb12d8475507adb1c5a0ebce1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "prologue/choices.mp3": {
+    "hash": "a9fea80e477f7628f76d5b46110353e674717655",
+    "who": "narrator",
+    "text": "开始故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f141e9454f67e8d3f8685566b1648076a37ea6c438fa2ef59d34cf75f4097552",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/01_narrator.mp3": {
+    "hash": "a2bb995152a78e43abf4857bd195a942d7405863",
+    "who": "narrator",
+    "text": "海底很亮。有很多光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0c3c59dc6cf64f92b6da2ca276a12b26d4a2e2ced4a839dcc7574b5146cfd4e9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/02_narrator.mp3": {
+    "hash": "696d0b51058df9a34e43bd00a2220d824171830e",
+    "who": "narrator",
+    "text": "塔卡每天清理珊瑚。光在动。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c947442331c2bc91005d000343096a157ad2c2fd54fac5429001c6260c49f2fb",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/03_narrator.mp3": {
+    "hash": "0a96622020fed56fad731bab5737be2f57b12733",
+    "who": "narrator",
+    "text": "它听到声音。呼呼。从上面来。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7505b664523f3c2106014619dc1e6c30d403ca869698ca0a51d6c20ef9ac7c78",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/04_narrator.mp3": {
+    "hash": "03e35d61039f87034a6f8fa72edb64d9bf021f09",
+    "who": "narrator",
+    "text": "老机器说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "91a1757231e093916bf33a3adb0c2f2fcecc6153686d8f03458ae6d8beb52492",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/05_oldmachine.mp3": {
+    "hash": "b610e819cda29b283fb370552483b4961ee63291",
+    "who": "oldmachine",
+    "text": "不要去。上面没有水。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longtian_v3",
+      "rate": 0.8,
+      "pitch": 0.92,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "b6b26bc456f5001bb3cf4c1b823ba21e69d627261fd14255f935679f4e8f7261",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "start/06_narrator.mp3": {
+    "hash": "f2ce96c0ad5a7ae6b03f7d9c521121257e7e3876",
+    "who": "narrator",
+    "text": "塔卡的灯闪了一下",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f664ba9fd6d1798b4269821282491e8da21480a8f0f19d5ec8d9dc28e579b4ca",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "start/07_taka.mp3": {
+    "hash": "e60c47daebf0c6b04a66465dfcb94d8c016641de",
+    "who": "taka",
+    "text": "我想知道。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "f3df66fa5551820db8dfe392e78568fd89428f3d565b276281001814b666f9c2",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "start/choices.mp3": {
+    "hash": "37ee564beaf226d2a04e1422495c65654ab6e593",
+    "who": "narrator",
+    "text": "你选。游上去看看。继续清理珊瑚。或者，说说你的想法。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "03fab6c5e2636b687351ba1c34e342c6853b5127890bfeac0acbe82f7e5d16b6",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/01_narrator.mp3": {
+    "hash": "bc3bb5b4666636f110a1133eb10e265d7c4f4bbe",
+    "who": "narrator",
+    "text": "塔卡留下来清理珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d62c87b7a44c5ab5a63ef9552263cbf917d1b96da3ea3a24171ec1af883589f4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/02_narrator.mp3": {
+    "hash": "4d59c45400deecc496c352c5e326a18b1b5d29e5",
+    "who": "narrator",
+    "text": "夜里，它的灯一直亮着。它睡不着。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9ffc84e6335b1527705a01e9fa3dc4f342ef00fda02a3910b44b621325fc5065",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/03_narrator.mp3": {
+    "hash": "04b8d11e71bfca4262513785597c0b50b442db33",
+    "who": "narrator",
+    "text": "呼呼。声音还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c13daa3f94a9afd7e14438edc29e43e3cacad232535223552fbdf5f3a5c100e2",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "clean_branch/choices.mp3": {
+    "hash": "482b1384e42d194212ab9ff8df1e6d5c5705b394",
+    "who": "narrator",
+    "text": "闭上眼睛睡觉。或者，说说你的想法。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "8946097c8b9e736a8c7b5d65631ec21680440669a853dfbb13462941607b57f8",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/01_narrator.mp3": {
+    "hash": "f1fc6030b8dc403165e5ccba7c2d72bd54523fbf",
+    "who": "narrator",
+    "text": "塔卡睡着了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "ddd32f5ec4d5f73c1569b600d821d1ed44aa002e756b1edff3443c33916f3137",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/02_narrator.mp3": {
+    "hash": "d77d2dd1d539a15aadec2a861a30f827fbec7251",
+    "who": "narrator",
+    "text": "它梦到光。很亮。很亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0129f4590e61301394077a8138f57b3649ed2014ec7fd82db11238f566e3f279",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/03_narrator.mp3": {
+    "hash": "091a73d66535f27d99ff2c06c29e56503fbfece0",
+    "who": "narrator",
+    "text": "它梦到风。像海浪。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "b859a0a2d12e2e178ec458b2a5983affa44f81ba3f0eb98aae897daea2bf22ea",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/04_narrator.mp3": {
+    "hash": "bc3a9e47268938be94e853081368390636478d3f",
+    "who": "narrator",
+    "text": "它梦到珊瑚。很大。不发光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "49e21aca4f66d3db720706f781bca1d6eae3e5bed1e3ec79b2dfd209d1992edb",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/05_narrator.mp3": {
+    "hash": "13c62c17a80967bb46062e7a6d445bc4ed49213c",
+    "who": "narrator",
+    "text": "老机器推它",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e2b80c577d7ede1f67fd8a1cfa4d262c9c91680fa4270111b49064087d66b5d",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>推它。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/06_oldmachine.mp3": {
+    "hash": "bffd4936bf8486b0bfbbc11fa39d6c1ad9dabbc7",
+    "who": "oldmachine",
+    "text": "该工作了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longtian_v3",
+      "rate": 0.8,
+      "pitch": 0.92,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "94de9a162417e1798c83782ac9451fabe7312344788e536ee044074f8de69b38",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "dream/07_narrator.mp3": {
+    "hash": "c78b01291aa35effe4f40a5b0a9eb10035fb67e9",
+    "who": "narrator",
+    "text": "塔卡看着珊瑚。又看了看上面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9f77233c149128fd8bb88b61de38713ca361e972d80cb7d21d96aee879d6ce57",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "dream/choices.mp3": {
+    "hash": "7833cd20e7c6368bd4a57f3fcf2770a1898a29e8",
+    "who": "narrator",
+    "text": "上去看看。或者，说说你的想法。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9833e53e8e7c2203472c36dcaacd5765c654c7e05210dde3ff06fc1544d93400",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/01_narrator.mp3": {
+    "hash": "9410283639d63c01454832833ef92e977a85870a",
+    "who": "narrator",
+    "text": "塔卡浮出水面。没有水。很疼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0c8f3cd8c699db2a68d0242c8ff28914f21f8c0cd98f31337ea61c693b17ff0e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/02_narrator.mp3": {
+    "hash": "956fbe1b06e4f572804e47aa44649604e2fb056f",
+    "who": "narrator",
+    "text": "但它听到了。风声。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "98b4d3f68bed9aba9b4f2bd33fbcfd7e2c3c678af7723f4f9c143a42de600174",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/03_narrator.mp3": {
+    "hash": "8d04d4057fd3ddd0c27f567832e50a853ccf68c0",
+    "who": "narrator",
+    "text": "一只海鸥飞过来",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "bddcc337ab56157929a9f4624eaed7a2615b3f6823d9087ac6fd11474cd3f979",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/04_seagull.mp3": {
+    "hash": "6e057cf7f8b8a84abfc679304a98b4663fe9dfdb",
+    "who": "seagull",
+    "text": "你会掉下去。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanqin_v3",
+      "rate": 0.95,
+      "pitch": 1.04,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "bc94df30854c243007cff7f840d7858bc213d2ca0f7da70929b12c0fccc96a39",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/05_narrator.mp3": {
+    "hash": "61247f7ff7db5acdfd8083dd26079c4ee2fc0dc0",
+    "who": "narrator",
+    "text": "塔卡说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "bde34277af1fd457327217851b3e707139a20c28e3007fa8be6eed6ac731a4a5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/06_taka.mp3": {
+    "hash": "9d7d03315ae01eaa280d5032a61c7e33a2551fc5",
+    "who": "taka",
+    "text": "我在听。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "8a2d846bf33fb286cbff3befd7a3490beb4ab87d98a95b1bf0b36535fdcadd51",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/07_narrator.mp3": {
+    "hash": "dcaa0f83933580f2c5f71690ecece79c746b7da6",
+    "who": "narrator",
+    "text": "海鸥说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "45d73a16a68ca54d688d3b0ff9502ee2f9303937d1c7e335f4d83c9f0594e3b9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/08_seagull.mp3": {
+    "hash": "7fdba5eb82611e4d0c53401a2d4c9544dbb074ac",
+    "who": "seagull",
+    "text": "听什么？",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanqin_v3",
+      "rate": 0.95,
+      "pitch": 1.04,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "bc3f58b0ab6f9c559ef05257f3cf8bcd7b208d9d2f3999647f9a7d18af7cf429",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/09_narrator.mp3": {
+    "hash": "61247f7ff7db5acdfd8083dd26079c4ee2fc0dc0",
+    "who": "narrator",
+    "text": "塔卡说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "bde34277af1fd457327217851b3e707139a20c28e3007fa8be6eed6ac731a4a5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "surface/10_taka.mp3": {
+    "hash": "06d9216bfc920b6417ba26ed72c60d7ae05dc5b9",
+    "who": "taka",
+    "text": "我不知道。但我想听完。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "ad850852536317b9fcdcca5d127f1c1abc2fc00ad1f73ef7562709d304b02492",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "surface/choices.mp3": {
+    "hash": "9802405f192384696510916db9a288255f57b728",
+    "who": "narrator",
+    "text": "你选。问风声：你从哪里来？。只是听。或者，说说你的想法。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e523366ba39c524acb7d5184d444b984ce2bcd5b32fba278733ba767f1486081",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/01_narrator.mp3": {
+    "hash": "ec5e62fb89770c3a8921b9e9ebb4eb5dcf774e37",
+    "who": "narrator",
+    "text": "塔卡问",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "602304c23317eadb32420b45ae19af19e44428bcd9737e98468daadf11734f70",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/02_taka.mp3": {
+    "hash": "b0b720446bdd48fc798f89fe6fc94704bc19137d",
+    "who": "taka",
+    "text": "你从哪里来？",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "4db0f57268e33124e4f6f707ef92006f6f8c12ddd1a64792468de63c20e1a10b",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/03_narrator.mp3": {
+    "hash": "acabf4c97696fabb4129c7ec5d1fa2917357808b",
+    "who": "narrator",
+    "text": "海鸥回答",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "b0246e96ca0c0731f85aca597d603479b1f4e585a7ea191f4c5dca9c0d5daf63",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/04_seagull.mp3": {
+    "hash": "0d38c68c4518f887aaf7c9c0d9f5cddce2cd7c8e",
+    "who": "seagull",
+    "text": "我从有云的地方来。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanqin_v3",
+      "rate": 0.95,
+      "pitch": 1.04,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "e9a1c88a34e626340317118fe3f226574c474893dd4bc5ecff8ec99fe4d8e442",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/05_narrator.mp3": {
+    "hash": "ec5e62fb89770c3a8921b9e9ebb4eb5dcf774e37",
+    "who": "narrator",
+    "text": "塔卡问",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "602304c23317eadb32420b45ae19af19e44428bcd9737e98468daadf11734f70",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/06_taka.mp3": {
+    "hash": "06a301b0169c22baeabc7408b622a3aa908cabf1",
+    "who": "taka",
+    "text": "云是什么？",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "540a0176dfd095fe1660f9f96e3ada9abdd5bfcdaa30c5f8d9db9f14d3770c70",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/07_narrator.mp3": {
+    "hash": "dcaa0f83933580f2c5f71690ecece79c746b7da6",
+    "who": "narrator",
+    "text": "海鸥说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "45d73a16a68ca54d688d3b0ff9502ee2f9303937d1c7e335f4d83c9f0594e3b9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/08_seagull.mp3": {
+    "hash": "2194ac330707770a3025a31a13d8468097608382",
+    "who": "seagull",
+    "text": "云是天上的海，只是它抓不住。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanqin_v3",
+      "rate": 0.95,
+      "pitch": 1.04,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "1e3ca88c777e11ff0db8d018835796f3f1a6fd539c29a12c6d1328c157b239b2",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ask_wind/09_narrator.mp3": {
+    "hash": "185a2abaa3496ed060dd55a1e6b245b76a7deadd",
+    "who": "narrator",
+    "text": "太阳渐渐升起来了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "da609c0a80abf30c92a83d089f820f641a3fc63c297f6b9c48af41697dfe03af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ask_wind/choices.mp3": {
+    "hash": "677b2a5916efb60eeb2ffc9967ec5b2f2a3e80e5",
+    "who": "narrator",
+    "text": "继续。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "1f522f1e787f7bd4489a9e47c592fce1619c8b1eca93a4eae98fdcfec24da379",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/01_narrator.mp3": {
+    "hash": "83a47113b38c6bb1566137489a8e3e7a846bcfeb",
+    "who": "narrator",
+    "text": "塔卡没有说话。它的灯光慢慢变亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "eca16e6f32d5ebfea4e5e8f3a9931db1a0d9faa8f2a988bba6e4e6734e05f53c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/02_narrator.mp3": {
+    "hash": "fb66ed8765b49bccba16816ae0e93f30f9d54bdc",
+    "who": "narrator",
+    "text": "风声变得很清晰。呼呼。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "98ab80975bd575ffafb9ca975e06ba5696614aee149633ed6380b33ae4a059c9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/03_narrator.mp3": {
+    "hash": "afb18ca58a160e8badc2effd54d681a08c96b3ce",
+    "who": "narrator",
+    "text": "没有问题。只有风。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e79aaac38b17b8e8ed09c03090bac643b2bbe3c8cafa8e72d196d5db1a9aae32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "just_listen/choices.mp3": {
+    "hash": "6ce6e967e9d0bc64db8ac6aba6cc4337ac50e47b",
+    "who": "narrator",
+    "text": "睁开眼睛，太阳升起来了",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "489544573d8b919eb62024476610e26f0347db1b231d098fd551535d091b378a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/01_narrator.mp3": {
+    "hash": "255c908cdce81bfc8817c16b962dea57fa840b3a",
+    "who": "narrator",
+    "text": "太阳出来了。塔卡的电量不多了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a171055fc10f0435682b5f89d34b54fde80d69c6bd5725a2f12e43d94367fc30",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/02_narrator.mp3": {
+    "hash": "dd0291d6f8a193f1c91a009c5f0c92ea5efb19f6",
+    "who": "narrator",
+    "text": "老机器的信号很弱",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "27dd339648bdef158f02ffbb9d15a8aece3ab1935f7faccde0581325273ff592",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>的信号很弱。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/03_oldmachine.mp3": {
+    "hash": "d1f05223a7af034687539f4f56380b48a1f5c79f",
+    "who": "oldmachine",
+    "text": "回来。现在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longtian_v3",
+      "rate": 0.8,
+      "pitch": 0.92,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "384b86eaaee851e9e2c5a5fa494fcea7f2311372aa6276d1369b292a44978ff0",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "climax/04_narrator.mp3": {
+    "hash": "c0439ae03e1732bce36beff9247293231653ce3a",
+    "who": "narrator",
+    "text": "塔卡看着海面。风声还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f7311e2bb6f201a4b7f2f6be4038e79393193fb7726c046c0841358ad9ee8a79",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/05_narrator.mp3": {
+    "hash": "dcaa0f83933580f2c5f71690ecece79c746b7da6",
+    "who": "narrator",
+    "text": "海鸥说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "45d73a16a68ca54d688d3b0ff9502ee2f9303937d1c7e335f4d83c9f0594e3b9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/06_seagull.mp3": {
+    "hash": "8d3a4b54abf2057fa29439defb279626358e45da",
+    "who": "seagull",
+    "text": "你选。我不帮你选。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longanqin_v3",
+      "rate": 0.95,
+      "pitch": 1.04,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "3da9eef2b13fb4a6bc8d10a5aba43c62980af88ac7ac655bb6c81970eebe6ebf",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "climax/07_narrator.mp3": {
+    "hash": "100db13f46d76a805e730e8fb65c50ea06ecad1d",
+    "who": "narrator",
+    "text": "塔卡的灯闪了三次。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d2ebb6d43ecf28d4c54e98e35f02bef4270645441acd71389da4d2bf2f1b5aa1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "climax/choices.mp3": {
+    "hash": "271033646bd3b359fcc6e9002590b789e4d37a35",
+    "who": "narrator",
+    "text": "你选。回海底充电。再听一分钟。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0c250fca2b953ca348e1e3664ec55fa180d96e037a933afacaaa0d2e92a11aac",
+    "selection": "ch01-demo-prefix-cleanup-20261117",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/01_narrator.mp3": {
+    "hash": "983b3988cc5c5e9a04176898a78db20f70a66b44",
+    "who": "narrator",
+    "text": "塔卡沉入海底。它接上了充电线。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "eadf5e79e0761e2c6e913c1a0a79919e88e576d6d6f3ae01cdc22bc0580a1bd9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/02_narrator.mp3": {
+    "hash": "224787821cb932e90cadf0a38ccb254c73965555",
+    "who": "narrator",
+    "text": "它把风声录进了记忆库。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e1546e26abbf06da7a0768a52a069a710650e65ac3af87d94d95c092065d41c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/03_narrator.mp3": {
+    "hash": "d1273fa9735fdf8de3ba2ddc4491b5f8340677d7",
+    "who": "narrator",
+    "text": "第二天，它带着满电回来，放给老机器听。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9425882b9c6e7a7aa8b5f2fb24680e69e6f9be719a70f411fac430113853ed36",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/04_narrator.mp3": {
+    "hash": "1ef7edbffd1f47602679ed0d5986c07f80a173c6",
+    "who": "narrator",
+    "text": "老机器的灯第一次闪了",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f94268521d71a848e27e0d81f28ff0468f2a87c9e050f3d8b433e9ce7046c04b",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_a/05_oldmachine.mp3": {
+    "hash": "d936b510f9f15368d612887462476c1b0d47542e",
+    "who": "oldmachine",
+    "text": "原来是这样。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "longtian_v3",
+      "rate": 0.8,
+      "pitch": 0.92,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "e82e87894d9f1d366cac5fbeb277ba78edb7140608c98555ad372aaa429a92d4",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ending_a/choices.mp3": {
+    "hash": "cd9cd8e09bf83745e16c5d86ce8f50ca999e5291",
+    "who": "narrator",
+    "text": "重新开始故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0602aaa6f6f741f96245a7f1846951f04ec522f803d3a1fe101aab3c8bec3540",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/01_narrator.mp3": {
+    "hash": "710d85e0f7e1061f29b9ccad96dcf4637629a08c",
+    "who": "narrator",
+    "text": "塔卡没有动。一分钟。两分钟。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a9eabe55026e06d30782b63cdeeae0c8d26521a4f03610a84fa2cac14adb8f8e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/02_narrator.mp3": {
+    "hash": "9b25cfe4d9bb34ddc49369e1add56554f23aa333",
+    "who": "narrator",
+    "text": "它听到了完整的一首歌。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "044463586dfc3b452939c0584d337e76610bc8c04863306559f593a9361f6453",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/03_narrator.mp3": {
+    "hash": "9147572d08a06acb9ce8d6ee098731d208fff6dd",
+    "who": "narrator",
+    "text": "咔哒。塔卡关机了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "6384f29baba7dc7f930f761f15ebaeccafbfa763758ffd16c65a7f3aa67a17e0",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/04_narrator.mp3": {
+    "hash": "74e529c8823d3b4bf927a1e684c9d3fb6a0ee139",
+    "who": "narrator",
+    "text": "海鸥用巨大的翅膀，一点点把它推回了海面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "fb9f8c6ec02af3b41e31f90682d8714221fb6b7593e1c14cde4a255c6a86d134",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/05_narrator.mp3": {
+    "hash": "0b6804c7a9d55602d374f5c8986dcaa444a21f5f",
+    "who": "narrator",
+    "text": "它在日落时醒来。电池 0%。但记忆里有完整的风声。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "1e580a55b25f1a98fb6c54b5f9ae4e62638ac5e0065f8df0df3673c4f2686c65",
+    "selection": "wind-pronunciation-repair-20261117",
+    "synthesis_override": {
+      "method": "ssml_phoneme_boundary",
+      "tts_input": [
+        "<speak>它在日落时醒来。电池 0%。但记忆里有<break time=\"80ms\"/><phoneme alphabet=\"py\" ph=\"wan2 zheng3\">完整</phoneme>的风声。</speak>"
+      ],
+      "reason": "User reported unclear 完整; explicit wan2 zheng3 and 80ms boundary; offline ASR checked, human listening pending."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/06_narrator.mp3": {
+    "hash": "61247f7ff7db5acdfd8083dd26079c4ee2fc0dc0",
+    "who": "narrator",
+    "text": "塔卡说",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "bde34277af1fd457327217851b3e707139a20c28e3007fa8be6eed6ac731a4a5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/07_taka.mp3": {
+    "hash": "4cea2b9bd72dea184ade30619a105fd533436d41",
+    "who": "taka",
+    "text": "值了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "6201f86abbef8e581af37c34bb6c4cd6e898f6d73697b9662986e82c106c5306",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "ending_b/08_narrator.mp3": {
+    "hash": "ade2243960bed01e111c77435659702f7e5f2068",
+    "who": "narrator",
+    "text": "它身边坐着海鸥。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "76c9967d5a6287f03905ed8071338d15a23b723870bbaf290ebab800be910943",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "ending_b/choices.mp3": {
+    "hash": "cd9cd8e09bf83745e16c5d86ce8f50ca999e5291",
+    "who": "narrator",
+    "text": "重新开始故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0602aaa6f6f741f96245a7f1846951f04ec522f803d3a1fe101aab3c8bec3540",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/coral.science.mp3": {
+    "hash": "9660fbccb27cbda3c5429130170ba08657f9fc89",
+    "who": "narrator",
+    "text": "珊瑚看起来像石头，其实是一大群小动物。每只小动物叫珊瑚虫，只有小芝麻那么大。珊瑚虫一代一代住在一起，盖出硬硬的房子。珊瑚礁是好多好多海洋动物的家。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e93e237fa76d1b3f778519739a458b56bf786c3a0b7f64993e3719efdb4264ac",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/coral.taka.mp3": {
+    "hash": "cb1089efe53b2150206561743c7bfcb7a4f6ea52",
+    "who": "taka",
+    "text": "珊瑚不是石头。是很多小虫子盖的房子。 我每天打扫的，就是它们的家。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "63f86ac5ebc567e508b6c26cd202b20dda129ba1b0cc68c66319fe808881cccc",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "codex/seagull.science.mp3": {
+    "hash": "bf4c128c98887115bfafa90c993cd1ec5ded5a5e",
+    "who": "narrator",
+    "text": "海鸥是一种喜欢住在海边的鸟。它有一双大翅膀，可以迎着风飞很久。海鸥不挑食，鱼、小虾、贝壳，它都吃。它的叫声很响，「啊——啊——」，像在打招呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d4a097cda4979aeb9e99e7c54035f5d63bdf2dca9f80aac003e06ea9c1e1e1bc",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/seagull.taka.mp3": {
+    "hash": "dbf5f025bee36ea4e7308103b1180cb7fb545d9c",
+    "who": "taka",
+    "text": "海鸥有翅膀。我没有。 但我有螺旋桨。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "model": "cosyvoice-v3-flash",
+      "voice": "cosyvoice-v3-flash-takademo-7523866e5c62401e8c4fed32f95c18cd",
+      "rate": 1.0,
+      "pitch": 1.03,
+      "fx": null,
+      "fx_ar": "24000",
+      "loudnorm": "loudnorm=I=-18:TP=-2:LRA=7"
+    },
+    "audio_sha256": "6806dadb284dbd6c322c873571d3505564da003692cf9fea317cf93d651404c7",
+    "synthesis_override": null,
+    "hash_schema": "provider-aware-aliyun-import-v1"
+  },
+  "vertical/prologue/p001-01-narrator.mp3": {
+    "hash": "2e48993b0374b39edc5fe1f787f661f4437e7a41",
+    "who": "narrator",
+    "text": "这是塔卡。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "8fc0dd6db32d39d008da06086d4711d484e992c904885bed7444fc6006c1265c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/prologue/p001-01-narrator.mp3": {
+    "hash": "2e48993b0374b39edc5fe1f787f661f4437e7a41",
+    "who": "narrator",
+    "text": "这是塔卡。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "8fc0dd6db32d39d008da06086d4711d484e992c904885bed7444fc6006c1265c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/prologue/p002-01-narrator.mp3": {
+    "hash": "6b7a3438d550a9c5e441d5712b422a020a788ff5",
+    "who": "narrator",
+    "text": "它住在海底。每天清理珊瑚，听老机器讲故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7ad9e56da7180e4a8f1af6131a0ffcd80979801463a5b8bb21db04d3c40e7355",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/prologue/p002-01-narrator.mp3": {
+    "hash": "0b2a7f6a0f2cee4d3fab03d5815930cef79295d2",
+    "who": "narrator",
+    "text": "它住在海底。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a9c2f5a102275fd92c82a495f510df11a7116a1f3d4409dd3378085116882b77",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/prologue/p003-01-narrator.mp3": {
+    "hash": "f5d9e79a61697df54a5614256a4a2fad5bb4ff8a",
+    "who": "narrator",
+    "text": "每天清理珊瑚，听老机器讲故事。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e39225b5f71598a709543bafd2963ee8561e27f174226b1875e22c060f6a4e9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/prologue/p004-01-narrator.mp3": {
+    "hash": "537394836c151f6026d190d590cfac6e4f74098d",
+    "who": "narrator",
+    "text": "塔卡是一只旧铁皮机器人，话少。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e3924fcf788f387ec570778ab83d83f5969109f2fafe051e77bf6d5988e3316",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/prologue/p004-01-narrator.mp3": {
+    "hash": "537394836c151f6026d190d590cfac6e4f74098d",
+    "who": "narrator",
+    "text": "塔卡是一只旧铁皮机器人，话少。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e3924fcf788f387ec570778ab83d83f5969109f2fafe051e77bf6d5988e3316",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/prologue/p005-01-narrator.mp3": {
+    "hash": "c0fe885b2c0cda486468f6b7ee6a4f877e1fa6f6",
+    "who": "narrator",
+    "text": "今天，它第一次想去海面上看看。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c05736672c0158af9a58bb937e1a9613a1d3e0ddb12d8475507adb1c5a0ebce1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/prologue/p005-01-narrator.mp3": {
+    "hash": "c0fe885b2c0cda486468f6b7ee6a4f877e1fa6f6",
+    "who": "narrator",
+    "text": "今天，它第一次想去海面上看看。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c05736672c0158af9a58bb937e1a9613a1d3e0ddb12d8475507adb1c5a0ebce1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/start/p001-01-narrator.mp3": {
+    "hash": "a2bb995152a78e43abf4857bd195a942d7405863",
+    "who": "narrator",
+    "text": "海底很亮。有很多光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0c3c59dc6cf64f92b6da2ca276a12b26d4a2e2ced4a839dcc7574b5146cfd4e9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p001-01-narrator.mp3": {
+    "hash": "6f68abca8018fa1ca08d604fbc22c251389e2fac",
+    "who": "narrator",
+    "text": "海底很亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9fa4346be7264c5695a7603415cf8c89c1fb4d25e3f9ffc5800499ef1f890622",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p002-01-narrator.mp3": {
+    "hash": "baa287294acf7259bc703c80f55bd2eb4dc86205",
+    "who": "narrator",
+    "text": "有很多光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "07cf621413a85eae297f87d891564693b64d50f4eae50d87139a033ba35aba31",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/start/p003-01-narrator.mp3": {
+    "hash": "696d0b51058df9a34e43bd00a2220d824171830e",
+    "who": "narrator",
+    "text": "塔卡每天清理珊瑚。光在动。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c947442331c2bc91005d000343096a157ad2c2fd54fac5429001c6260c49f2fb",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p003-01-narrator.mp3": {
+    "hash": "baefcbf5d34e1a4ffd86b9cc99aaa4ba9fa09f96",
+    "who": "narrator",
+    "text": "塔卡每天清理珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "58fef1ae8375956ecb6ebc1828656197f3f8cedc4b59d3068c6131aba9e72069",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p004-01-narrator.mp3": {
+    "hash": "2b379b49cf26e2b495044daa16804810bca43097",
+    "who": "narrator",
+    "text": "光在动。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f47aa8afb0271fc955604f1a10e3623c8be553563d4002af0f9f9ae420b4affa",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/start/p005-01-narrator.mp3": {
+    "hash": "0a96622020fed56fad731bab5737be2f57b12733",
+    "who": "narrator",
+    "text": "它听到声音。呼呼。从上面来。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7505b664523f3c2106014619dc1e6c30d403ca869698ca0a51d6c20ef9ac7c78",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p005-01-narrator.mp3": {
+    "hash": "cd3d5891400feab89968532b9d46f34f14e4864f",
+    "who": "narrator",
+    "text": "它听到声音。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d4812269939b7fb45143c0187ab87a1ecc568f8647ef9c70714b6dcd91f00eb5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p006-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p007-01-narrator.mp3": {
+    "hash": "75f880c889ea0e5d33c336faf37683b76f22388f",
+    "who": "narrator",
+    "text": "，从上面来。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "efae54133282001cfd0cc259e61fc102522c31941280899d30c190390dc90b2e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/start/p008-01-narrator.mp3": {
+    "hash": "fd8cca29308004ab19230cdafab1001abf1f01bc",
+    "who": "narrator",
+    "text": "老机器说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "990f84e980675583f87475c1c43576e35d683d1eeab716ca57f074b3765afb1e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p008-01-narrator.mp3": {
+    "hash": "fd8cca29308004ab19230cdafab1001abf1f01bc",
+    "who": "narrator",
+    "text": "老机器说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "990f84e980675583f87475c1c43576e35d683d1eeab716ca57f074b3765afb1e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/start/p010-01-narrator.mp3": {
+    "hash": "be91450b4eff2dca0cec616be372781b9aa977e3",
+    "who": "narrator",
+    "text": "塔卡的灯闪了一下：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5b342cfa0083d2f6bebc1001ec94111b38b8125549d403e1293c85ff04a794fc",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/start/p010-01-narrator.mp3": {
+    "hash": "be91450b4eff2dca0cec616be372781b9aa977e3",
+    "who": "narrator",
+    "text": "塔卡的灯闪了一下：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5b342cfa0083d2f6bebc1001ec94111b38b8125549d403e1293c85ff04a794fc",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/clean_branch/p001-01-narrator.mp3": {
+    "hash": "bc3bb5b4666636f110a1133eb10e265d7c4f4bbe",
+    "who": "narrator",
+    "text": "塔卡留下来清理珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d62c87b7a44c5ab5a63ef9552263cbf917d1b96da3ea3a24171ec1af883589f4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/clean_branch/p001-01-narrator.mp3": {
+    "hash": "bc3bb5b4666636f110a1133eb10e265d7c4f4bbe",
+    "who": "narrator",
+    "text": "塔卡留下来清理珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d62c87b7a44c5ab5a63ef9552263cbf917d1b96da3ea3a24171ec1af883589f4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/clean_branch/p002-01-narrator.mp3": {
+    "hash": "4d59c45400deecc496c352c5e326a18b1b5d29e5",
+    "who": "narrator",
+    "text": "夜里，它的灯一直亮着。它睡不着。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9ffc84e6335b1527705a01e9fa3dc4f342ef00fda02a3910b44b621325fc5065",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/clean_branch/p002-01-narrator.mp3": {
+    "hash": "3c3baf4e2b35be6bc80b518a3264d8e7b5aaa0b5",
+    "who": "narrator",
+    "text": "夜里，它的灯一直亮着。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "17cd97e51ecb4a8ef174ba6211e9934aa19e051c1d7c4ac89c18fca350600398",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/clean_branch/p003-01-narrator.mp3": {
+    "hash": "4cdea13fa7c4f71a80b71ef9db9541fb210342f9",
+    "who": "narrator",
+    "text": "它睡不着。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "355c1bdc0341d75a7a540e3b829b282984f72e37396078dfe506455695e82d5a",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/clean_branch/p004-01-narrator.mp3": {
+    "hash": "04b8d11e71bfca4262513785597c0b50b442db33",
+    "who": "narrator",
+    "text": "呼呼。声音还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c13daa3f94a9afd7e14438edc29e43e3cacad232535223552fbdf5f3a5c100e2",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/clean_branch/p004-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/clean_branch/p005-01-narrator.mp3": {
+    "hash": "58d823e79f8412f3bc6a967129b0c251e6f89ac6",
+    "who": "narrator",
+    "text": "，声音还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e94bd130b94f53eaa3d3c7162439d0da076c631e01a97b9ea583b4adf722bd2d",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p001-01-narrator.mp3": {
+    "hash": "f1fc6030b8dc403165e5ccba7c2d72bd54523fbf",
+    "who": "narrator",
+    "text": "塔卡睡着了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "ddd32f5ec4d5f73c1569b600d821d1ed44aa002e756b1edff3443c33916f3137",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p001-01-narrator.mp3": {
+    "hash": "f1fc6030b8dc403165e5ccba7c2d72bd54523fbf",
+    "who": "narrator",
+    "text": "塔卡睡着了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "ddd32f5ec4d5f73c1569b600d821d1ed44aa002e756b1edff3443c33916f3137",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p002-01-narrator.mp3": {
+    "hash": "d77d2dd1d539a15aadec2a861a30f827fbec7251",
+    "who": "narrator",
+    "text": "它梦到光。很亮。很亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0129f4590e61301394077a8138f57b3649ed2014ec7fd82db11238f566e3f279",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p002-01-narrator.mp3": {
+    "hash": "bd72e30b8dcac4c470aba0b23d10ad1ccd53352d",
+    "who": "narrator",
+    "text": "它梦到光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "fd09df8c47f1826762ad19d2e760d2b0036d9dd094b487517e90e2ce56f19854",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p003-01-narrator.mp3": {
+    "hash": "2aff397579a37286cb9ab4e69588fa47797730d2",
+    "who": "narrator",
+    "text": "很亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9bc639cda1d9498a85c2aab4b615af0a7221afecdfaf0bfdc52bed3f1943df28",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p004-01-narrator.mp3": {
+    "hash": "2aff397579a37286cb9ab4e69588fa47797730d2",
+    "who": "narrator",
+    "text": "很亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9bc639cda1d9498a85c2aab4b615af0a7221afecdfaf0bfdc52bed3f1943df28",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p005-01-narrator.mp3": {
+    "hash": "091a73d66535f27d99ff2c06c29e56503fbfece0",
+    "who": "narrator",
+    "text": "它梦到风。像海浪。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "b859a0a2d12e2e178ec458b2a5983affa44f81ba3f0eb98aae897daea2bf22ea",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p005-01-narrator.mp3": {
+    "hash": "64c9a8f9ff07792d8898dce66c3fd6778046f9eb",
+    "who": "narrator",
+    "text": "它梦到风。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "03f4aa569e68abce54859a9a1b27fded99259d13c7ffed2d6280b04e43e469e6",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p006-01-narrator.mp3": {
+    "hash": "3a6000894ea52d897fb600295012417ade7c14f5",
+    "who": "narrator",
+    "text": "像海浪。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d71ecb0a9e064edb49d563d927dd3ef3b442717430f5d45c131b44aa75bcc536",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p007-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p008-01-narrator.mp3": {
+    "hash": "bc3a9e47268938be94e853081368390636478d3f",
+    "who": "narrator",
+    "text": "它梦到珊瑚。很大。不发光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "49e21aca4f66d3db720706f781bca1d6eae3e5bed1e3ec79b2dfd209d1992edb",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p008-01-narrator.mp3": {
+    "hash": "ce4a624c889e64c8d3e1764cf2dafa0a443aad14",
+    "who": "narrator",
+    "text": "它梦到珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5f98569828cea8b94163cb3a43b1c04fec895a42bc642d899412c294210706cc",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p009-01-narrator.mp3": {
+    "hash": "538d798276c8769f24f93f926aede4dfb7d66d69",
+    "who": "narrator",
+    "text": "很大。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "818e86aa34a5eb609f84736d4e715792fda8be733b4f14aecf4d95e87ec81346",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p010-01-narrator.mp3": {
+    "hash": "361fb4dbfc3c76a138d601221e96da45691c3ee6",
+    "who": "narrator",
+    "text": "不发光。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "b4964743e2864f6cabcf77400d71af9f6e2cd389568e3a66e189bbb4c1c55195",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p011-01-narrator.mp3": {
+    "hash": "7a76d9257b231cc30c8e9159279c3512106b6552",
+    "who": "narrator",
+    "text": "老机器推它：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e2b80c577d7ede1f67fd8a1cfa4d262c9c91680fa4270111b49064087d66b5d",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>推它。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p011-01-narrator.mp3": {
+    "hash": "7a76d9257b231cc30c8e9159279c3512106b6552",
+    "who": "narrator",
+    "text": "老机器推它：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e2b80c577d7ede1f67fd8a1cfa4d262c9c91680fa4270111b49064087d66b5d",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>推它。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/dream/p012-01-narrator.mp3": {
+    "hash": "c78b01291aa35effe4f40a5b0a9eb10035fb67e9",
+    "who": "narrator",
+    "text": "塔卡看着珊瑚。又看了看上面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9f77233c149128fd8bb88b61de38713ca361e972d80cb7d21d96aee879d6ce57",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p012-01-narrator.mp3": {
+    "hash": "333a6ebe2b7cd0d4f1a0d4dcd4a783669940e813",
+    "who": "narrator",
+    "text": "塔卡看着珊瑚。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "962fd510aac51865e1876c9e7e20a1b416a7d3a144a0ae09a3671012d971a27f",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/dream/p013-01-narrator.mp3": {
+    "hash": "deee994ae6cd7b0e370b835e1416343f5e5b9c0c",
+    "who": "narrator",
+    "text": "又看了看上面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0773e24d45dbab274c2d48d8609a51471d1217d4f5f13fee21776f8fe15d1873",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p001-01-narrator.mp3": {
+    "hash": "9410283639d63c01454832833ef92e977a85870a",
+    "who": "narrator",
+    "text": "塔卡浮出水面。没有水。很疼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "0c8f3cd8c699db2a68d0242c8ff28914f21f8c0cd98f31337ea61c693b17ff0e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p001-01-narrator.mp3": {
+    "hash": "d4d7e22983639057eb7a81d6c05c99e67112f440",
+    "who": "narrator",
+    "text": "塔卡浮出水面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "ec1d9247cad7893e230f96c2aae35788b07a56e2fb9f18cb3bd0a676f7186ca1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p002-01-narrator.mp3": {
+    "hash": "366b23272a8607089b9937fb6431536c43de9be6",
+    "who": "narrator",
+    "text": "没有水。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c8951cc696c0757f47f383ab6663af0b9635d178035318e2091ea6e26195f51d",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p003-01-narrator.mp3": {
+    "hash": "1727b2b497fa78d69c6be02f49717bdf2fa9c68c",
+    "who": "narrator",
+    "text": "很疼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a643711d5b6099459b299b68492968be390b48896200b34e3c64f52d6eb28d3c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p004-01-narrator.mp3": {
+    "hash": "956fbe1b06e4f572804e47aa44649604e2fb056f",
+    "who": "narrator",
+    "text": "但它听到了。风声。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "98b4d3f68bed9aba9b4f2bd33fbcfd7e2c3c678af7723f4f9c143a42de600174",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p004-01-narrator.mp3": {
+    "hash": "440414da2d5b1bde3a7d3befe925648d4dc72a2b",
+    "who": "narrator",
+    "text": "但它听到了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "572ab9e894b2f6cc45f82631d7654c88bc6dd835f16388318721ec45004335c4",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p005-01-narrator.mp3": {
+    "hash": "d691a58b6fa7feeb71eb123e8cea54ee325dba1e",
+    "who": "narrator",
+    "text": "风声。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "240570223619f8c9086b36c300a8aa190c0ad61fc0ed732a06a5d5940a776ad8",
+    "selection": "wind-phoneme-fix-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"feng1 sheng1\">风声</phoneme>。</speak>"
+      ],
+      "reason": "Standalone two-character narration ran for 35.232 seconds; explicit pronunciation yields 0.984 seconds."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p006-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p007-01-narrator.mp3": {
+    "hash": "7bd0502010c52b0daef327b65de1cc4f710b9742",
+    "who": "narrator",
+    "text": "一只海鸥飞过来：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "58c874f2e0a65a41582b1c00090f1d4847be0b9d16739b62a9e983b5fec6497e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p007-01-narrator.mp3": {
+    "hash": "7bd0502010c52b0daef327b65de1cc4f710b9742",
+    "who": "narrator",
+    "text": "一只海鸥飞过来：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "58c874f2e0a65a41582b1c00090f1d4847be0b9d16739b62a9e983b5fec6497e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p008-01-narrator.mp3": {
+    "hash": "ba2282aaa04c86140f6b792384a5ddd567f20bf6",
+    "who": "narrator",
+    "text": "塔卡：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d263fae900500651b5a3b3b162776ad4e68b9529f6bfba772577cbe2815ca958",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p008-01-narrator.mp3": {
+    "hash": "ba2282aaa04c86140f6b792384a5ddd567f20bf6",
+    "who": "narrator",
+    "text": "塔卡：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d263fae900500651b5a3b3b162776ad4e68b9529f6bfba772577cbe2815ca958",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p009-01-narrator.mp3": {
+    "hash": "fc79c3f6df250efa42bed343e4e5898c1662a807",
+    "who": "narrator",
+    "text": "海鸥：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "6c2b9849570eb52b504c1c552e9a2c7868eb57be88a8203de75e2389059f7cad",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p009-01-narrator.mp3": {
+    "hash": "fc79c3f6df250efa42bed343e4e5898c1662a807",
+    "who": "narrator",
+    "text": "海鸥：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "6c2b9849570eb52b504c1c552e9a2c7868eb57be88a8203de75e2389059f7cad",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/surface/p010-01-narrator.mp3": {
+    "hash": "ba2282aaa04c86140f6b792384a5ddd567f20bf6",
+    "who": "narrator",
+    "text": "塔卡：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d263fae900500651b5a3b3b162776ad4e68b9529f6bfba772577cbe2815ca958",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/surface/p010-01-narrator.mp3": {
+    "hash": "ba2282aaa04c86140f6b792384a5ddd567f20bf6",
+    "who": "narrator",
+    "text": "塔卡：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d263fae900500651b5a3b3b162776ad4e68b9529f6bfba772577cbe2815ca958",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ask_wind/p001-01-narrator.mp3": {
+    "hash": "b36902a3853e27be17711bf78b44210764e5e09d",
+    "who": "narrator",
+    "text": "塔卡问：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "cbb954eb9fcabc1692b295cae01b09038f45d4b269f67eb5bad8b346f2b220af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ask_wind/p001-01-narrator.mp3": {
+    "hash": "b36902a3853e27be17711bf78b44210764e5e09d",
+    "who": "narrator",
+    "text": "塔卡问：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "cbb954eb9fcabc1692b295cae01b09038f45d4b269f67eb5bad8b346f2b220af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ask_wind/p002-01-narrator.mp3": {
+    "hash": "1a47dc6c8a3e86c4dcdaa57f4949ef212cdb1e4b",
+    "who": "narrator",
+    "text": "海鸥回答：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "70c294ae82d0ca13f5b0543356d7e2aa7ce3de6bdc1cb0d38e7ca4d2b08918f5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ask_wind/p002-01-narrator.mp3": {
+    "hash": "1a47dc6c8a3e86c4dcdaa57f4949ef212cdb1e4b",
+    "who": "narrator",
+    "text": "海鸥回答：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "70c294ae82d0ca13f5b0543356d7e2aa7ce3de6bdc1cb0d38e7ca4d2b08918f5",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ask_wind/p003-01-narrator.mp3": {
+    "hash": "b36902a3853e27be17711bf78b44210764e5e09d",
+    "who": "narrator",
+    "text": "塔卡问：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "cbb954eb9fcabc1692b295cae01b09038f45d4b269f67eb5bad8b346f2b220af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ask_wind/p003-01-narrator.mp3": {
+    "hash": "b36902a3853e27be17711bf78b44210764e5e09d",
+    "who": "narrator",
+    "text": "塔卡问：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "cbb954eb9fcabc1692b295cae01b09038f45d4b269f67eb5bad8b346f2b220af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ask_wind/p004-01-narrator.mp3": {
+    "hash": "b6066ef2327f1a58b676675092cf0bf3a0cae719",
+    "who": "narrator",
+    "text": "海鸥说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e5aff692dbccfdb510420cd00ca574630f50d3f9ec7bef0f77717e435361b32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ask_wind/p004-01-narrator.mp3": {
+    "hash": "b6066ef2327f1a58b676675092cf0bf3a0cae719",
+    "who": "narrator",
+    "text": "海鸥说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e5aff692dbccfdb510420cd00ca574630f50d3f9ec7bef0f77717e435361b32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ask_wind/p005-01-narrator.mp3": {
+    "hash": "185a2abaa3496ed060dd55a1e6b245b76a7deadd",
+    "who": "narrator",
+    "text": "太阳渐渐升起来了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "da609c0a80abf30c92a83d089f820f641a3fc63c297f6b9c48af41697dfe03af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ask_wind/p005-01-narrator.mp3": {
+    "hash": "185a2abaa3496ed060dd55a1e6b245b76a7deadd",
+    "who": "narrator",
+    "text": "太阳渐渐升起来了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "da609c0a80abf30c92a83d089f820f641a3fc63c297f6b9c48af41697dfe03af",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/just_listen/p001-01-narrator.mp3": {
+    "hash": "83a47113b38c6bb1566137489a8e3e7a846bcfeb",
+    "who": "narrator",
+    "text": "塔卡没有说话。它的灯光慢慢变亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "eca16e6f32d5ebfea4e5e8f3a9931db1a0d9faa8f2a988bba6e4e6734e05f53c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p001-01-narrator.mp3": {
+    "hash": "78f1977a003742afa8de3a0a77049cbfbad01be5",
+    "who": "narrator",
+    "text": "塔卡没有说话。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "68bf2499ef338b153a8e8d66c93f916911b19ebac0da668eb31dcaf420ba2493",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p002-01-narrator.mp3": {
+    "hash": "07fef49d9273a1c1de6ccc05a0e7164721af18a3",
+    "who": "narrator",
+    "text": "它的灯光慢慢变亮。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "35926abca321e2eedba266e6f52a8f286cf9bc3691f68acdce24564059e32ed7",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/just_listen/p003-01-narrator.mp3": {
+    "hash": "fb66ed8765b49bccba16816ae0e93f30f9d54bdc",
+    "who": "narrator",
+    "text": "风声变得很清晰。呼呼。呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "98ab80975bd575ffafb9ca975e06ba5696614aee149633ed6380b33ae4a059c9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p003-01-narrator.mp3": {
+    "hash": "9ed17ffcc7e3e830c4217ac28e39a5bf94324aac",
+    "who": "narrator",
+    "text": "风声变得很清晰。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "3eb219bd8223a1b8b4589d53a09794ca111bc853aa18ce345445cfad63419a38",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p004-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p005-01-narrator.mp3": {
+    "hash": "ff65d941a0fd64e17c0b6a44b64c859566f8a02f",
+    "who": "narrator",
+    "text": "呼呼。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7c0901c65d9fd456902075fbf3f8ecd97db287481cb430a02b2a4d6a77b0862c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/just_listen/p006-01-narrator.mp3": {
+    "hash": "afb18ca58a160e8badc2effd54d681a08c96b3ce",
+    "who": "narrator",
+    "text": "没有问题。只有风。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e79aaac38b17b8e8ed09c03090bac643b2bbe3c8cafa8e72d196d5db1a9aae32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p006-01-narrator.mp3": {
+    "hash": "6209f6d22d88307c36aecef8fb6d4c28d4c37421",
+    "who": "narrator",
+    "text": "没有问题。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "3a373ff663c78acdf347c862e59c0aa18376e7cb7d4e36eff4092f5fbb98ea31",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/just_listen/p007-01-narrator.mp3": {
+    "hash": "fa724c63acb8e8892c3cdb8d1c3051c160958899",
+    "who": "narrator",
+    "text": "只有风。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "56ff3ef76df47a22bc66151c5fd4982f04e18443eefed98960cdec96ed867050",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/climax/p001-01-narrator.mp3": {
+    "hash": "255c908cdce81bfc8817c16b962dea57fa840b3a",
+    "who": "narrator",
+    "text": "太阳出来了。塔卡的电量不多了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a171055fc10f0435682b5f89d34b54fde80d69c6bd5725a2f12e43d94367fc30",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p001-01-narrator.mp3": {
+    "hash": "c4ea258a281c27030f4d46717f97c5e77a3eb7c5",
+    "who": "narrator",
+    "text": "太阳出来了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e8add4fc696049db288d34b70e8471260b56d11796f2c3ecf1970e575984d46c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p002-01-narrator.mp3": {
+    "hash": "7bd4d729493fa5bd27a412220caa10f1fe549976",
+    "who": "narrator",
+    "text": "塔卡的电量不多了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5a5f3c7ced393480e03e42c1b87b24d3c838a717433963af1f1ac51866c20981",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/climax/p003-01-narrator.mp3": {
+    "hash": "cd2a031aa95dd694923323be98511f7955ff1f6e",
+    "who": "narrator",
+    "text": "老机器的信号很弱……",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "27dd339648bdef158f02ffbb9d15a8aece3ab1935f7faccde0581325273ff592",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>的信号很弱。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p003-01-narrator.mp3": {
+    "hash": "cd2a031aa95dd694923323be98511f7955ff1f6e",
+    "who": "narrator",
+    "text": "老机器的信号很弱……",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "27dd339648bdef158f02ffbb9d15a8aece3ab1935f7faccde0581325273ff592",
+    "selection": "pronunciation-repair-20261109",
+    "synthesis_override": {
+      "method": "ssml_phoneme",
+      "tts_input": [
+        "<speak><phoneme alphabet=\"py\" ph=\"lao3 ji1 qi4\">老机器</phoneme>的信号很弱。</speak>"
+      ],
+      "reason": "User-selected pronunciation repairs; same approved narrator rate/pitch; offline ASR reviewed."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/climax/p005-01-narrator.mp3": {
+    "hash": "c0439ae03e1732bce36beff9247293231653ce3a",
+    "who": "narrator",
+    "text": "塔卡看着海面。风声还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f7311e2bb6f201a4b7f2f6be4038e79393193fb7726c046c0841358ad9ee8a79",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p005-01-narrator.mp3": {
+    "hash": "3e26dfcc5af41dc81c076a2e7fbf6048198c9cc3",
+    "who": "narrator",
+    "text": "塔卡看着海面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c60608119642570e3c2555403adee5818ec596930dee45b0577bf61a9aad86e8",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p006-01-narrator.mp3": {
+    "hash": "c19f37db45070c3ea59d8ba52986ee2545b3fe12",
+    "who": "narrator",
+    "text": "风声还在。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e6791ab58d3f66b883ac4e4a92754702f62a91d8cf42c47a671f70d89cf1d0c0",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/climax/p007-01-narrator.mp3": {
+    "hash": "b6066ef2327f1a58b676675092cf0bf3a0cae719",
+    "who": "narrator",
+    "text": "海鸥说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e5aff692dbccfdb510420cd00ca574630f50d3f9ec7bef0f77717e435361b32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p007-01-narrator.mp3": {
+    "hash": "b6066ef2327f1a58b676675092cf0bf3a0cae719",
+    "who": "narrator",
+    "text": "海鸥说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e5aff692dbccfdb510420cd00ca574630f50d3f9ec7bef0f77717e435361b32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/climax/p009-01-narrator.mp3": {
+    "hash": "100db13f46d76a805e730e8fb65c50ea06ecad1d",
+    "who": "narrator",
+    "text": "塔卡的灯闪了三次。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d2ebb6d43ecf28d4c54e98e35f02bef4270645441acd71389da4d2bf2f1b5aa1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/climax/p009-01-narrator.mp3": {
+    "hash": "100db13f46d76a805e730e8fb65c50ea06ecad1d",
+    "who": "narrator",
+    "text": "塔卡的灯闪了三次。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d2ebb6d43ecf28d4c54e98e35f02bef4270645441acd71389da4d2bf2f1b5aa1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_a/p001-01-narrator.mp3": {
+    "hash": "983b3988cc5c5e9a04176898a78db20f70a66b44",
+    "who": "narrator",
+    "text": "塔卡沉入海底。它接上了充电线。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "eadf5e79e0761e2c6e913c1a0a79919e88e576d6d6f3ae01cdc22bc0580a1bd9",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_a/p001-01-narrator.mp3": {
+    "hash": "487d7e394a96f5303cc93d2ffc12189e726c0fa1",
+    "who": "narrator",
+    "text": "塔卡沉入海底。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d2ad23b6e918879d525c1d40f37c2b2ecda4adc36678c53759f28e98a2e5d073",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_a/p002-01-narrator.mp3": {
+    "hash": "eb964313275873be3e04549f1adf8ef8e2dc1836",
+    "who": "narrator",
+    "text": "它接上了充电线。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e62b603a98531210baf584bad3067f75a9055cc12b14e0ec957e329dfdeccc33",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_a/p003-01-narrator.mp3": {
+    "hash": "224787821cb932e90cadf0a38ccb254c73965555",
+    "who": "narrator",
+    "text": "它把风声录进了记忆库。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e1546e26abbf06da7a0768a52a069a710650e65ac3af87d94d95c092065d41c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_a/p003-01-narrator.mp3": {
+    "hash": "224787821cb932e90cadf0a38ccb254c73965555",
+    "who": "narrator",
+    "text": "它把风声录进了记忆库。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "5e1546e26abbf06da7a0768a52a069a710650e65ac3af87d94d95c092065d41c",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_a/p004-01-narrator.mp3": {
+    "hash": "d1273fa9735fdf8de3ba2ddc4491b5f8340677d7",
+    "who": "narrator",
+    "text": "第二天，它带着满电回来，放给老机器听。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9425882b9c6e7a7aa8b5f2fb24680e69e6f9be719a70f411fac430113853ed36",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_a/p004-01-narrator.mp3": {
+    "hash": "d1273fa9735fdf8de3ba2ddc4491b5f8340677d7",
+    "who": "narrator",
+    "text": "第二天，它带着满电回来，放给老机器听。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "9425882b9c6e7a7aa8b5f2fb24680e69e6f9be719a70f411fac430113853ed36",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_a/p005-01-narrator.mp3": {
+    "hash": "2dd823ed5f27d55fb7382764c73e2f491982080a",
+    "who": "narrator",
+    "text": "老机器的灯第一次闪了：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "3c1f103f2f8f66a71ed51f8b6787ac09fff905632c0d6cde6ecfe226ff423168",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_a/p005-01-narrator.mp3": {
+    "hash": "2dd823ed5f27d55fb7382764c73e2f491982080a",
+    "who": "narrator",
+    "text": "老机器的灯第一次闪了：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "3c1f103f2f8f66a71ed51f8b6787ac09fff905632c0d6cde6ecfe226ff423168",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p001-01-narrator.mp3": {
+    "hash": "710d85e0f7e1061f29b9ccad96dcf4637629a08c",
+    "who": "narrator",
+    "text": "塔卡没有动。一分钟。两分钟。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "a9eabe55026e06d30782b63cdeeae0c8d26521a4f03610a84fa2cac14adb8f8e",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p001-01-narrator.mp3": {
+    "hash": "f597f0b687a1931d291b5698d98437f876e88f62",
+    "who": "narrator",
+    "text": "塔卡没有动。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "f3b928993a56534abbab14ff63107b8826d9ab4b2e40cc79eef62457e2cba686",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p002-01-narrator.mp3": {
+    "hash": "e9ef5328a61c1050e70f452daf49515d347316ec",
+    "who": "narrator",
+    "text": "一分钟。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "7d307d347c293a323e58971c1ffbd4775e0a185889629f66bc21bfbfab36c89f",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p003-01-narrator.mp3": {
+    "hash": "b292e9f3e4b2e5831249341bc26ca99765a772f0",
+    "who": "narrator",
+    "text": "两分钟。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "2e2c92cf2f25b1e76277c5217e618bd10977b475ef4eccc2bb628c734934a7ee",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p004-01-narrator.mp3": {
+    "hash": "9b25cfe4d9bb34ddc49369e1add56554f23aa333",
+    "who": "narrator",
+    "text": "它听到了完整的一首歌。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "044463586dfc3b452939c0584d337e76610bc8c04863306559f593a9361f6453",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p004-01-narrator.mp3": {
+    "hash": "9b25cfe4d9bb34ddc49369e1add56554f23aa333",
+    "who": "narrator",
+    "text": "它听到了完整的一首歌。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "044463586dfc3b452939c0584d337e76610bc8c04863306559f593a9361f6453",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p005-01-narrator.mp3": {
+    "hash": "9147572d08a06acb9ce8d6ee098731d208fff6dd",
+    "who": "narrator",
+    "text": "咔哒。塔卡关机了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "6384f29baba7dc7f930f761f15ebaeccafbfa763758ffd16c65a7f3aa67a17e0",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p005-01-narrator.mp3": {
+    "hash": "5d62f878e2c9b16960cac4620fff495aff515ea9",
+    "who": "narrator",
+    "text": "咔哒。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "d4331db3efb688d0af01bbf13861117bfacb2956d8253bcb33274a33e48e2b32",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p006-01-narrator.mp3": {
+    "hash": "a4e08930db5c012c728ad7b3e3ccb5764157b549",
+    "who": "narrator",
+    "text": "塔卡关机了。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "e16be4a98aa304a3fb3e4bfba57921b9e2d6cbd57443db54ce7942dfc1da3c12",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p007-01-narrator.mp3": {
+    "hash": "74e529c8823d3b4bf927a1e684c9d3fb6a0ee139",
+    "who": "narrator",
+    "text": "海鸥用巨大的翅膀，一点点把它推回了海面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "fb9f8c6ec02af3b41e31f90682d8714221fb6b7593e1c14cde4a255c6a86d134",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p007-01-narrator.mp3": {
+    "hash": "74e529c8823d3b4bf927a1e684c9d3fb6a0ee139",
+    "who": "narrator",
+    "text": "海鸥用巨大的翅膀，一点点把它推回了海面。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "fb9f8c6ec02af3b41e31f90682d8714221fb6b7593e1c14cde4a255c6a86d134",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p008-01-narrator.mp3": {
+    "hash": "f0abe644b4cc9eded5c05aed54c4630fc3fff0d1",
+    "who": "narrator",
+    "text": "……它在日落时醒来。电池，百分之零。但记忆里有完整的风声。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "cc09599c9335db953b5ebfd4e9c8c9fe7eabe97696f91d1335ee6324fee2e425",
+    "selection": "wind-pronunciation-repair-20261117",
+    "synthesis_override": {
+      "method": "ssml_phoneme_boundary",
+      "tts_input": [
+        "<speak>……它在日落时醒来。电池，百分之零。但记忆里有<break time=\"80ms\"/><phoneme alphabet=\"py\" ph=\"wan2 zheng3\">完整</phoneme>的风声。</speak>"
+      ],
+      "reason": "User reported unclear 完整; explicit wan2 zheng3 and 80ms boundary; offline ASR checked, human listening pending."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p008-01-narrator.mp3": {
+    "hash": "132328b86d6897d7d37cdb5c02717b2820bf76bf",
+    "who": "narrator",
+    "text": "……它在日落时醒来。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "03470d4364abe8279d327711a843c69f5abb52548cff7dcc5afd673a13ee80a1",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p009-01-narrator.mp3": {
+    "hash": "dad6b4d0d6918fdf62632fd1953b352576d4670c",
+    "who": "narrator",
+    "text": "电池，百分之零。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "984ffb1010c4f7560648449611931d551fb05c26834914ef2ee695cbc1940154",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p010-01-narrator.mp3": {
+    "hash": "627d22eee9b795e242d24f1214cf9d7628dd236b",
+    "who": "narrator",
+    "text": "但记忆里有完整的风声。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c1d1da8eace71dcd3d4ba557af85962342d4001925be1938ea632da4022aa647",
+    "selection": "wind-pronunciation-repair-20261117",
+    "synthesis_override": {
+      "method": "ssml_phoneme_boundary",
+      "tts_input": [
+        "<speak>但记忆里有<break time=\"80ms\"/><phoneme alphabet=\"py\" ph=\"wan2 zheng3\">完整</phoneme>的风声。</speak>"
+      ],
+      "reason": "User reported unclear 完整; explicit wan2 zheng3 and 80ms boundary; offline ASR checked, human listening pending."
+    },
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p011-01-narrator.mp3": {
+    "hash": "28f41c6ee01271b512c93aa30ba52f3a86c7f340",
+    "who": "narrator",
+    "text": "塔卡说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c73bde7b859d76e3024169f9e8e38bb35992d20c75eeb98cf16117d7ffcc1741",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "vertical/ending_b/p012-01-narrator.mp3": {
+    "hash": "ade2243960bed01e111c77435659702f7e5f2068",
+    "who": "narrator",
+    "text": "它身边坐着海鸥。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "76c9967d5a6287f03905ed8071338d15a23b723870bbaf290ebab800be910943",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p011-01-narrator.mp3": {
+    "hash": "28f41c6ee01271b512c93aa30ba52f3a86c7f340",
+    "who": "narrator",
+    "text": "塔卡说：",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "c73bde7b859d76e3024169f9e8e38bb35992d20c75eeb98cf16117d7ffcc1741",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "stream/ending_b/p012-01-narrator.mp3": {
+    "hash": "ade2243960bed01e111c77435659702f7e5f2068",
+    "who": "narrator",
+    "text": "它身边坐着海鸥。",
+    "provider": "aliyun",
+    "model": "cosyvoice-v3-flash",
+    "voice_config": {
+      "voice": "longniuniu_v3",
+      "rate": 0.87,
+      "pitch": 1.05,
+      "phrase_pause_ms": 300
+    },
+    "audio_sha256": "76c9967d5a6287f03905ed8071338d15a23b723870bbaf290ebab800be910943",
+    "selection": "unified-narrators-20261109",
+    "synthesis_override": null,
+    "hash_schema": "provider-delivery-v1"
+  },
+  "codex/oldmachine.science.mp3": {
+    "hash": "d5cce6f9506a7bc95c9d6d662baf55cec2143b82",
+    "who": "narrator",
+    "text": "老机器是一台旧旧的机器。它在这里待了很久，记得很多以前的事。它说话慢慢的，喜欢提醒塔卡小心。人类去了很远的地方，它还在等他们回来。"
+  },
+  "codex/oldmachine.taka.mp3": {
+    "hash": "d6d7f8d320ad1a29f392d5eaab7d1a2b32386a2c",
+    "who": "taka",
+    "text": "老机器比我更早来到这里。它记得以前的事。 它总说上面没有水，叫我不去。 人类去了很远的地方。老机器说，他们会回来。"
+  }
 }

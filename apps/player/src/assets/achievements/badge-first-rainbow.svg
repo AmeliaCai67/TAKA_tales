@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="七彩桥徽章">
+  <defs>
+    <radialGradient id="firstRainbowBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#EEF9FF"/>
+      <stop offset="50%" stop-color="#9AD5F5"/>
+      <stop offset="100%" stop-color="#6E94DE"/>
+    </radialGradient>
+    <linearGradient id="firstRainbowGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="firstRainbowShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#283340" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#firstRainbowShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#firstRainbowBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#E8F5FF" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#firstRainbowGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#283340" stroke-width="30"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#E86F52" stroke-width="24"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#F5B85C" stroke-width="20"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#FFE08A" stroke-width="16"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#8FD9B6" stroke-width="12"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#67B8EA" stroke-width="8"/>
+      <path d="M42 104 A38 38 0 0 1 118 104" stroke="#A78BE0" stroke-width="4"/>
+      <path d="M45 104 A35 35 0 0 1 115 104" stroke="#283340" stroke-width="2.2"/>
+    </g>
+
+    <path d="M30 111 C28 104 33 99 40 101 C42 93 54 91 58 99 C65 98 69 104 67 111 C61 115 37 115 30 111 Z" fill="#FFF9EC" stroke="#283340" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M130 111 C132 104 127 99 120 101 C118 93 106 91 102 99 C95 98 91 104 93 111 C99 115 123 115 130 111 Z" fill="#FFF9EC" stroke="#283340" stroke-width="3.6" stroke-linejoin="round"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M44 120 C52 115 60 125 68 120 C76 115 84 125 92 120 C100 115 108 125 116 120" stroke="#283340" stroke-width="7"/>
+      <path d="M44 120 C52 115 60 125 68 120 C76 115 84 125 92 120 C100 115 108 125 116 120" stroke="#58AEE0" stroke-width="3.4"/>
+    </g>
+
+    <g fill="ivory" opacity="0.95">
+      <circle cx="59" cy="46" r="3.2"/>
+      <circle cx="114" cy="76" r="2.8"/>
+      <circle cx="34" cy="70" r="2.6"/>
+    </g>
+    <path d="M112 34 L114.4 40.2 L120.5 42.6 L114.4 45 L112 51.2 L109.6 45 L103.5 42.6 L109.6 40.2 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

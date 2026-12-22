@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="你的名字徽章">
+  <defs>
+    <radialGradient id="yourNameBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#FFFAEA"/>
+      <stop offset="50%" stop-color="#F7DF9E"/>
+      <stop offset="100%" stop-color="#DDB055"/>
+    </radialGradient>
+    <linearGradient id="yourNameGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="yourNameShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#8A6420" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#yourNameShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#yourNameBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#FFF9E6" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#yourNameGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 82 C40 74 38 60 46 50" stroke="#283340" stroke-width="6.6"/>
+      <path d="M52 82 C40 74 38 60 46 50" stroke="#E86F52" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(-8 80 84)">
+      <rect x="44" y="62" width="72" height="44" rx="10" fill="#FFF9E9" stroke="#283340" stroke-width="4.5"/>
+      <circle cx="54" cy="84" r="4.5" fill="#F7DF9E" stroke="#283340" stroke-width="3"/>
+      <ellipse cx="86" cy="93" rx="9" ry="7" fill="#C89B6C" stroke="#283340" stroke-width="3"/>
+      <circle cx="76" cy="81" r="3.6" fill="#C89B6C" stroke="#283340" stroke-width="2.6"/>
+      <circle cx="86" cy="77" r="3.6" fill="#C89B6C" stroke="#283340" stroke-width="2.6"/>
+      <circle cx="96" cy="81" r="3.6" fill="#C89B6C" stroke="#283340" stroke-width="2.6"/>
+    </g>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="120" cy="58" r="2.4"/>
+      <circle cx="40" cy="108" r="2.2"/>
+      <circle cx="96" cy="122" r="2.2"/>
+    </g>
+    <path d="M108 34 L110.3 39.7 L116 42 L110.3 44.3 L108 50 L105.7 44.3 L100 42 L105.7 39.7 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

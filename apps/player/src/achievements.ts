@@ -1,4 +1,4 @@
-import { playConfirm } from "./sfx";
+import { playConfirm, playBubbleTap, soundEffectsOn } from "./sfx";
 // 成就系统：进场景即解锁，幂等，localStorage 持久化（M3 后同步服务端）
 // 成就定义与场景绑定均在故事包内（story.json achievements[].unlockScene）
 import { pack } from "./pack";
@@ -10,6 +10,9 @@ import { session, wasGuestAtLoad } from "./session";
 import { t, lang } from "./i18n";
 import { reportAnonEvent } from "./anon";
 import { setBadge } from "./badge";
+import { currentAgePolicy } from "./age-band";
+import { showAchievementReveal, type AchievementRevealHandle } from "./achievement-reveal";
+import { achievementStickerUrl } from "./achievement-stickers-map";
 
 type AchievementState = AchievementDef & { unlocked: boolean };
 
@@ -24,6 +27,7 @@ let guestCarried = false; // 本页面会话是否已做过「游客→登录」
 
 let achievements: Record<string, AchievementState> = {};
 let sceneAchievements: Record<string, string> = {}; // 场景 → 成就 id
+let pendingBadgeToast: AchievementState | null = null; // 解锁后紧接的轻量徽章提示数据
 
 /** 当前池已解锁 id 集（跨故事累加，只增不减——2026-08-15 前按当前包覆写会丢其他故事的档） */
 function readUnlockedIds(): string[] {
@@ -39,6 +43,13 @@ function writeUnlockedIds(ids: string[]): void {
  *  「孩子 / 游客」隔离（`taka_achievements_<childId ?? guest>`），旧全局 key 已废弃。 */
 export function unlockedAchievementIds(): string[] {
     return readUnlockedIds();
+}
+
+/** 已解锁的成就定义快照（只读；3-4 贴纸墙用）。 */
+export function unlockedAchievementDefs(): { id: string; name: string; icon: string }[] {
+    return Object.values(achievements)
+        .filter(a => a.unlocked)
+        .map(a => ({ id: a.id, name: a.name, icon: a.icon }));
 }
 
 /** 旧版全局池 → 游客池一次性迁移（启动时调用；仅未登录时迁，避免误归属到具体孩子）。幂等。 */
@@ -111,10 +122,11 @@ export function unlock(id: string): AchievementState | null {
     const a = achievements[id];
     if (!a || a.unlocked) return null;
     a.unlocked = true;
+    pendingBadgeToast = a;
     playConfirm();
     writeUnlockedIds([...readUnlockedIds(), id]); // 并入全局集，不覆写
     renderAchievements();
-    setBadge("ach", true); // 成就更新 → 「成 就」按钮亮橙黄点
+    if (currentAgePolicy().achievementStyle === "full") setBadge("ach", true);
     if (session.token && session.childId) {
         void pushUnlock(id); // 异步重试，不阻塞场景
     } else {
@@ -158,8 +170,44 @@ export function unlockForScene(sceneId: string): AchievementState | null {
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
+/** 当前在场的闪卡弹层；场景切换/离场时由引擎调用 dismissAchievementReveal() 主动收掉 */
+let activeReveal: AchievementRevealHandle | null = null;
+
+/** 场景切换 / 回书架 / 重渲时调用：旧闪卡不能残留在新场景上（同时放开它持有的 overlayHolds） */
+export function dismissAchievementReveal(): void {
+    const reveal = activeReveal;
+    activeReveal = null;
+    reveal?.dismiss();
+}
+
+export function showAchievementToast(html: string): void {
+    const unlocked = pendingBadgeToast;
+    pendingBadgeToast = null;
+    if (currentAgePolicy().achievementStyle !== "full") return;
+    if (unlocked) {
+        let mine: AchievementRevealHandle | null = null;
+        const reveal = showAchievementReveal(
+            { achievement: unlocked },
+            {
+                hint: t("ach.reveal_hint"),
+                // 翻转 = 轻水滴声；亮卡定格 = 解锁确认音；点击收下 = 轻水滴声。全部尊重「音效」静音设置
+                onPlaySound: (phase) => {
+                    if (!soundEffectsOn()) return;
+                    if (phase === "reveal") playConfirm();
+                    else playBubbleTap();
+                },
+                onDismiss: () => { if (activeReveal === mine) activeReveal = null; },
+            },
+        );
+        mine = reveal;
+        activeReveal = reveal;
+        if (reveal) return;
+    }
+    showToast(html);
+}
 
 export function showToast(html: string): void {
+    if (currentAgePolicy().achievementStyle === "hidden") return;
     const t = document.getElementById("toast")!;
     t.innerHTML = html;
     t.classList.add("show");
@@ -171,12 +219,13 @@ export function showToast(html: string): void {
 function renderAchievements(): void {
     const box = document.getElementById("ach-list");
     if (!box) return;
-    box.innerHTML = Object.values(achievements).map(a =>
-        `<div class="ach-item${a.unlocked ? "" : " locked"}">` +
-        `<span class="ach-icon">${a.icon}</span><div>` +
+    box.innerHTML = Object.values(achievements).map(a => {
+        const stickerUrl = achievementStickerUrl(a.id);
+        return `<div class="ach-item${a.unlocked ? "" : " locked"}">` +
+        `<span class="ach-icon" aria-hidden="true">${stickerUrl ? `<img class="ach-sticker-img" src="${stickerUrl}" alt="">` : ""}</span><div>` +
         `<div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div>` +
-        `</div></div>`
-    ).join("");
+        `</div></div>`;
+    }).join("");
 }
 
 export function initAchievements(): void {
@@ -192,6 +241,7 @@ export function initAchievements(): void {
 
 /** 成就墙：按章节标签展示成就（index.json 内联定义 + 全局解锁集） */
 async function openAchWall(): Promise<void> {
+    // 成就墙全年龄段全量展示，不做年龄门禁或按龄过滤
     const wall = document.getElementById("ach-wall")!;
     const bodyEl = document.getElementById("ach-wall-body")!;
     wall.hidden = false;
@@ -210,13 +260,16 @@ async function openAchWall(): Promise<void> {
         const achs = (lang === "en" ? (s.alt?.en?.achievements || s.achievements) : s.achievements) || [];
         const sTitle = lang === "en" ? (s.alt?.en?.title || s.title) : s.title;
         const got = achs.filter(a => unlocked.has(a.id)).length;
-        const rows = achs.map(a => `
+        const rows = achs.map(a => {
+            const stickerUrl = achievementStickerUrl(a.id);
+            return `
             <div class="aw-item${unlocked.has(a.id) ? "" : " locked"}">
-                <span class="aw-icon">${a.icon}</span>
+                <span class="aw-icon" aria-hidden="true">${stickerUrl ? `<img class="aw-sticker-img" src="${stickerUrl}" alt="" decoding="async" draggable="false">` : ""}</span>
                 <span class="aw-text"><span class="aw-name">${a.name}</span>
                 <span class="aw-desc">${a.desc}</span></span>
-                <span class="aw-state">${unlocked.has(a.id) ? "✓" : ""}</span>
-            </div>`).join("");
+                <span class="aw-state" aria-hidden="true">${unlocked.has(a.id) ? "✓" : ""}</span>
+            </div>`;
+        }).join("");
         return `<div class="aw-story" id="aw-chapter-${i}" role="tabpanel" aria-labelledby="aw-tab-${i}"${i === 0 ? "" : " hidden"}>
             <div class="aw-story-head"><span class="aw-title">${lang === "en" ? sTitle : `《${sTitle}》`}</span>
             <span class="aw-count">${got}/${achs.length}</span></div>

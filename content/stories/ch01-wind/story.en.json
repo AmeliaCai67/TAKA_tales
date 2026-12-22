@@ -1,7 +1,8 @@
 {
   "id": "ch01-wind-en",
   "title": "The First Wind Song",
-  "version": 1,
+  "version": 3,
+  "formatVersion": 2,
   "startScene": "prologue",
   "restartScene": "start",
   "depletedScene": "ending_b",
@@ -56,22 +57,93 @@
       "unlockScene": "just_listen"
     }
   ],
+  "presentation": {
+    "portrait": {
+      "scenes": {
+        "surface": {
+          "actors": [
+            {
+              "actor": "seagull",
+              "x": 65,
+              "y": 26,
+              "size": 26,
+              "flip": true
+            }
+          ]
+        },
+        "start": {
+          "actors": [
+            {
+              "actor": "oldmachine",
+              "x": 70,
+              "y": 47,
+              "size": 29
+            }
+          ],
+          "pages": {
+            "en-007": {
+              "show": [
+                "oldmachine"
+              ]
+            }
+          },
+          "codexSpots": [
+            {
+              "entry": "oldmachine",
+              "actor": "oldmachine",
+              "pages": [
+                "en-007"
+              ]
+            },
+            {
+              "entry": "coral",
+              "actor": {
+                "x": 10,
+                "y": 68,
+                "size": 16
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "scenes": {
     "prologue": {
-      "mode": "swim",
-      "text": "This is TAKA.\n\nTAKA lives at the bottom of the sea.\nEvery day, TAKA cleans the coral.\nEvery day, TAKA listens to the Old Machine tell stories.\n\nTAKA is old.\nTAKA is made of iron.\nTAKA is calm and quiet.\n\nBut today, TAKA wants to go up.",
+      "preSequence": [
+        {
+          "type": "interactive_light_up",
+          "preset": "undersea_dark_v1",
+          "targets": [
+            { "id": "prop_coral_left", "x": 22, "y": 68, "act": "shrink" },
+            { "id": "prop_bubble_mid", "x": 50, "y": 24, "act": "bubbles" },
+            { "id": "prop_seahorse_right", "x": 78, "y": 60, "act": "peek" }
+          ]
+        },
+        { "type": "comic_panels", "sequence": "cg_stars_and_old_bot", "count": 4 }
+      ],
       "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 0,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "Start the story",
-          "next": "start"
+          "next": "start",
+          "ageVariants": {
+            "3-4": {
+              "label": "Start",
+              "spokenText": "Start the story",
+              "icon": "play"
+            },
+            "4-5": {
+              "label": "Start the story",
+              "spokenText": "Start the story",
+              "icon": "play"
+            }
+          }
         }
       ],
       "codex": [
@@ -79,17 +151,430 @@
           "word": "coral",
           "entry": "coral"
         }
+      ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "text": "This is TAKA.\n\nTAKA lives at the bottom of the sea.\nEvery day, TAKA cleans the coral.\nEvery day, TAKA listens to the Old Machine tell stories.\n\nTAKA is old.\nTAKA is made of iron.\nTAKA is calm and quiet.\n\nBut today, TAKA wants to go up.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "This is TAKA.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "prologue-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "This is TAKA."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA lives at the bottom of the sea.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 37,
+              "cues": [
+                {
+                  "id": "prologue-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA lives at the bottom of the sea."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "Every day, TAKA cleans the coral.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 34,
+              "cues": [
+                {
+                  "id": "prologue-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Every day, TAKA cleans the coral."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "Every day, TAKA listens to the Old Machine tell stories.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 58,
+              "cues": [
+                {
+                  "id": "prologue-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Every day, TAKA listens to the Old Machine tell stories."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "TAKA is old.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "prologue-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA is old."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "TAKA is made of iron.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "prologue-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA is made of iron."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "TAKA is calm and quiet.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 25,
+              "cues": [
+                {
+                  "id": "prologue-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/07_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA is calm and quiet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "But today, TAKA wants to go up.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 31,
+              "cues": [
+                {
+                  "id": "prologue-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/prologue/08_narrator.mp3",
+                  "who": "narrator",
+                  "text": "But today, TAKA wants to go up."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "start": {
-      "mode": "swim",
-      "freeInput": true,
-      "freeInputNext": "surface",
-      "text": "The sea bottom is full of lights.\nTAKA cleans the coral in the shiny lights.\n\nTAKA hears a sound.\n\"Ooo... ooo...\"\nIt comes from up there.\n\nThe Old Machine says,\n\"Do not go. There is no water up there.\"",
       "background": "backgrounds/ch01-background.jpg",
+      "beats": [
+        "When the child chooses to keep cleaning coral, route to clean_branch; never retract the chains or ascend into ascent-play",
+        "TAKA is cleaning coral on the sea bottom and hears an 'ooo... ooo...' sound from the surface for the first time",
+        "Follow what the child wants to do: if the child wants to go up, TAKA floats up to find where the sound comes from; if the child wants to stay, TAKA stays and keeps the child company",
+        "If the child's idea is not about going up, take the idea first, then let the curiosity about the sound carry the scene along; never decide for the child and never act against a clearly stated wish",
+        "Only TAKA and the Old Machine are present; the Seagull is at the surface, not under the sea, and must not appear; characters from other stories (e.g. Rivet, 757, the sperm whale) must not appear, and any voice must first have an entrance action"
+      ],
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ],
         "hotspots": [
           {
@@ -108,62 +593,721 @@
           }
         ]
       },
-      "cost": 0,
-      "eyeState": "st-standby",
       "choices": [
         {
-          "text": "A. Swim up and see",
-          "next": "ascent-play"
+          "text": "Swim up and see",
+          "next": "ascent-play",
+          "ageVariants": {
+            "3-4": {
+              "label": "Up",
+              "spokenText": "Swim up",
+              "icon": "swim-up"
+            },
+            "4-5": {
+              "label": "Swim up and see",
+              "spokenText": "Swim up and see",
+              "icon": "swim-up"
+            }
+          }
         },
         {
-          "text": "B. Keep cleaning the coral",
-          "next": "clean_branch"
+          "aliases": ["keep cleaning", "clean the coral", "clean coral"],
+          "text": "Keep cleaning the coral",
+          "next": "clean_branch",
+          "ageVariants": {
+            "3-4": {
+              "label": "Coral",
+              "spokenText": "Keep cleaning the coral",
+              "icon": "coral"
+            },
+            "4-5": {
+              "label": "Keep cleaning the coral",
+              "spokenText": "Keep cleaning the coral",
+              "icon": "coral"
+            }
+          }
         }
       ],
-      "beats": [
-        "TAKA is cleaning coral on the sea bottom and hears an 'ooo... ooo...' sound from the surface for the first time",
-        "Whatever the child wants to do, TAKA grows curious about the sound from above",
-        "After acknowledging the child's idea, return to the main line: float up to find where the wind sound comes from",
-        "Only TAKA and the Old Machine are present; the Seagull is at the surface, not under the sea, and must not appear; characters from other stories (e.g. Rivet, 757, the sperm whale) must not appear, and any voice must first have an entrance action"
-      ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "choiceRouting": true,
+      "freeInput": true,
+      "mode": "swim",
       "speakers": [
         "TAKA",
         "Old Machine"
-      ]
+      ],
+      "text": "The sea bottom is full of lights.\nTAKA cleans the coral in the shiny lights.\n\nTAKA hears a sound.\n\"Whoosh... whoosh...\"\nIt comes from up there.\n\nThe Old Machine says,\n\"Do not go. There is no water up there.\"",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "The sea bottom is full of lights.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 34,
+              "cues": [
+                {
+                  "id": "start-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/start/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The sea bottom is full of lights."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA cleans the coral in the shiny lights.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 44,
+              "cues": [
+                {
+                  "id": "start-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/start/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA cleans the coral in the shiny lights."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "TAKA hears a sound.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "start-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/start/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA hears a sound."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "Whoosh... whoosh...\"\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "start-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/start/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Whoosh... whoosh..."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "It comes from up there.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 25,
+              "cues": [
+                {
+                  "id": "start-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/start/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "It comes from up there."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "The Old Machine says,\n\"Do not go. There is no water up there.\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 34,
+              "cues": [
+                {
+                  "id": "start-en-006-intro",
+                  "kind": "static",
+                  "file": "audio-en/start/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The Old Machine says,"
+                },
+                {
+                  "id": "start-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/oldmachine-74a56cb6a2c7.mp3",
+                  "who": "oldmachine",
+                  "text": "Do not go."
+                }
+              ]
+            },
+            {
+              "end": 62,
+              "cues": [
+                {
+                  "id": "start-en-007-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/oldmachine-d5330f054255.mp3",
+                  "who": "oldmachine",
+                  "text": "There is no water up there."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "intentNext": {
+        "stay": "@stay",
+        "go": "ascent-play",
+        "back": "@exit"
+      }
     },
     "clean_branch": {
-      "mode": "swim",
-      "freeInput": true,
+      "background": "backgrounds/ch01-background.jpg",
       "beats": [
         "TAKA chooses to stay and keeps cleaning the coral",
         "At night its light stays on; it cannot sleep",
         "The wind sound is still there: ooo... ooo...",
         "Only TAKA and the Old Machine are present; the Seagull is at the surface, not under the sea, and must not appear; characters from other stories (e.g. Rivet, 757, the sperm whale) must not appear, and any voice must first have an entrance action"
       ],
-      "text": "TAKA stays.\nTAKA cleans the coral.\n\nAt night, TAKA's light stays on.\nTAKA cannot sleep.\n\n\"Ooo... ooo...\"\nThe sound is still there.",
-      "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 5,
-      "eyeState": "st-thinking",
       "choices": [
         {
-          "text": "A. Close your eyes and sleep",
-          "next": "dream"
+          "text": "Close your eyes and sleep",
+          "next": "dream",
+          "ageVariants": {
+            "3-4": {
+              "label": "Sleep",
+              "spokenText": "Close your eyes and sleep",
+              "icon": "moon"
+            },
+            "4-5": {
+              "label": "Close your eyes and sleep",
+              "spokenText": "Close your eyes and sleep",
+              "icon": "moon"
+            }
+          }
         }
       ],
+      "cost": 5,
+      "environment": "underwater",
+      "eyeState": "st-thinking",
+      "freeInput": true,
+      "mode": "swim",
+      "restPoint": true,
       "speakers": [
         "TAKA",
         "Old Machine"
+      ],
+      "text": "TAKA stays.\nTAKA cleans the coral.\n\nAt night, TAKA's light stays on.\nTAKA cannot sleep.\n\n\"Whoosh... whoosh...\"\nThe sound is still there.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA stays.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 12,
+              "cues": [
+                {
+                  "id": "clean_branch-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA stays."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA cleans the coral.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 24,
+              "cues": [
+                {
+                  "id": "clean_branch-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA cleans the coral."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "At night, TAKA's light stays on.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 33,
+              "cues": [
+                {
+                  "id": "clean_branch-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "At night, TAKA's light stays on."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "TAKA cannot sleep.\n\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "clean_branch-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA cannot sleep."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "Whoosh... whoosh...\"\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "clean_branch-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Whoosh... whoosh..."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "The sound is still there.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 25,
+              "cues": [
+                {
+                  "id": "clean_branch-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/clean_branch/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The sound is still there."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "dream": {
-      "mode": "swim",
-      "freeInput": true,
-      "freeInputNext": "surface",
+      "background": "backgrounds/ch01-background.jpg",
       "beats": [
         "TAKA falls asleep and dreams of very bright light",
         "It dreams of wind, like waves: ooo... ooo...",
@@ -172,11 +1316,9 @@
         "TAKA looks at the coral, then looks up",
         "Only TAKA and the Old Machine are present; the Seagull is at the surface, not under the sea, and must not appear; characters from other stories (e.g. Rivet, 757, the sperm whale) must not appear, and any voice must first have an entrance action"
       ],
-      "text": "TAKA falls asleep.\n\nTAKA dreams of light.\nVery, very bright.\n\nTAKA dreams of wind.\nLike waves.\n\"Ooo... ooo...\"\n\nTAKA dreams of coral.\nSo big. Not shiny.\n\nThe Old Machine pokes TAKA.\n\"Time to work.\"\n\nTAKA looks at the coral.\nTAKA looks up.",
-      "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ],
         "hotspots": [
           {
@@ -188,22 +1330,547 @@
           }
         ]
       },
-      "cost": 5,
-      "eyeState": "st-thinking",
       "choices": [
         {
           "text": "Go up and see",
-          "next": "ascent-play"
+          "next": "ascent-play",
+          "ageVariants": {
+            "3-4": {
+              "label": "Up",
+              "spokenText": "Go up and see",
+              "icon": "swim-up"
+            },
+            "4-5": {
+              "label": "Go up and see",
+              "spokenText": "Go up and see",
+              "icon": "swim-up"
+            }
+          }
         }
       ],
+      "cost": 5,
+      "environment": "underwater",
+      "eyeState": "st-thinking",
+      "freeInput": true,
+      "mode": "swim",
       "speakers": [
         "TAKA",
         "Old Machine"
+      ],
+      "text": "TAKA falls asleep.\n\nTAKA dreams of light.\nVery, very bright.\n\nTAKA dreams of wind.\nLike waves.\n\"Whoosh... whoosh...\"\n\nTAKA dreams of coral.\nSo big. Not shiny.\n\nThe Old Machine pokes TAKA.\n\"Time to work.\"\n\nTAKA looks at the coral.\nTAKA looks up.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA falls asleep.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "dream-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA falls asleep."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA dreams of light.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "dream-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA dreams of light."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "Very, very bright.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "dream-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Very, very bright."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "TAKA dreams of wind.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "dream-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA dreams of wind."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "Like waves.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "dream-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Like waves."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "Whoosh... whoosh...\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "dream-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Whoosh... whoosh..."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "TAKA dreams of coral.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "dream-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/07_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA dreams of coral."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "So big. Not shiny.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 8,
+              "cues": [
+                {
+                  "id": "dream-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-0f76ce0fac03.mp3",
+                  "who": "narrator",
+                  "text": "So big."
+                }
+              ]
+            },
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "dream-en-008-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-8c17114bb251.mp3",
+                  "who": "narrator",
+                  "text": "Not shiny."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-009",
+          "text": "The Old Machine pokes TAKA.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 29,
+              "cues": [
+                {
+                  "id": "dream-en-009-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/09_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The Old Machine pokes TAKA."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-010",
+          "text": "Time to work.\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "dream-en-010-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/10_oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "Time to work."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-011",
+          "text": "TAKA looks at the coral.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 25,
+              "cues": [
+                {
+                  "id": "dream-en-011-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/11_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA looks at the coral."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-012",
+          "text": "TAKA looks up.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "dream-en-012-s1",
+                  "kind": "static",
+                  "file": "audio-en/dream/12_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA looks up."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "surface": {
-      "mode": "swim",
-      "freeInput": true,
+      "background": "backgrounds/ch01-dawn-background.jpg",
       "beats": [
         "TAKA floats up out of the water for the first time; leaving the water hurts its shell",
         "But it hears the wind clearly now: ooo... ooo...",
@@ -211,11 +1878,18 @@
         "TAKA says: I do not know what I am listening to, but I want to hear it all",
         "Only TAKA, the Seagull, and the Old Machine are present; characters from other stories (e.g. Rivet, 757, the sperm whale) must not appear, and any voice must first have an entrance action"
       ],
-      "text": "TAKA floats up.\nNo water.\nOuch.\n\nBut TAKA hears the sound clearly now.\nWind.\n\"Ooo... ooo...\"\n\nA seagull flies over.\n\"You will fall!\"\nTAKA says, \"I am listening.\"\n\"To what?\" asks the seagull.\n\"I do not know. But I want to hear it all.\"",
-      "background": "backgrounds/ch01-dawn-background.jpg",
       "book": {
         "decor": [
           "waves"
+        ],
+        "actors": [
+          {
+            "actor": "seagull",
+            "x": 70,
+            "y": 22,
+            "size": 16,
+            "flip": true
+          }
         ],
         "hotspots": [
           {
@@ -223,7 +1897,8 @@
             "actor": "seagull",
             "x": 70,
             "y": 20,
-            "size": 15
+            "size": 15,
+            "flip": true
           },
           {
             "choice": 1,
@@ -234,22 +1909,39 @@
           }
         ]
       },
-      "cost": 40,
-      "eyeState": "st-standby",
       "choices": [
         {
-          "text": "A. Ask the wind: \"Where do you come from?\"",
-          "next": "ask_wind"
+          "text": "Ask the wind: \"Where do you come from?\"",
+          "next": "ask_wind",
+          "ageVariants": {
+            "3-4": {
+              "label": "Ask",
+              "spokenText": "Ask the wind",
+              "icon": "wind"
+            },
+            "4-5": {
+              "label": "Ask the wind",
+              "spokenText": "Ask the wind",
+              "icon": "wind"
+            }
+          }
         },
         {
-          "text": "B. Just listen (stay quiet)",
-          "next": "just_listen"
+          "text": "Just listen (stay quiet)",
+          "next": "just_listen",
+          "ageVariants": {
+            "3-4": {
+              "label": "Listen",
+              "spokenText": "Just listen",
+              "icon": "ear"
+            },
+            "4-5": {
+              "label": "Just listen",
+              "spokenText": "Just listen",
+              "icon": "ear"
+            }
+          }
         }
-      ],
-      "speakers": [
-        "TAKA",
-        "Seagull",
-        "Old Machine"
       ],
       "codex": [
         {
@@ -257,16 +1949,545 @@
           "entry": "seagull"
         }
       ],
+      "cost": 40,
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "freeInput": true,
+      "mode": "swim",
       "sounds": [
         {
           "id": "splash-accent",
           "kind": "splash",
           "match": "No water."
         }
-      ]
+      ],
+      "speakers": [
+        "TAKA",
+        "Seagull",
+        "Old Machine"
+      ],
+      "text": "TAKA floats up.\nNo water.\nOuch.\n\nBut TAKA hears the sound clearly now.\nWind.\n\"Whoosh... whoosh...\"\n\nA seagull flies over.\n\"You will fall!\"\nTAKA says, \"I am listening.\"\n\"To what?\" asks the seagull.\n\"I do not know. But I want to hear it all.\"",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA floats up.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "surface-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA floats up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "No water.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 10,
+              "cues": [
+                {
+                  "id": "surface-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "No water."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "Ouch.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "surface-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Ouch."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "But TAKA hears the sound clearly now.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 38,
+              "cues": [
+                {
+                  "id": "surface-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "But TAKA hears the sound clearly now."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "Wind.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "surface-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Wind."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "Whoosh... whoosh...\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "surface-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Whoosh... whoosh..."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "A seagull flies over.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 23,
+              "cues": [
+                {
+                  "id": "surface-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/07_narrator.mp3",
+                  "who": "narrator",
+                  "text": "A seagull flies over."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "You will fall!\"\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "surface-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/08_seagull.mp3",
+                  "who": "seagull",
+                  "text": "You will fall!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-010",
+          "text": "TAKA says, \"I am listening.\"\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 30,
+              "cues": [
+                {
+                  "id": "surface-en-009-intro",
+                  "kind": "static",
+                  "file": "audio-en/surface/09_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Taka says,"
+                },
+                {
+                  "id": "surface-en-010-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/10_taka.mp3",
+                  "who": "taka",
+                  "text": "I am listening."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-011",
+          "text": "To what?\" ",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 10,
+              "cues": [
+                {
+                  "id": "surface-en-011-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/11_seagull.mp3",
+                  "who": "seagull",
+                  "text": "To what?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-012",
+          "text": "asks the seagull.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 19,
+              "cues": [
+                {
+                  "id": "surface-en-012-s1",
+                  "kind": "static",
+                  "file": "audio-en/surface/12_narrator.mp3",
+                  "who": "narrator",
+                  "text": "asks the seagull."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-013",
+          "text": "I do not know. But I want to hear it all.\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "surface-en-013-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/taka-48fab205a82c.mp3",
+                  "who": "taka",
+                  "text": "I do not know."
+                }
+              ]
+            },
+            {
+              "end": 42,
+              "cues": [
+                {
+                  "id": "surface-en-013-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/taka-c3d21734500e.mp3",
+                  "who": "taka",
+                  "text": "But I want to hear it all."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "intentNext": {
+        "stay": "@stay",
+        "go": "ask_wind",
+        "back": "@exit"
+      }
     },
     "ask_wind": {
-      "mode": "swim",
+      "background": "backgrounds/ch01-sunrise-background.jpg",
       "beats": [
         "TAKA asks the wind: where do you come from",
         "The Seagull says: from where the clouds live",
@@ -274,8 +2495,6 @@
         "The Seagull says: clouds are the sea in the sky; you cannot hold them",
         "The sun rises, slow and warm"
       ],
-      "text": "\"Where do you come from?\" asks TAKA.\n\n\"I come from where the clouds live,\" says the seagull.\n\n\"What are clouds?\"\n\n\"Clouds are the sea in the sky. You cannot hold them.\"\n\nThe Sun rises, slow and warm.",
-      "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
@@ -290,40 +2509,595 @@
           }
         ]
       },
-      "cost": 20,
-      "sun": 5,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "Continue",
-          "next": "climax"
+          "next": "climax",
+          "ageVariants": {
+            "3-4": {
+              "label": "Go on",
+              "spokenText": "Continue",
+              "icon": "play"
+            },
+            "4-5": {
+              "label": "Continue",
+              "spokenText": "Continue",
+              "icon": "play"
+            }
+          }
+        }
+      ],
+      "cost": 20,
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "sun": 5,
+      "text": "\"Where do you come from?\" asks TAKA.\n\n\"I come from where the clouds live,\" says the seagull.\n\n\"What are clouds?\"\n\n\"Clouds are the sea in the sky. You cannot hold them.\"\n\nThe Sun rises, slow and warm.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "\"Where do you come from?\" ",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 26,
+              "cues": [
+                {
+                  "id": "ask_wind-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/01_taka.mp3",
+                  "who": "taka",
+                  "text": "Where do you come from?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "asks TAKA.\n\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "ask_wind-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "asks TAKA."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "I come from where the clouds live,\" ",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 36,
+              "cues": [
+                {
+                  "id": "ask_wind-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/03_seagull.mp3",
+                  "who": "seagull",
+                  "text": "I come from where the clouds live,"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "says the seagull.\n\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "ask_wind-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "says the seagull."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "What are clouds?\"\n\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "ask_wind-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/05_taka.mp3",
+                  "who": "taka",
+                  "text": "What are clouds?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "Clouds are the sea in the sky. You cannot hold them.\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 31,
+              "cues": [
+                {
+                  "id": "ask_wind-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/seagull-3246d98d07cc.mp3",
+                  "who": "seagull",
+                  "text": "Clouds are the sea in the sky."
+                }
+              ]
+            },
+            {
+              "end": 55,
+              "cues": [
+                {
+                  "id": "ask_wind-en-006-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/seagull-7381c9283f95.mp3",
+                  "who": "seagull",
+                  "text": "You cannot hold them."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "The Sun rises, slow and warm.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 29,
+              "cues": [
+                {
+                  "id": "ask_wind-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/ask_wind/07_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The Sun rises, slow and warm."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "just_listen": {
-      "mode": "swim",
+      "background": "backgrounds/ch01-sunrise-background.jpg",
       "beats": [
         "TAKA says nothing, just listens",
         "Its light slowly glows brighter",
         "The wind becomes very clear: ooo... ooo...",
         "No questions. Only wind"
       ],
-      "text": "TAKA stays still.\nTAKA's light glows brighter.\n\nThe wind is so clear now.\n\"Ooo... ooo...\"",
-      "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
         ]
       },
       "cost": 20,
+      "environment": "surface",
       "eyeState": "st-listening",
       "isSpecialListen": true,
       "listenLabel": "TAKA opens its eyes. The sun is up, big and round.",
-      "next": "climax"
+      "mode": "swim",
+      "next": "climax",
+      "text": "TAKA stays still.\nTAKA's light glows brighter.\n\nThe wind is so clear now.\n\"Whoosh... whoosh...\"",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA stays still.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 18,
+              "cues": [
+                {
+                  "id": "just_listen-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/just_listen/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA stays still."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA's light glows brighter.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 30,
+              "cues": [
+                {
+                  "id": "just_listen-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/just_listen/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA's light glows brighter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "The wind is so clear now.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 27,
+              "cues": [
+                {
+                  "id": "just_listen-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/just_listen/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The wind is so clear now."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "Whoosh... whoosh...\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "just_listen-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/just_listen/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Whoosh... whoosh..."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "climax": {
-      "mode": "swim",
-      "text": "The Sun rises. It shines on TAKA. It shines on the seagull.\n\nTAKA's battery is low.\nThe Old Machine calls, weak and far. \"Come back.\"\n\nTAKA looks at the surface. The wind is still here.\n\nThe seagull says, \"You choose. I will not choose for you.\"\n\nTAKA's light blinks. One. Two. Three.",
       "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
@@ -359,73 +3133,1671 @@
           }
         ]
       },
-      "cost": 25,
-      "eyeState": "st-low",
       "choices": [
         {
-          "text": "A. Dive back to recharge (safe, but no more wind song)",
-          "next": "ending_a"
+          "text": "Dive back to recharge (safe, but no more wind song)",
+          "next": "ending_a",
+          "ageVariants": {
+            "3-4": {
+              "label": "Charge",
+              "spokenText": "Dive back to recharge",
+              "icon": "battery"
+            },
+            "4-5": {
+              "label": "Dive back to recharge",
+              "spokenText": "Dive back to recharge",
+              "icon": "battery"
+            }
+          }
         },
         {
-          "text": "B. Listen one more minute (may power off, but you will hear the whole song)",
-          "next": "ending_b"
+          "text": "Listen one more minute (may power off, but you will hear the whole song)",
+          "next": "ending_b",
+          "ageVariants": {
+            "3-4": {
+              "label": "More",
+              "spokenText": "Listen one more minute",
+              "icon": "music"
+            },
+            "4-5": {
+              "label": "Listen one more minute",
+              "spokenText": "Listen one more minute",
+              "icon": "music"
+            }
+          }
+        }
+      ],
+      "cost": 25,
+      "environment": "surface",
+      "eyeState": "st-low",
+      "mode": "swim",
+      "text": "The Sun rises. It shines on TAKA. It shines on the seagull.\n\nTAKA's battery is low.\nThe Old Machine calls, weak and far. \"Come back.\"\n\nTAKA looks at the surface. The wind is still here.\n\nThe seagull says, \"You choose. I will not choose for you.\"\n\nTAKA's light blinks. One. Two. Three.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "The Sun rises. It shines on TAKA. It shines on the seagull.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 15,
+              "cues": [
+                {
+                  "id": "climax-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-a2290513aae6.mp3",
+                  "who": "narrator",
+                  "text": "The Sun rises."
+                }
+              ]
+            },
+            {
+              "end": 34,
+              "cues": [
+                {
+                  "id": "climax-en-001-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-9f85256fb2f4.mp3",
+                  "who": "narrator",
+                  "text": "It shines on TAKA."
+                }
+              ]
+            },
+            {
+              "end": 61,
+              "cues": [
+                {
+                  "id": "climax-en-001-s3",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-c1be31d1da1a.mp3",
+                  "who": "narrator",
+                  "text": "It shines on the seagull."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA's battery is low.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 23,
+              "cues": [
+                {
+                  "id": "climax-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/climax/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA's battery is low."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "The Old Machine calls, weak and far. \"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 38,
+              "cues": [
+                {
+                  "id": "climax-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/climax/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The Old Machine calls, weak and far."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "Come back.\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "climax-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/climax/04_oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "Come back."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "TAKA looks at the surface. The wind is still here.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 27,
+              "cues": [
+                {
+                  "id": "climax-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-b34777ce9b5b.mp3",
+                  "who": "narrator",
+                  "text": "TAKA looks at the surface."
+                }
+              ]
+            },
+            {
+              "end": 52,
+              "cues": [
+                {
+                  "id": "climax-en-005-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-28c6d9456ae1.mp3",
+                  "who": "narrator",
+                  "text": "The wind is still here."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "The seagull says, \"You choose. I will not choose for you.\"\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 31,
+              "cues": [
+                {
+                  "id": "climax-en-006-intro",
+                  "kind": "static",
+                  "file": "audio-en/climax/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The seagull says,"
+                },
+                {
+                  "id": "climax-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/seagull-20906a4c8720.mp3",
+                  "who": "seagull",
+                  "text": "You choose."
+                }
+              ]
+            },
+            {
+              "end": 60,
+              "cues": [
+                {
+                  "id": "climax-en-007-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/seagull-ca47be7a2f68.mp3",
+                  "who": "seagull",
+                  "text": "I will not choose for you."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "TAKA's light blinks. One. Two. Three.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "climax-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-707068d3c1eb.mp3",
+                  "who": "narrator",
+                  "text": "TAKA's light blinks."
+                }
+              ]
+            },
+            {
+              "end": 26,
+              "cues": [
+                {
+                  "id": "climax-en-008-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-c7dfa99492f8.mp3",
+                  "who": "narrator",
+                  "text": "One."
+                }
+              ]
+            },
+            {
+              "end": 31,
+              "cues": [
+                {
+                  "id": "climax-en-008-s3",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-791f841cf8ce.mp3",
+                  "who": "narrator",
+                  "text": "Two."
+                }
+              ]
+            },
+            {
+              "end": 37,
+              "cues": [
+                {
+                  "id": "climax-en-008-s4",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-9593f9cec742.mp3",
+                  "who": "narrator",
+                  "text": "Three."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "ending_a": {
-      "mode": "swim",
-      "text": "TAKA dives back down.\nTAKA plugs in.\n\nTAKA saves the wind song in the Memory Bank.\n\nThe next day, TAKA is full of power.\nTAKA plays the song for the Old Machine.\n\nFor the first time, the Old Machine's light blinks.\n\"Sounds good,\" says the Old Machine.\n\n(The End — sharing, not sacrifice)",
       "background": "backgrounds/ch01-background.jpg",
       "book": {
         "decor": [
-          "bubbles"
+          "waves"
         ]
       },
-      "cost": 0,
-      "setBattery": 100,
-      "eyeState": "st-standby",
       "choices": [
         {
           "text": "Restart the story",
-          "next": "start"
+          "next": "start",
+          "ageVariants": {
+            "3-4": {
+              "label": "Again",
+              "spokenText": "Restart the story",
+              "icon": "restart"
+            },
+            "4-5": {
+              "label": "Restart the story",
+              "spokenText": "Restart the story",
+              "icon": "restart"
+            }
+          }
         }
       ],
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "setBattery": 100,
       "sounds": [
         {
           "id": "connect-accent",
           "kind": "connect",
           "match": "Taka dives back down."
         }
+      ],
+      "text": "TAKA dives back down.\nTAKA plugs in.\n\nTAKA saves the wind song in the Memory Bank.\n\nThe next day, TAKA is full of power.\nTAKA plays the song for the Old Machine.\n\nFor the first time, the Old Machine's light blinks.\n\"Sounds good,\" says the Old Machine.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA dives back down.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 22,
+              "cues": [
+                {
+                  "id": "ending_a-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA dives back down."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "TAKA plugs in.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 16,
+              "cues": [
+                {
+                  "id": "ending_a-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/02_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA plugs in."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "TAKA saves the wind song in the Memory Bank.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 46,
+              "cues": [
+                {
+                  "id": "ending_a-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA saves the wind song in the Memory Bank."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "The next day, TAKA is full of power.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 37,
+              "cues": [
+                {
+                  "id": "ending_a-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The next day, TAKA is full of power."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "TAKA plays the song for the Old Machine.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 42,
+              "cues": [
+                {
+                  "id": "ending_a-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA plays the song for the Old Machine."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "For the first time, the Old Machine's light blinks.\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 53,
+              "cues": [
+                {
+                  "id": "ending_a-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "For the first time, the Old Machine's light blinks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "Sounds good,\" ",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 14,
+              "cues": [
+                {
+                  "id": "ending_a-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/07_oldmachine.mp3",
+                  "who": "oldmachine",
+                  "text": "Sounds good,"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "says the Old Machine.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 21,
+              "cues": [
+                {
+                  "id": "ending_a-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_a/08_narrator.mp3",
+                  "who": "narrator",
+                  "text": "says the Old Machine."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "ending_b": {
-      "mode": "swim",
-      "text": "TAKA does not move.\nOne minute. Two minutes.\n\nTAKA hears the whole song.\n\nClick.\nTAKA's power goes out.\n\nLittle by little, the seagull pushes TAKA back down to the sea with big wings.\n\nTAKA wakes up at sunset.\nBattery: 0%.\nBut in TAKA's Memory Bank, there is one finished wind song.\n\n\"Worth it,\" says TAKA.\nThe seagull sits close by.\n\n(The End — experience first, a friend catches you)",
       "background": "backgrounds/ch01-sunrise-background.jpg",
       "book": {
         "decor": [
           "waves"
         ]
       },
-      "cost": 0,
-      "setBattery": 0,
-      "eyeState": "st-standby",
-      "endState": "st-off",
       "choices": [
         {
           "text": "Restart the story",
-          "next": "start"
+          "next": "start",
+          "ageVariants": {
+            "3-4": {
+              "label": "Again",
+              "spokenText": "Restart the story",
+              "icon": "restart"
+            },
+            "4-5": {
+              "label": "Restart the story",
+              "spokenText": "Restart the story",
+              "icon": "restart"
+            }
+          }
+        }
+      ],
+      "cost": 0,
+      "endState": "st-off",
+      "environment": "surface",
+      "eyeState": "st-standby",
+      "mode": "swim",
+      "setBattery": 0,
+      "text": "TAKA does not move.\nOne minute. Two minutes.\n\nTAKA hears the whole song.\n\nClick.\nTAKA's power goes out.\n\nLittle by little, the seagull pushes TAKA back down to the sea with big wings.\n\nTAKA wakes up at sunset.\nBattery: 0%.\nBut in TAKA's Memory Bank, there is one finished wind song.\n\n\"Worth it,\" says TAKA.\nThe seagull sits close by.",
+      "verticalPages": [
+        {
+          "id": "en-001",
+          "text": "TAKA does not move.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 20,
+              "cues": [
+                {
+                  "id": "ending_b-en-001-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/01_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA does not move."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-002",
+          "text": "One minute. Two minutes.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 12,
+              "cues": [
+                {
+                  "id": "ending_b-en-002-s1",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-8cd3c3efdf77.mp3",
+                  "who": "narrator",
+                  "text": "One minute."
+                }
+              ]
+            },
+            {
+              "end": 26,
+              "cues": [
+                {
+                  "id": "ending_b-en-002-s2",
+                  "kind": "static",
+                  "file": "audio-en/stream/narrator-c30897fbf2eb.mp3",
+                  "who": "narrator",
+                  "text": "Two minutes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-003",
+          "text": "TAKA hears the whole song.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 28,
+              "cues": [
+                {
+                  "id": "ending_b-en-003-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/03_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA hears the whole song."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-004",
+          "text": "Click.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 7,
+              "cues": [
+                {
+                  "id": "ending_b-en-004-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/04_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Click."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-005",
+          "text": "TAKA's power goes out.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 24,
+              "cues": [
+                {
+                  "id": "ending_b-en-005-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/05_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA's power goes out."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-006",
+          "text": "Little by little, the seagull pushes TAKA back down to the sea with big wings.\n\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 80,
+              "cues": [
+                {
+                  "id": "ending_b-en-006-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/06_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Little by little, the seagull pushes TAKA back down to the sea with big wings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-007",
+          "text": "TAKA wakes up at sunset.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 25,
+              "cues": [
+                {
+                  "id": "ending_b-en-007-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/07_narrator.mp3",
+                  "who": "narrator",
+                  "text": "TAKA wakes up at sunset."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-008",
+          "text": "Battery: 0%.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 13,
+              "cues": [
+                {
+                  "id": "ending_b-en-008-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/08_narrator.mp3",
+                  "who": "narrator",
+                  "text": "Battery: 0%."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-009",
+          "text": "But in TAKA's Memory Bank, there is one finished wind song.\n\n\"",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 62,
+              "cues": [
+                {
+                  "id": "ending_b-en-009-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/09_narrator.mp3",
+                  "who": "narrator",
+                  "text": "But in TAKA's Memory Bank, there is one finished wind song."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-010",
+          "text": "Worth it,\" ",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "ending_b-en-010-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/10_taka.mp3",
+                  "who": "taka",
+                  "text": "Worth it,"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-011",
+          "text": "says TAKA.\n",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 11,
+              "cues": [
+                {
+                  "id": "ending_b-en-011-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/11_narrator.mp3",
+                  "who": "narrator",
+                  "text": "says TAKA."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-012",
+          "text": "The seagull sits close by.",
+          "pinyin": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "reviewed": false,
+          "stream": [
+            {
+              "end": 26,
+              "cues": [
+                {
+                  "id": "ending_b-en-012-s1",
+                  "kind": "static",
+                  "file": "audio-en/ending_b/12_narrator.mp3",
+                  "who": "narrator",
+                  "text": "The seagull sits close by."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "ascent-play": {
-      "text": "Follow the sound up",
-      "cost": 0,
-      "mode": "swim",
-      "eyeState": "st-standby",
       "background": "backgrounds/ch01-background.jpg",
+      "cost": 0,
+      "environment": "underwater",
+      "eyeState": "st-standby",
       "mechanic": "sound-ascent",
-      "next": "surface"
+      "mode": "swim",
+      "next": "surface",
+      "text": "Follow the sound up"
     }
   },
   "cover": "cover.jpg",
@@ -451,6 +4823,29 @@
           "author": "Toby Hudson",
           "license": "CC BY-SA 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg"
+        }
+      },
+      {
+        "id": "oldmachine",
+        "name": "Old Machine",
+        "image": "characters/oldmachine.svg",
+        "imageFit": "contain",
+        "science": [
+          "The Old Machine is an old, old machine.",
+          "It has been here a long time. It remembers many things from before.",
+          "It speaks slowly. It likes to remind TAKA to be careful.",
+          "The humans went far away. The Old Machine is still waiting for them to come back."
+        ],
+        "takaSays": [
+          "The Old Machine was here before me. It remembers things from before.",
+          "It keeps saying there is no water up there. It tells me not to go.",
+          "The humans went far away. The Old Machine says they will come back."
+        ],
+        "source": {
+          "title": "Old Machine — hand-drawn weathered metal (TAKA original)",
+          "author": "TAKA project",
+          "license": "TAKA original asset",
+          "url": "https://takatales.com"
         }
       },
       {
@@ -482,5 +4877,14 @@
       "kind": "ascent",
       "next": "surface"
     }
-  }
+  },
+  "choiceAgeBands": [
+    "3-4",
+    "4-5"
+  ],
+  "narrativeAgeBands": [
+    "3-4",
+    "4-5"
+  ],
+  "environment": "underwater"
 }

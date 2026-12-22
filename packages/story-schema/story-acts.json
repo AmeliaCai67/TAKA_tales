@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "motion": [
+    "wiggle_gentle",
+    "dance_bounce",
+    "nod_yes",
+    "shake_no",
+    "tilt_curious",
+    "float_drift"
+  ],
+  "lamp": [
+    "steady",
+    "blink_double",
+    "pulse_warm",
+    "pause_dim",
+    "alert_flash"
+  ],
+  "sfx": [
+    "bubble_pop",
+    "water_swirl",
+    "muffled_wind",
+    "servo_chirp",
+    "metal_clink_soft"
+  ]
+}

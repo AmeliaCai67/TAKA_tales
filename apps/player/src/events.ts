@@ -2,7 +2,7 @@
 // 与 reportAnonEvent（仅游客）的区别：登录用户也上报——Bearer 记 parent/child 维度，
 // 游客走 X-Anon-ID 设备维度，同一端点 POST /api/events。失败一律静默，不影响功能。
 // 漏斗主链：voice_fab_shown（曝光）→ voice_fab_tap（尝试·轻）→ voice_record_start（尝试）→ voice_submit（转化）；
-// 对照/修正：text_submit（打字）/ voice_mark_broken（设备降级，应从分母剔除）。
+// 对照/修正：parent_text_submit（家长帮写）/ voice_mark_broken（设备降级，应从分母剔除）。
 import { api } from "./api";
 import { session } from "./session";
 import { ensureAnonId } from "./anon";

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="民以食为天徽章">
+  <defs>
+    <radialGradient id="foodFirstBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#FDE3D6"/>
+      <stop offset="50%" stop-color="#F08A6B"/>
+      <stop offset="100%" stop-color="#B94A31"/>
+    </radialGradient>
+    <linearGradient id="foodFirstGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="foodFirstShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#7A2E1C" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#foodFirstShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#foodFirstBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#FFE9DD" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#foodFirstGloss)" transform="rotate(-18 66 48)"/>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 56 C68 50 76 46 72 40" stroke="#283340" stroke-width="6.4"/>
+      <path d="M72 56 C68 50 76 46 72 40" stroke="#FFFFFF" stroke-width="3.4"/>
+      <path d="M88 54 C84 48 92 44 88 38" stroke="#283340" stroke-width="6.4"/>
+      <path d="M88 54 C84 48 92 44 88 38" stroke="#FFFFFF" stroke-width="3.4"/>
+    </g>
+    <path d="M58 80 L42 66 L44 94 Z" fill="#6FAED6" stroke="#283340" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M74 68 L80 60 L86 68 Z" fill="#6FAED6" stroke="#283340" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="80" cy="80" rx="26" ry="12.5" fill="#8CC4E4" stroke="#283340" stroke-width="4"/>
+    <path d="M60 84 C70 92 92 92 102 84 C94 90 68 90 60 84 Z" fill="#EAF6FC" opacity="0.9"/>
+    <path d="M88 72 C86 76 86 82 88 86" fill="none" stroke="#283340" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="97" cy="77" r="3.2" fill="#283340"/>
+    <circle cx="97.9" cy="76.1" r="1.1" fill="ivory"/>
+    <path d="M46 90 C46 108 60 120 80 120 C100 120 114 108 114 90 Z" fill="#FFF9E9" stroke="#283340" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M49 97 C58 104 102 104 111 97" fill="none" stroke="#5EC29D" stroke-width="3.6" stroke-linecap="round"/>
+    <rect x="66" y="118" width="28" height="6" rx="3" fill="#F2E3C4" stroke="#283340" stroke-width="3"/>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="36" cy="56" r="2.4"/>
+      <circle cx="124" cy="70" r="2.2"/>
+      <circle cx="122" cy="108" r="2.2"/>
+    </g>
+    <path d="M110 36 L112.3 41.7 L118 44 L112.3 46.3 L110 52 L107.7 46.3 L102 44 L107.7 41.7 Z" fill="ivory" opacity="0.95"/>
+  </g>
+</svg>

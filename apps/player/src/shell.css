@@ -1,29 +1,8 @@
 
 :root{--font-shell:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;--font-reader:var(--font-story);--ocean:url('/stories/ch01-wind/backgrounds/ch01-background.jpg');--water-white:#e0e6ed;--water-blue:#d0f0fb;--water-glow:118,188,217}
-:root,[data-theme="dark-ocean"]{--paper:#0b1721;--paper-ink:#e3d7c5;--paper-muted:#91a5b3;--paper-line:#314858;--sea:#050d14;--gold:#f0c265;--depth:5,13,20;--ambient:24,68,91;--surface:#102536;--shell-ink:#e3d7c5;--shell-muted:#91a5b3}
-[data-theme="v5-paper"]{--paper:#fbf6ea;--paper-ink:#342c25;--paper-muted:#8b7968;--paper-line:#726451;--sea:#132c3b;--gold:#c99d50;--depth:3,11,30;--ambient:16,49,64;--surface:#f4f0e3;--shell-ink:#ece7d7;--shell-muted:#bdc6bb}
-[data-theme="dark-ink"]{--paper:#121110;--paper-ink:#c7bdae;--paper-muted:#9b8f7e;--paper-line:#443b30;--sea:#0a0908;--gold:#d49b4b;--depth:10,9,8;--ambient:64,47,28;--surface:#221e19;--shell-ink:#d2c5b0;--shell-muted:#a19483}
-/* Forest Mist: retain the stored dark-forest name and accept its light alias. */
-[data-theme="dark-forest"], [data-theme="forest-light"] {
-    --paper: #f0f4f1;
-    --ink: #1e332a;
-    --muted: #5e7368;
-    --line: #d3dfd8;
-    --paper-ink: var(--ink);
-    --paper-muted: var(--muted);
-    --paper-line: var(--line);
-    --sea: #e2ebe6;
-    --bg-gradient: linear-gradient(180deg, #e4ece7 0%, #d8e4dd 100%);
-    --gold: #38a169;
-    --accent-light: #e6f4ed;
-    --card-bg: #f8faf9;
-    --bubble-bg: rgba(220, 233, 226, 0.85);
-    --surface: var(--card-bg);
-    --shell-ink: var(--ink);
-    --shell-muted: var(--muted);
-    --depth: 5,11,9;
-    --ambient: 24,68,49;
-}
+/* Legacy paper/gold roles alias the --ui-* semantics in tokens.css; sea, depth,
+   ambient and shell chrome stay raw: they are story environment, not UI material. */
+:root,[data-theme="warm"],[data-theme="eyecare"]{--paper:var(--surface-bg);--paper-ink:var(--text-primary);--paper-muted:var(--text-muted);--paper-line:var(--border-color);--sea:#132c3b;--gold:var(--accent-color);--depth:3,11,30;--ambient:16,49,64;--surface:var(--card-bg);--shell-ink:#ece7d7;--shell-muted:#bdc6bb}
 #start-gate{position:relative;overflow:hidden;background:linear-gradient(180deg,#132d47a8,#1a3d4940 52%,#0d273b9e),var(--ocean);background-size:cover;background-position:center}
 .cover-header{position:absolute;top:26px;left:36px;right:36px;display:flex;align-items:center;justify-content:space-between;color:#e8eddf;z-index:4}
 .cover-title{position:absolute;top:20%;left:50%;transform:translateX(-50%);text-align:center;width:90%;color:#f6f0dd}
@@ -214,8 +193,6 @@
 .torch-overlay{background:radial-gradient(circle 155px at var(--mouse-x,50%) var(--mouse-y,50%),rgba(var(--depth),.12) 0%,rgba(var(--ambient),.28) 29%,rgba(var(--depth),.8) 65%,rgba(var(--depth),.985) 100%)}
 .cover-title h1{background-image:linear-gradient(115deg,var(--gold),var(--shell-ink) 30%,var(--gold) 55%,var(--shell-ink));filter:drop-shadow(0 1px 9px color-mix(in srgb,var(--gold) 18%,transparent))}
 .title-mark,.wake-note,.torch-clue{color:var(--shell-muted)}
-[data-theme="dark-ink"] .depth-world{filter:sepia(.38) saturate(.65)}
-[data-theme="dark-forest"] .depth-world{filter:hue-rotate(-18deg) saturate(.72)}
 .cover-title{mix-blend-mode:screen;isolation:auto}
 #start-gate.intro-ready .cover-title,#start-gate.is-revealed .cover-title{opacity:.88}
 .cover-title h1{
@@ -257,13 +234,14 @@
 #start-gate .title-mark{display:block;margin-top:var(--space-12)}
 #start-gate .wake-ambient{display:none}
 .shell-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-body.on-gate .hud,body.on-gate .topbar{visibility:hidden}
+body.on-gate .hud{visibility:hidden}
 /* Real shelf: existing story IDs, progress, achievements and child menu. */
 .shelf-screen{background:linear-gradient(rgba(var(--depth),.78),rgba(var(--depth),.92)),var(--ocean);background-size:cover;background-position:center;color:var(--shell-ink);padding:26px 28px 60px;font-family:var(--font-shell)}
 .shelf-topbar{position:relative;max-width:1080px;margin:0 auto 28px;padding:0;display:flex;justify-content:space-between;align-items:center;background:none;border:0;gap:var(--space-20);overflow:visible}
 .shell-logo{font-size:20px;letter-spacing:.2em;white-space:nowrap}
 .st-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
 .st-actions button,.shell-collections button,.shell-tools summary{border:0;background:none;display:flex;align-items:center;gap:7px;color:var(--shell-ink);font-family:var(--font-shell);font-size:12px;letter-spacing:.1em;cursor:pointer;min-height:44px;padding:var(--space-4) 0}
+.st-actions button:hover,.shell-collections button:hover,.shell-tools summary:hover{color:#fff}
 .st-actions svg,.shell-collections svg,.shell-tools svg{width:17px;height:17px;flex:none}
 .shell-theme{display:flex;align-items:center;gap:var(--space-6);font:12px var(--font-shell);color:var(--shell-muted);letter-spacing:.05em}
 .shell-theme>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -271,7 +249,7 @@ body.on-gate .hud,body.on-gate .topbar{visibility:hidden}
 .shell-theme option{background:var(--paper);color:var(--paper-ink)}
 .shell-tools{position:relative;z-index:3}
 .shell-tools summary{list-style:none}.shell-tools summary::-webkit-details-marker{display:none}
-.shell-tool-menu{position:absolute;right:0;top:48px;width:180px;background:var(--paper);border:1px solid var(--paper-line);border-radius:12px;padding:var(--space-12) 18px;box-shadow:0 15px 35px #0005;z-index:100}
+.shell-tool-menu{position:absolute;right:0;top:48px;width:180px;background:var(--paper);border:1px solid var(--paper-line);border-radius:12px;padding:var(--space-12) 18px;box-shadow:var(--ui-shadow);z-index:100}
 .shell-tool-menu button{color:var(--paper-ink);width:100%}
 .shelf-inner{max-width:1070px;margin:auto;padding:0 var(--space-20)}
 .shell-desk-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-20);margin:0 0 28px}
@@ -289,11 +267,11 @@ body.on-gate .hud,body.on-gate .topbar{visibility:hidden}
 .journey-hero .sc-cover{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;min-height:260px}
 .jh-body{background:linear-gradient(115deg,var(--paper),var(--surface));padding:28px 33px;display:flex;flex-direction:column;gap:var(--space-12);justify-content:center}
 .jh-title{font-size:26px;font-weight:400;line-height:1.5;color:var(--paper-ink)}
-.jh-kicker,.jh-summary,.sc-summary,.sc-ach{color:var(--paper-muted)}
+.jh-kicker,.jh-summary,.sc-summary{color:var(--paper-muted)}
 .jh-kicker{font-size:10px;letter-spacing:.15em}.jh-summary{font-size:13px;line-height:1.8}.jh-foot{display:flex;align-items:center;gap:var(--space-16)}
-.jh-cta{color:var(--gold);background:none;border:0;border-bottom:1px solid var(--paper-line);padding:5px 0;width:fit-content;font-size:15px;border-radius:0}
+.jh-cta{color:var(--gold);background:none;border-color:var(--gold);width:fit-content}
 .sc-badge,.sc-badge.new,.sc-badge.going,.sc-badge.done{position:static;background:none;color:var(--paper-muted);border:1px solid var(--paper-line);font:10px var(--font-shell);border-radius:5px;padding:2px 7px}
-.sc-ach{font-size:10px}.jc-step{display:none}
+.jc-step{display:none}
 .journey-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-24);padding:3px 11px 18px;perspective:1000px}
 .journey-link{display:none}
 .journey-card{width:100%;min-width:0;max-width:none;display:block;padding:0;text-align:left;transform:rotate(var(--card-tilt,-1deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
@@ -305,7 +283,8 @@ body.on-gate .hud,body.on-gate .topbar{visibility:hidden}
 /* Palette reaches the real book without altering the illustrations or lamp state. */
 
 @media(max-width:899px){.shell-desk-head{align-items:flex-start;flex-direction:column}.st-actions{gap:var(--space-12)}.shelf-inner{padding:0}.jh-body{padding:var(--space-24)}}
-@media(max-width:559px){.shelf-screen{padding:var(--space-20) var(--space-16) 50px}.shelf-topbar{align-items:flex-start;gap:var(--space-8)}.st-actions{gap:var(--space-6)}.shell-logo{font-size:17px;padding-top:var(--space-10)}.shell-theme select{max-width:132px;font-size:11px}.st-actions button,.shell-tools summary{font-size:11px}.journey-hero{grid-template-columns:1fr}.journey-hero .sc-cover{aspect-ratio:16/9;min-height:0}.jh-title{font-size:25px}.journey-row{display:flex;overflow-x:auto;gap:19px;padding:5px 5px 18px;scroll-snap-type:x mandatory}.journey-card{flex:0 0 80%;scroll-snap-align:start}.shell-collections{gap:18px}.shelf-title{font-size:24px}#start-gate .cover-header{left:16px;right:16px;gap:var(--space-12)}#start-gate .wake-note{font-size:11px;letter-spacing:1px}}
+@media(max-width:559px){.shelf-screen{padding:var(--space-20) var(--space-16) 50px}.shelf-topbar{align-items:flex-start;gap:var(--space-8)}.st-actions{gap:var(--space-10)}.shell-logo{font-size:17px;padding-top:var(--space-10)}.st-actions button,.st-actions summary{font-size:14px;letter-spacing:.05em;min-height:44px;min-width:44px;padding:var(--space-8) var(--space-10)}
+#shelf-screen .st-actions .shelf-child{font-size:14px;min-height:44px;letter-spacing:.05em}.journey-hero{grid-template-columns:1fr}.journey-hero .sc-cover{aspect-ratio:16/9;min-height:0}.jh-title{font-size:25px}.journey-row{display:flex;overflow-x:auto;gap:19px;padding:5px 5px 18px;scroll-snap-type:x mandatory}.journey-card{flex:0 0 80%;scroll-snap-align:start}.shell-collections{gap:14px;width:100%}.shell-collections button{flex:1 1 auto;justify-content:center}.shelf-title{font-size:24px}#start-gate .cover-header{left:16px;right:16px;gap:var(--space-12)}#start-gate .wake-note{font-size:11px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.shelf-card,.shelf-card:hover,.journey-card{transform:none;transition:none;animation:none}.shell-hero-stack::before,.shell-hero-stack::after{transform:none}}
 body.book-mode .bubble.narr{color:var(--paper-ink)}
 .bubble .who{color:var(--paper-ink)}
@@ -316,8 +295,8 @@ body.book-mode .choice-btn,.book-choices .choice-input{background:var(--surface)
 body.book-mode .choice-btn:hover,.book-choices .choice-input button:hover{background:color-mix(in srgb,var(--surface) 85%,var(--gold))}
 .book-choices .choice-input input::placeholder{color:var(--paper-muted)}
 .book-choices .choice-input button{color:var(--paper-ink)}
-body.book-mode .codex-link{color:var(--gold);border-bottom-color:var(--gold)}
-.journey-hero:hover .jh-cta{box-shadow:none}.jh-foot{justify-content:flex-start}.jh-cta{box-shadow:none}
+body.book-mode .codex-link{color:var(--gold);border-color:var(--gold)}
+.jh-foot{justify-content:flex-start}
 #settings-panel .shell-theme{margin-top:var(--space-16)}#settings-panel .shell-theme>span{position:static;width:auto;height:auto;clip-path:none}#settings-panel .shell-theme select{color:var(--paper-ink);background:var(--paper)}
 body.book-mode .hotspot{background:color-mix(in srgb,var(--paper) 92%,transparent);border-color:var(--paper-line);color:var(--paper-ink)}
 body.book-mode .hotspot:hover{background:var(--surface)}
@@ -326,15 +305,15 @@ body.book-mode .hotspot:hover{background:var(--surface)}
 body.book-mode .mic-guide-bubble .mgb-sub{color:var(--paper-muted)}
 
 /* Shelf tools use the paper ink even when returning from book mode. */
+/* UX-07（P2-8）：主题控件单实例放「阅读工具」菜单（setTheme 的全局委托直接接管 data-theme-option） */
+.shell-tool-menu .shell-theme{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--paper-line);margin-top:var(--space-8);padding-top:var(--space-8)}
+.shell-tool-menu .shell-theme .st-theme-label{display:flex;align-items:center;min-height:44px;font:14px var(--font-shell);letter-spacing:.1em;color:var(--paper-muted)}
+.shell-tool-menu .shell-theme [data-theme-option]{display:flex;align-items:center;gap:var(--space-8);min-height:44px;font:14px var(--font-shell);color:var(--paper-ink);border:0;background:none;border-radius:8px;padding:var(--space-8) var(--space-10);text-align:left;cursor:pointer;width:100%}
+.shell-tool-menu .shell-theme [data-theme-option]:hover{background:color-mix(in srgb,var(--paper-ink) 6%,transparent)}
+.shell-tool-menu .shell-theme [aria-selected="true"]{color:var(--ui-accent)}
+.shell-tool-menu .shell-theme .picker-check{width:14px;flex:none;opacity:0}
+.shell-tool-menu .shell-theme [aria-selected="true"] .picker-check{opacity:1}
 .shelf-screen .shell-tool-menu button,
 .shelf-screen .shell-tool-menu .lang-toggle{color:var(--paper-ink);border:0;background:none}
 .shelf-screen .shell-tool-menu button:hover,
-.shelf-screen .shell-tool-menu .lang-toggle:hover{color:var(--paper-ink);background:color-mix(in srgb,var(--paper-ink) 6%,transparent);border-radius:6px}
-
-/* Mist outside the showcase; the opening keeps its deep-sea light ritual. */
-:is([data-theme="dark-forest"], [data-theme="forest-light"]) .shelf-screen{background:var(--bg-gradient)}
-:is([data-theme="dark-forest"], [data-theme="forest-light"]) .shelf-card{box-shadow:0 12px 35px #355c4614}
-:is([data-theme="dark-forest"], [data-theme="forest-light"]) .shelf-child{color:var(--ink);border-color:var(--line);background:var(--card-bg)}
-:is([data-theme="dark-forest"], [data-theme="forest-light"]) body.book-mode .choice-btn, :is([data-theme="dark-forest"], [data-theme="forest-light"]) .book-choices .choice-input, :is([data-theme="dark-forest"], [data-theme="forest-light"]) body.book-mode .hotspot{background:var(--bubble-bg)}
-:is([data-theme="dark-forest"], [data-theme="forest-light"])  .bubble .who::before{background:var(--accent-light)}
-:is([data-theme="dark-forest"], [data-theme="forest-light"]) #start-gate{--shell-ink:#d2e4dc;--shell-muted:#86a89b;--paper-line:#607b7077}
+.shelf-screen .shell-tool-menu .lang-toggle:hover{color:var(--paper-ink);background:var(--control-bg);border-radius:6px}

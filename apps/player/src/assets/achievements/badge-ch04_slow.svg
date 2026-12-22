@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="你年纪小，慢慢来徽章">
+  <defs>
+    <radialGradient id="slowBg" cx="34%" cy="25%" r="84%">
+      <stop offset="0%" stop-color="#E0F5EA"/>
+      <stop offset="50%" stop-color="#6FCBA7"/>
+      <stop offset="100%" stop-color="#2E8A6A"/>
+    </radialGradient>
+    <linearGradient id="slowGloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="ivory" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="ivory" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="slowShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E5C46" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#slowShadow)">
+    <g fill="ivory">
+      <circle cx="144" cy="80" r="11"/>
+      <circle cx="135.4" cy="112" r="11"/>
+      <circle cx="112" cy="135.4" r="11"/>
+      <circle cx="80" cy="144" r="11"/>
+      <circle cx="48" cy="135.4" r="11"/>
+      <circle cx="24.6" cy="112" r="11"/>
+      <circle cx="16" cy="80" r="11"/>
+      <circle cx="24.6" cy="48" r="11"/>
+      <circle cx="48" cy="24.6" r="11"/>
+      <circle cx="80" cy="16" r="11"/>
+      <circle cx="112" cy="24.6" r="11"/>
+      <circle cx="135.4" cy="48" r="11"/>
+      <circle cx="80" cy="80" r="68"/>
+    </g>
+    <circle cx="80" cy="80" r="60" fill="url(#slowBg)" stroke="#283340" stroke-width="5"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke="#E4FAF2" stroke-width="2.5" stroke-dasharray="3 6" opacity="0.85"/>
+    <ellipse cx="66" cy="48" rx="28" ry="18" fill="url(#slowGloss)" transform="rotate(-18 66 48)"/>
+
+    <circle cx="74" cy="114" r="4.2" fill="#E8D8B4" stroke="#283340" stroke-width="2.4"/>
+    <circle cx="86" cy="117" r="3.2" fill="#E8D8B4" stroke="#283340" stroke-width="2.4"/>
+    <circle cx="96" cy="118" r="2.3" fill="#E8D8B4" stroke="#283340" stroke-width="2.2"/>
+    <g transform="translate(52 110) rotate(-14)">
+      <ellipse cx="0" cy="0" rx="14" ry="4.4" fill="#E6EEF6" stroke="#283340" stroke-width="3"/>
+      <circle cx="0" cy="0" r="3.6" fill="#B9C7D6" stroke="#283340" stroke-width="2.6"/>
+    </g>
+    <rect x="30" y="76" width="40" height="16" rx="8" fill="#E6EEF6" stroke="#283340" stroke-width="4"/>
+    <circle cx="44" cy="84" r="5.6" fill="#B9C7D6" stroke="#283340" stroke-width="3"/>
+    <rect x="90" y="76" width="40" height="16" rx="8" fill="#B9C7D6" stroke="#283340" stroke-width="4"/>
+    <circle cx="116" cy="84" r="5.6" fill="#8FA1B5" stroke="#283340" stroke-width="3"/>
+    <circle cx="72" cy="84" r="10" fill="#E6EEF6" stroke="#283340" stroke-width="4"/>
+    <circle cx="88" cy="84" r="10" fill="#B9C7D6" stroke="#283340" stroke-width="4"/>
+    <g fill="none" stroke="#283340" stroke-width="2.4" stroke-linecap="round">
+      <path d="M71 52 L68 47"/>
+      <path d="M89 52 L92 47"/>
+    </g>
+    <g fill="ivory" opacity="0.95">
+      <circle cx="40" cy="62" r="2.4"/>
+      <circle cx="122" cy="62" r="2.2"/>
+      <circle cx="116" cy="108" r="2.2"/>
+    </g>
+    <path d="M80 52 L82.3 57.7 L88 60 L82.3 62.3 L80 68 L77.7 62.3 L72 60 L77.7 57.7 Z" fill="ivory" stroke="#283340" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>

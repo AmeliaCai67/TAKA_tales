@@ -1,6 +1,11 @@
-/* Shared immutable palette and spacing; theme roles remain in shell/theme variables. */
+/* tokens.css: immutable palette + spacing, then the shared UI semantic layer.
+   Theme roles (spec §6.2) are defined here once per theme; shell.css keeps the
+   legacy aliases (--paper / --paper-ink / --surface / --gold …) pointing at
+   these semantics so old rules keep working without a repo-wide rename.
+   Story environment colors (sea backdrop, depth/ambient tint) stay raw in
+   shell.css: theme materials must not tint illustrations or the stage. */
 :root {
-  --accent-warm: #ffb703;
+  --accent-warm: var(--gold-50);
   --memory-blue: #6fa8dc;
   --chrome-ink: #16324a;
   --ink-muted-warm: #827a68;
@@ -11,6 +16,21 @@
   --text-sage: #a0aea9;
   --gold-deep: #b07800;
   --gold-light: #ffd670;
+  /* 棕金色阶：同一色相，只分深浅。按钮、交互描边、朗读高亮从这里取。
+     亮黄 --gold-50 留给故事道具填充；浅底操作用 --gold-800，暗底用 --gold-400 / --gold-200。
+     绿与青绿只做装饰，不进可点击控件。 */
+  --gold-900: #6b3f00;
+  --gold-800: #8c5900;
+  --gold-700: #9a650b;
+  --gold-600: #b07800;
+  --gold-500: #c6912f;
+  --gold-400: #d49b4b;
+  --gold-300: #e0b15a;
+  --gold-200: #f0c265;
+  --gold-100: #ffd670;
+  --gold-50: #ffb703;
+  --decor-green: #247348;
+  --decor-cyan: #8fc2c7;
   --paper-highlight: #fff9e9;
   --text-blue-muted: #9db4c6;
   --black: #000;
@@ -27,4 +47,134 @@
   --space-20: 20px;
   --space-24: 24px;
   --space-32: 32px;
+}
+
+/* ===== Shared UI semantics (spec §6.2), one block per theme =====
+   --ui-panel          panel base            (legacy alias: --surface)
+   --ui-panel-strong   reading window / solid key base   (legacy alias: --paper)
+   --ui-text           primary text          (legacy alias: --paper-ink)
+   --ui-muted          secondary text + pinyin (legacy alias: --paper-muted)
+   --ui-line           strokes and dividers  (legacy alias: --paper-line)
+   --ui-accent         current action        (legacy alias: --gold)
+   --ui-read-aloud     currently read-aloud text; light themes use deep amber,
+                       never bright yellow on warm paper
+   --ui-rim            soft rim around panels and solid keys
+   --ui-shadow         panel and key shadow
+   --ui-disabled       disabled state ink
+   --ui-focus          keyboard focus ring
+   Supplementary implementation colors:
+   --ui-success / --ui-error / --ui-recording   state colors
+   --ui-stage-ink / --ui-stage-ink-strong       chrome floating over the story
+                       stage (top bars, HUD); stays light over the dimmed deep
+                       backdrop, ink-dark on the mist-light forest shelf.
+   New components must consume these; do not introduce another private set. */
+
+/* ===== Unified 2-Light-Theme System: warm (原版暖纸, default) & eyecare (护眼模式) =====
+   Both are light paper themes that preserve the underwater hand-painted backdrop;
+   all text, subtitles, icons, cards, option bubbles, and controls consume these tokens. */
+
+/* 默认：原版暖纸 */
+:root,
+:root[data-theme="warm"] {
+  --surface-bg: #F5EFD5;
+  --surface-glass: rgba(245, 239, 213, 0.94);
+  --drawer-bg: #F2EBD0;
+  --card-bg: #FAF6E8;
+  --option-bg: #FAF6E8;
+  --text-primary: #283340;
+  --text-muted: #5C6773;
+  --subtitle-unread: rgba(40, 51, 64, 0.45);
+  --subtitle-active: #C47B24;
+  --accent-color: #C47B24;
+  --accent-soft: rgba(196, 123, 36, 0.14);
+  --border-color: rgba(40, 51, 64, 0.16);
+  --control-bg: rgba(40, 51, 64, 0.08);
+  --icon-color: #283340;
+
+  --ui-panel: var(--surface-bg);
+  --ui-panel-strong: var(--card-bg);
+  --ui-text: var(--text-primary);
+  --ui-muted: var(--text-muted);
+  --ui-line: var(--border-color);
+  --ui-accent: var(--accent-color);
+  --ui-read-aloud: var(--subtitle-active);
+  --ui-rim: rgba(255, 252, 245, .85);
+  --ui-shadow: 0 24px 70px rgba(40, 51, 64, .18);
+  --ui-disabled: color-mix(in srgb, var(--text-primary) 38%, var(--surface-bg));
+  --ui-focus: var(--accent-color);
+  --ui-success: #246c46;
+  --ui-error: #9c472b;
+  --ui-recording: var(--accent-color);
+  --ui-stage-ink: #adbfb9;
+  --ui-stage-ink-strong: #e2e7df;
+}
+
+/* 护眼模式（柔和浅豆沙绿，亮色主题） */
+:root[data-theme="eyecare"] {
+  --surface-bg: #E4EDE0;
+  --surface-glass: rgba(228, 237, 224, 0.94);
+  --drawer-bg: #DCE6D7;
+  --card-bg: #EEF4EB;
+  --option-bg: #EEF4EB;
+  --text-primary: #24332C;
+  --text-muted: #51635A;
+  --subtitle-unread: rgba(36, 51, 44, 0.45);
+  --subtitle-active: #3F7A54;
+  --accent-color: #3F7A54;
+  --accent-soft: rgba(63, 122, 84, 0.14);
+  --border-color: rgba(36, 51, 44, 0.15);
+  --control-bg: rgba(36, 51, 44, 0.08);
+  --icon-color: #24332C;
+
+  --ui-panel: var(--surface-bg);
+  --ui-panel-strong: var(--card-bg);
+  --ui-text: var(--text-primary);
+  --ui-muted: var(--text-muted);
+  --ui-line: var(--border-color);
+  --ui-accent: var(--accent-color);
+  --ui-read-aloud: var(--subtitle-active);
+  --ui-rim: rgba(244, 250, 242, .85);
+  --ui-shadow: 0 24px 70px rgba(36, 51, 44, .16);
+  --ui-disabled: color-mix(in srgb, var(--text-primary) 38%, var(--surface-bg));
+  --ui-focus: var(--accent-color);
+  --ui-success: #3F7A54;
+  --ui-error: #9c472b;
+  --ui-recording: var(--accent-color);
+  --ui-stage-ink: #adbfb9;
+  --ui-stage-ink-strong: #e2e7df;
+}
+
+/* ===== Portrait reader material contract (shared by both light themes via CSS vars) ===== */
+body.portrait-reader {
+  --pr-chrome-paper: var(--surface-bg);
+  --pr-chrome-ink: var(--text-primary);
+  --pr-chrome-line: var(--border-color);
+  --pr-panel-fill: color-mix(in srgb, var(--surface-bg) calc(92% * (0.72 + 0.28 * var(--portrait-ui-opacity, 1))), transparent);
+  --pr-chrome-rim: var(--ui-rim);
+  --pr-chrome-hair: var(--text-muted);
+  --pr-chrome-outline: var(--border-color);
+  --pr-chrome-seam: var(--border-color);
+  --pr-chrome-cast: 0 8px 20px rgba(0, 15, 30, .2);
+  --pr-chrome-sheen: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .1) 50%, rgba(0, 0, 0, .04) 100%);
+  --radio-outer-soft: rgba(255, 255, 255, .24);
+  --radio-inner-highlight: rgba(255, 255, 255, .62);
+  --radio-texture: linear-gradient(178deg, var(--card-bg) 0%, var(--surface-bg) 100%);
+  --radio-seam: inset 0 0 0 1px var(--border-color), inset 0 1px 2px rgba(255, 255, 255, .55);
+  --radio-window: linear-gradient(180deg, var(--surface-bg) 0%, var(--card-bg) 52%, var(--surface-bg) 100%);
+  --radio-window-line: var(--border-color);
+  --radio-window-shadow: inset 0 2px 4px rgba(40, 51, 64, .1), inset 0 -1px 0 #ffffffd9, 0 1px 0 #ffffff8c;
+  --radio-ink: var(--text-primary);
+  --radio-muted: var(--text-muted);
+  --radio-accent: var(--accent-color);
+  --radio-key: linear-gradient(168deg, var(--card-bg) 0%, var(--surface-bg) 100%);
+  --radio-key-line: var(--border-color);
+  --radio-key-shadow: inset 0 1px 1px #ffffff, inset 0 -2px 3px rgba(40, 51, 64, .12), 0 2px 0 rgba(40, 51, 64, .12), 0 3px 6px rgba(6, 26, 42, .14);
+  --radio-key-ink: var(--text-primary);
+  --radio-key-main: linear-gradient(168deg, var(--card-bg) 0%, var(--surface-bg) 100%);
+  --radio-key-main-line: var(--accent-color);
+  --radio-key-main-shadow: inset 0 1px 1px #ffffff, inset 0 -3px 4px rgba(40, 51, 64, .14), 0 2px 0 rgba(40, 51, 64, .16), 0 4px 9px rgba(6, 26, 42, .2), 0 0 0 3px var(--accent-soft);
+  --radio-counter: linear-gradient(180deg, var(--surface-bg), var(--card-bg));
+  --radio-counter-line: var(--border-color);
+  --radio-counter-shadow: inset 0 1px 2px rgba(40, 51, 64, .1), 0 1px 0 rgba(255, 255, 255, .7);
+  --radio-focus: var(--accent-color);
 }

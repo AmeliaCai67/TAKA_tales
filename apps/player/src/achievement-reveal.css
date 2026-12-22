@@ -1,0 +1,668 @@
+/* 天降闪卡 / 撕包抽卡：成就解锁仪式感弹出层。
+   颜色只消费统一亮色主题的 8 个语义变量（--surface-bg / --card-bg / --text-primary /
+   --text-muted / --accent-color / --accent-soft / --border-color / --control-bg），
+   高光、投影与粒子仅用透明暖白/淡金叠加，不使用死黑遮罩或彩虹镭射色。 */
+
+.ach-reveal {
+    --ach-reveal-flip-ms: 920ms;
+    --ach-reveal-collect-ms: 460ms;
+    /* 主题别名：优先消费预览页 / 宿主的 8 个语义变量；故事内未定义时回退 --ui-*，最后回退暖纸亮色，
+       保证成就解锁弹出层在正式主题（v5-paper / dark-ocean 等）下不透明失效。 */
+    --ach-surface: var(--surface-bg, var(--ui-panel, #F5EFD5));
+    --ach-card: var(--card-bg, var(--ui-panel-strong, #FAF6E8));
+    --ach-ink: var(--text-primary, var(--ui-text, #283340));
+    --ach-ink-muted: var(--text-muted, var(--ui-muted, #5C6773));
+    --ach-accent: var(--accent-color, var(--ui-accent, #C47B24));
+    --ach-accent-soft: var(--accent-soft, color-mix(in srgb, var(--ach-accent) 14%, transparent));
+    --ach-line: var(--border-color, var(--ui-line, rgba(40, 51, 64, 0.16)));
+    --ach-control: var(--control-bg, color-mix(in srgb, var(--ach-ink) 8%, transparent));
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: inherit;
+    color: var(--ach-ink);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ach-reveal *,
+.ach-reveal *::before,
+.ach-reveal *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Stage 1：暖纸/护眼主题透光聚光蒙层 ---------- */
+.ach-reveal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--ach-surface) 66%, transparent);
+    background-image:
+        radial-gradient(
+            ellipse 68% 58% at 50% 46%,
+            color-mix(in srgb, var(--ach-card) 86%, transparent) 0%,
+            color-mix(in srgb, var(--ach-card) 48%, transparent) 42%,
+            transparent 74%
+        ),
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--ach-surface) 72%, transparent) 0%,
+            color-mix(in srgb, var(--ach-surface) 66%, transparent) 100%
+        );
+    -webkit-backdrop-filter: blur(4px) saturate(1.04);
+    backdrop-filter: blur(4px) saturate(1.04);
+    animation: ach-reveal-backdrop-in 240ms ease-out both;
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+    .ach-reveal__backdrop {
+        background-color: color-mix(in srgb, var(--ach-surface) 88%, transparent);
+    }
+}
+
+/* ---------- 舞台与收卡容器 ---------- */
+.ach-reveal__stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 3.2vh, 28px);
+    width: 100%;
+    height: 100%;
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 18px calc(env(safe-area-inset-bottom, 0px) + 26px);
+    pointer-events: none;
+}
+
+.ach-reveal__card-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.ach-reveal__card {
+    position: relative;
+    z-index: 2;
+    width: clamp(210px, min(76vw, 46vh), 304px);
+    perspective: 1100px;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    outline: none;
+}
+
+.ach-reveal[data-stage="reveal"] {
+    cursor: pointer;
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__card {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.ach-reveal__card:focus-visible {
+    outline: 2px solid var(--ach-accent);
+    outline-offset: 6px;
+    border-radius: 26px;
+}
+
+/* ---------- Stage 3：定格暖光晕 ---------- */
+.ach-reveal__halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    width: 146%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.58);
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--ach-accent-soft) 92%, transparent) 0%,
+        color-mix(in srgb, var(--ach-card) 30%, transparent) 42%,
+        transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__halo {
+    animation: ach-reveal-halo 820ms ease-out both;
+}
+
+@keyframes ach-reveal-halo {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55);
+    }
+    28% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.86);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* ---------- Stage 3：暖金 / 珍珠白星芒粒子 ---------- */
+.ach-reveal__sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ach-reveal__particle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--spark-size, 14px);
+    height: var(--spark-size, 14px);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+.ach-reveal__particle--star {
+    filter: drop-shadow(0 1px 2px rgba(255, 244, 214, 0.55));
+}
+
+.ach-reveal__particle--star svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ach-reveal__particle--gold {
+    color: color-mix(in srgb, var(--ach-accent) 68%, #f6d492);
+}
+
+.ach-reveal__particle--pearl {
+    color: rgba(255, 251, 240, 0.96);
+}
+
+.ach-reveal__particle--dot {
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 1px 4px rgba(255, 240, 205, 0.45);
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__particle {
+    animation: ach-reveal-sparkle 820ms cubic-bezier(0.16, 0.84, 0.32, 1) var(--spark-delay, 0ms) both;
+}
+
+@keyframes ach-reveal-sparkle {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.15) rotate(0deg);
+    }
+    16% {
+        opacity: 1;
+        transform: translate(-50%, -50%)
+            translate3d(calc(var(--spark-dx, 0px) * 0.2), calc(var(--spark-dy, 0px) * 0.2), 0)
+            scale(0.72)
+            rotate(calc(var(--spark-rot, 0deg) * 0.25));
+    }
+    58% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(var(--spark-dx, 0px), var(--spark-dy, 0px), 0) scale(1)
+            rotate(var(--spark-rot, 0deg));
+    }
+}
+
+/* ---------- Stage 2：天降 + 3D 翻转 ---------- */
+.ach-reveal__flip {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    opacity: 1;
+    transform: translate3d(0, -60vh, 0) rotateZ(-8deg) rotateY(900deg) scale(0.45);
+    will-change: transform;
+}
+
+.ach-reveal[data-stage="enter"] .ach-reveal__flip {
+    opacity: 0;
+}
+
+.ach-reveal[data-stage="flip"] .ach-reveal__flip {
+    animation: ach-reveal-drop-flip var(--ach-reveal-flip-ms, 920ms) cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__flip,
+.ach-reveal[data-stage="collect"] .ach-reveal__flip {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg) scale(1);
+}
+
+@keyframes ach-reveal-drop-flip {
+    0% {
+        transform: translate3d(0, -60vh, 0) rotateZ(-8deg) rotateY(900deg) scale(0.45);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg) scale(1);
+    }
+}
+
+/* Stage 3：轻柔悬浮呼吸 */
+.ach-reveal__float {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__float {
+    animation: ach-reveal-float 3.8s ease-in-out infinite;
+}
+
+@keyframes ach-reveal-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Stage 3：鼠标/手指微 3D 倾角 */
+.ach-reveal__tilt {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--reveal-tilt-x, 0deg)) rotateY(var(--reveal-tilt-y, 0deg));
+    transition: transform 180ms cubic-bezier(0.22, 0.8, 0.32, 1);
+    will-change: transform;
+}
+
+.ach-reveal__tilt.is-tilting {
+    transition-duration: 70ms;
+}
+
+/* ---------- 双面卡片 ---------- */
+.ach-reveal__face {
+    border-radius: 24px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.ach-reveal__face--front {
+    position: relative;
+    width: 100%;
+    transform: rotateY(0deg);
+}
+
+.ach-reveal__face--back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform: rotateY(180deg);
+}
+
+/* 弹出态直接复用典藏光锥成就卡正面，去掉自带倾角，交给外层 3D 舞台；
+   卡正面只认标准语义变量名，这里把主题别名回注给它 */
+.ach-reveal .ach-card {
+    --surface-bg: var(--ach-surface);
+    --card-bg: var(--ach-card);
+    --text-primary: var(--ach-ink);
+    --text-muted: var(--ach-ink-muted);
+    --accent-color: var(--ach-accent);
+    --accent-soft: var(--ach-accent-soft);
+    --border-color: var(--ach-line);
+    --control-bg: var(--ach-control);
+    height: auto;
+    min-height: 0;
+    transform: none;
+    transition: none;
+    will-change: auto;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 245, 0.82),
+        inset 0 0 0 1px color-mix(in srgb, var(--ach-accent) 14%, transparent),
+        0 1px 0 var(--ach-line),
+        0 22px 44px color-mix(in srgb, var(--ach-ink) 22%, transparent);
+}
+
+.ach-reveal .ach-card--front-only .ach-card__main {
+    padding: 12px 12px 14px;
+    gap: 8px;
+}
+
+/* 卡背：--accent-soft / --card-bg 底色 + 细密菱形压纹 + 邮票齿孔 + TAKA 星芒徽记 */
+.ach-reveal__back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 22px;
+    overflow: hidden;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--ach-accent) 40%, var(--ach-line));
+    background-color: var(--ach-card);
+    background-image:
+        radial-gradient(
+            circle at 50% 42%,
+            color-mix(in srgb, var(--ach-accent-soft) 88%, var(--ach-card)) 0%,
+            color-mix(in srgb, var(--ach-card) 88%, transparent) 58%,
+            transparent 82%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            color-mix(in srgb, var(--ach-accent) 7%, transparent) 0 1px,
+            transparent 1px 12px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            color-mix(in srgb, var(--ach-accent) 6%, transparent) 0 1px,
+            transparent 1px 12px
+        ),
+        linear-gradient(
+            158deg,
+            var(--ach-card) 0%,
+            color-mix(in srgb, var(--ach-accent-soft) 48%, var(--ach-card)) 100%
+        );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 245, 0.82),
+        inset 0 0 0 1px color-mix(in srgb, var(--ach-accent) 14%, transparent),
+        0 18px 36px color-mix(in srgb, var(--ach-ink) 20%, transparent);
+    color: var(--ach-accent);
+    font-family: inherit;
+    pointer-events: none;
+}
+
+.ach-reveal__back-perf {
+    --ach-perf-dot: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--ach-surface) 82%, transparent) 0 2.3px,
+        transparent 2.8px
+    );
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--ach-perf-dot), var(--ach-perf-dot), var(--ach-perf-dot), var(--ach-perf-dot);
+    background-position: left 0 top 4px, left 0 bottom 4px, left 4px top 0, right 4px top 0;
+    background-size: 14px 6px, 14px 6px, 6px 14px, 6px 14px;
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.ach-reveal__back-frame {
+    position: absolute;
+    inset: 11px;
+    border-radius: 16px;
+    border: 1px dashed color-mix(in srgb, var(--ach-accent) 42%, transparent);
+    box-shadow:
+        inset 0 0 0 4px color-mix(in srgb, var(--ach-card) 60%, transparent),
+        inset 0 0 0 5px color-mix(in srgb, var(--ach-accent) 16%, transparent);
+    pointer-events: none;
+}
+
+.ach-reveal__back-emblem {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 26px 20px;
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--ach-accent) 36%, var(--ach-line));
+    background: radial-gradient(
+        circle at 50% 34%,
+        color-mix(in srgb, var(--ach-card) 92%, transparent) 0%,
+        color-mix(in srgb, var(--ach-accent-soft) 42%, transparent) 100%
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 252, 245, 0.78),
+        0 8px 18px color-mix(in srgb, var(--ach-ink) 12%, transparent);
+}
+
+.ach-reveal__back-star {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--ach-accent);
+    filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--ach-accent) 28%, transparent));
+}
+
+.ach-reveal__back-star svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ach-reveal__back-mark {
+    padding-left: 0.34em;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.34em;
+    color: var(--ach-ink);
+}
+
+.ach-reveal__back-sub {
+    padding-left: 0.3em;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--ach-ink-muted);
+}
+
+/* ---------- Stage 3：闪卡流光：定格瞬间快速扫一次，之后克制周期扫光 ---------- */
+.ach-reveal[data-stage="reveal"] .ach-card__sheen::before {
+    animation:
+        ach-reveal-sheen-sweep 640ms cubic-bezier(0.22, 0.8, 0.32, 1) 90ms 1 both,
+        ach-foil-idle 6.4s ease-in-out 1.7s infinite;
+}
+
+.ach-reveal[data-stage="collect"] .ach-card__sheen::before {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes ach-reveal-sheen-sweep {
+    0% {
+        transform: translateX(-55%);
+        opacity: 0;
+    }
+    16% {
+        opacity: 0.96;
+    }
+    70% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(20%);
+        opacity: 0;
+    }
+}
+
+/* ---------- Stage 3：呼吸提示 ---------- */
+.ach-reveal__hint {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--ach-accent) 28%, transparent);
+    background: color-mix(in srgb, var(--ach-card) 78%, transparent);
+    color: var(--ach-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 240ms ease, transform 240ms ease;
+    pointer-events: none;
+}
+
+.ach-reveal[data-stage="reveal"] .ach-reveal__hint {
+    opacity: 1;
+    transform: translateY(0);
+    animation: ach-reveal-hint-breath 2.8s ease-in-out 420ms infinite;
+}
+
+.ach-reveal[data-stage="collect"] .ach-reveal__hint {
+    opacity: 0;
+    transform: translateY(6px);
+    transition-duration: 140ms;
+    animation: none;
+}
+
+@keyframes ach-reveal-hint-breath {
+    0%,
+    100% {
+        opacity: 0.66;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ---------- Stage 4：点击收进卡册 ---------- */
+.ach-reveal[data-stage="collect"] .ach-reveal__card {
+    pointer-events: none;
+    animation: ach-reveal-collect var(--ach-reveal-collect-ms, 460ms) linear both;
+}
+
+@keyframes ach-reveal-collect {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    18% {
+        transform: translate3d(0, 3px, 0) scale(1.06) rotate(-1deg);
+        opacity: 1;
+    }
+    46% {
+        transform: translate3d(var(--collect-mx-1, 0px), var(--collect-my-1, 0px), 0) scale(0.8)
+            rotate(calc(var(--collect-rot, 14deg) * 0.35));
+        opacity: 1;
+    }
+    74% {
+        transform: translate3d(var(--collect-mx-2, 0px), var(--collect-my-2, 0px), 0) scale(0.42)
+            rotate(calc(var(--collect-rot, 14deg) * 0.75));
+        opacity: 0.86;
+    }
+    100% {
+        transform: translate3d(var(--collect-dx, 0px), var(--collect-dy, 0px), 0) scale(0.08)
+            rotate(var(--collect-rot, 14deg));
+        opacity: 0;
+    }
+}
+
+.ach-reveal[data-stage="collect"] .ach-reveal__backdrop {
+    animation: ach-reveal-backdrop-out 320ms ease-in both;
+}
+
+@keyframes ach-reveal-backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ach-reveal-backdrop-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ---------- 减弱动效：平滑缩放淡入 + 点击淡出 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ach-reveal__backdrop {
+        animation: ach-reveal-backdrop-in 180ms ease-out both;
+    }
+
+    .ach-reveal__face--back,
+    .ach-reveal__sparkles,
+    .ach-reveal__halo,
+    .ach-reveal__particle,
+    .ach-reveal .ach-card__sheen {
+        display: none;
+    }
+
+    .ach-reveal__flip {
+        opacity: 0;
+        transform: none;
+    }
+
+    .ach-reveal[data-stage="flip"] .ach-reveal__flip {
+        animation: ach-reveal-soft-in 240ms cubic-bezier(0.22, 0.8, 0.32, 1) both;
+    }
+
+    .ach-reveal[data-stage="reveal"] .ach-reveal__flip {
+        opacity: 1;
+        transform: none;
+    }
+
+    .ach-reveal[data-stage="collect"] .ach-reveal__card {
+        animation: none;
+    }
+
+    .ach-reveal[data-stage="collect"] .ach-reveal__flip {
+        animation: ach-reveal-soft-out 220ms ease-in both;
+    }
+
+    .ach-reveal[data-stage="collect"] .ach-reveal__backdrop {
+        animation: ach-reveal-backdrop-out 220ms ease-in both;
+    }
+
+    .ach-reveal[data-stage="reveal"] .ach-reveal__float,
+    .ach-reveal[data-stage="reveal"] .ach-reveal__hint {
+        animation: none;
+    }
+
+    .ach-reveal__float,
+    .ach-reveal__tilt {
+        transform: none;
+        transition: none;
+    }
+
+    .ach-reveal__hint {
+        transition-duration: 160ms;
+    }
+}
+
+@keyframes ach-reveal-soft-in {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ach-reveal-soft-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}

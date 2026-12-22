@@ -1,0 +1,394 @@
+/* Picture-book insert / postcard. Hierarchy comes from type and whitespace. */
+.comic-poster-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--ui-text, #243044) 62%, transparent);
+    --surface-bg: var(--ui-panel, #f4f0e3);
+    --card-bg: var(--ui-panel-strong, #fbf6ea);
+    --text-primary: var(--ui-text, #342c25);
+    --text-muted: var(--ui-muted, #6e5b48);
+    --accent-color: var(--ui-accent, #8c5900);
+    --accent-soft: var(--ui-line, #f0e0c0);
+    --border-color: var(--ui-line, #cbb79a);
+}
+
+.comic-poster-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    font: inherit;
+}
+
+.comic-poster.poster--paper,
+.comic-poster:not(.poster--street) {
+    box-sizing: border-box;
+    position: relative;
+    width: min(372px, 92vw);
+    aspect-ratio: 3 / 4;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    font-family: "LXGW WenKai", "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "PingFang SC", serif;
+    isolation: isolate;
+}
+
+.comic-poster[data-ratio="9:16"] {
+    aspect-ratio: 9 / 16;
+}
+
+.comic-poster {
+    box-sizing: border-box;
+    position: relative;
+    width: min(372px, 92vw);
+    aspect-ratio: 3 / 4;
+    isolation: isolate;
+}
+
+.comic-poster *,
+.comic-poster *::before,
+.comic-poster *::after {
+    box-sizing: border-box;
+}
+
+.comic-poster .cp-plate {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+        radial-gradient(color-mix(in srgb, var(--text-muted) 8%, transparent) 0.55px, transparent 0.7px) 0 0 / 5px 5px,
+        var(--card-bg);
+}
+
+.comic-poster .cp-head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px 26px 18px;
+    padding-right: 108px;
+}
+
+.comic-poster .cp-kicker {
+    margin: 0;
+    color: var(--text-muted);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+}
+
+.comic-poster .cp-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: 0.08em;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-head {
+    padding-top: 36px;
+    padding-bottom: 22px;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-title {
+    font-size: 30px;
+}
+
+.comic-poster .cp-hero {
+    position: relative;
+    margin: 0 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--accent-soft);
+}
+
+.comic-poster[data-ratio="9:16"] .cp-hero {
+    flex-grow: 1.35;
+}
+
+.comic-poster .cp-hero img,
+.comic-poster .cp-hero .cp-hero-fallback {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.comic-poster .cp-hero-comic {
+    padding: 6px;
+    background: var(--card-bg);
+}
+
+.comic-poster .cp-hero-comic img {
+    object-fit: contain;
+    object-position: center;
+}
+
+.comic-poster .cp-hero-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--accent-color);
+    background: var(--accent-soft);
+}
+
+.comic-poster .cp-hero-fallback svg {
+    width: 38%;
+    height: auto;
+}
+
+.comic-poster .cp-traces {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(76px, 0.7fr);
+    gap: 12px 14px;
+    align-items: center;
+    margin: 0 26px;
+    padding: 18px 0 8px;
+    border-top: 1px dashed color-mix(in srgb, var(--text-muted) 38%, transparent);
+}
+
+.comic-poster[data-ratio="9:16"] .cp-traces {
+    padding-top: 24px;
+    padding-bottom: 12px;
+}
+
+.comic-poster .cp-lines {
+    display: grid;
+    gap: 10px;
+}
+
+.comic-poster .cp-line-kicker {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+}
+
+.comic-poster .cp-line {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+}
+
+.comic-poster[data-layout="card"] .cp-line {
+    font-size: 16px;
+}
+
+.comic-poster .cp-doodle {
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--accent-color) 82%, var(--text-primary));
+}
+
+.comic-poster .cp-doodle svg,
+.comic-poster .cp-taka-slot img {
+    width: 100%;
+    height: 78px;
+    object-fit: contain;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-doodle svg,
+.comic-poster[data-ratio="9:16"] .cp-taka-slot img {
+    height: 92px;
+}
+
+.comic-poster .cp-taka-slot {
+    min-height: 78px;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-taka-slot {
+    min-height: 92px;
+}
+
+.comic-poster .cp-stamp {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    min-width: 78px;
+    padding: 7px 8px 6px;
+    color: color-mix(in srgb, var(--accent-color) 78%, var(--text-muted));
+    background: color-mix(in srgb, var(--card-bg) 55%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent-color) 48%, transparent);
+    transform: rotate(-6deg);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+.comic-poster .cp-stamp-words,
+.comic-poster .cp-stamp-codex {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.comic-poster .cp-stamp-words {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.comic-poster .cp-stamp-codex {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.comic-poster .cp-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: end;
+    margin-top: auto;
+    padding: 14px 26px 22px;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-foot {
+    padding-bottom: 28px;
+}
+
+.comic-poster .cp-note {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", serif;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+}
+
+.comic-poster .cp-qr {
+    display: grid;
+    justify-items: center;
+}
+
+.comic-poster .cp-qr img {
+    width: 46px;
+    height: 46px;
+    background: transparent;
+    mix-blend-mode: multiply;
+    opacity: 0.88;
+}
+
+.comic-poster[data-ratio="9:16"] .cp-qr img {
+    width: 50px;
+    height: 50px;
+}
+
+.comic-poster-actions {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comic-poster-actions .comic-poster-close {
+    position: static;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.comic-poster-save {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--accent-color);
+    border-radius: 999px;
+    background: var(--accent-color);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.comic-poster-save:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.comic-poster-save-panel {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 5;
+    width: min(360px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.comic-poster-save-panel[hidden] {
+    display: none !important;
+}
+
+.comic-poster-save-preview {
+    max-width: 100%;
+    max-height: 28dvh;
+    object-fit: contain;
+    border-radius: 10px;
+    -webkit-touch-callout: default;
+    user-select: auto;
+    touch-action: manipulation;
+}
+
+.comic-poster-save-hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.comic-poster-save-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.comic-poster-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.comic-poster-save-dismiss {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+}
